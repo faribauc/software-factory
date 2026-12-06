@@ -135,11 +135,11 @@ change, cut it back before the next round. Don't agree just to end the loop.
 - **Budget:** three rounds. Up to five when a blocker or should on security,
   auth, data loss or concurrency is still open with evidence, or when the user
   asks.
-- **Next round** only when a blocker or should is open, a member scored below
-  9, or the change's own diff changed since the members last reviewed it (a
-  clean rebase doesn't count), apart from the nit fixes below. Send a fresh brief to every member, plus the ledger and what changed
-  since their last round, and ask them to mark each of their earlier ids
-  `resolved` or `still open: <why>`.
+- **Next round** only when a blocker or should is open, a member scored below 9,
+  or the change's own diff changed since the members last reviewed it (a clean
+  rebase doesn't count), apart from the nit fixes below. Send a fresh brief to
+  every member, plus the ledger and what changed since their last round, and ask
+  them to mark each of their earlier ids `resolved` or `still open: <why>`.
 - **Stop early** when a round brings only nits and every member scored 9 or
   higher. Nits are declined by default (step 4), but one you choose to fix needs
   no new round if the member who raised it graded it a nit, you fixed it as the
