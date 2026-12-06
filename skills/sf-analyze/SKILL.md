@@ -17,22 +17,23 @@ structure, performance. A path or a question in the argument narrows the run.
 Until the user answers the final question, change nothing: no edits or new
 files in the repo, no commits or branches, no installs, no GitHub writes.
 Read-only commands are fine. To measure something, such as bundle size, you may
-run the repo's existing build or check scripts, but stay local: nothing that
-installs, deploys, migrates, publishes, or connects to a database or outside
-service. If a measurement needs one of those, skip it and say so. Record
-`git status --porcelain` at the start and compare it before reporting. If a
-script changed the tree, say so and leave it: don't revert or clean.
+run the repo's existing build or check scripts once you have read what they and
+their hooks run. Stay local: nothing that installs, deploys, migrates,
+publishes, or connects to a database or outside service. If a measurement needs
+one of those, skip it and say so. Record `git status --porcelain` at the start
+and compare it before reporting. If a script changed the tree, say so and leave
+it: don't revert or clean.
 
 ## 1. Size the code
 
-Count lines per tracked source file in scope
-(`git ls-files -z -- <path> | xargs -0 wc -l`), leaving out lockfiles and
-generated, vendored and asset files. Note the largest files and directories:
+List the tracked files in scope (`git ls-files -z -- <path>`), drop lockfiles
+and generated, vendored and asset files, and count the lines of the rest
+(`xargs -0 wc -l`). Note the largest files and directories:
 they are the hotspots. Then pick the fan-out:
 
 | Source lines | Subagents |
 | --- | --- |
-| under ~5,000 | none: work to the brief below yourself |
+| under ~5,000 | none: work to the brief below yourself, and measure as above |
 | up to ~40,000 | three, split by area |
 | more | up to five, split by area; name what was left out and suggest a run on a path |
 
@@ -102,15 +103,15 @@ what was measured, what was only judged, and anything left out of the run.
 
 ## 5. Ask what next
 
-If no group is ready to act on, say so and stop. Otherwise ask once, as
-PRINCIPLES.md says ("Ask the question itself"), naming the groups and the
-repo any issues would go to:
+Ask once, as PRINCIPLES.md says ("Ask the question itself"), naming the groups
+and the repo any issues would go to. When no group is ready to act on, offer
+only the last two options:
 
 - **File issues**: one GitHub issue per group, its findings (file:line, impact,
   fix) as the body. No labels and no spec: `sf-spec`, or `sf-build` and
   `sf-ship` (which spec an issue that has none), take them from there.
-- **Start the first group**: run the `sf-build` skill with that group's
-  findings as the request. This answer stands in for its command.
+- **`/sf-build` the first group** (`$sf-build` in Codex): run the `sf-build`
+  skill with that group's findings as the request. This answer is its command.
 - **Publish the report as a page**, offered only where the harness can.
 - **Stop.**
 
