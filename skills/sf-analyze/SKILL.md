@@ -1,6 +1,6 @@
 ---
 name: sf-analyze
-description: Analyze a codebase, read-only, for duplication and dead code, code structure and performance, and report a ranked list of findings checked against the code. Use when the user runs /sf-analyze in Claude Code or $sf-analyze in Codex, or asks to analyze or audit the code for duplication, structure or performance.
+description: Analyze a codebase, read-only, for duplication and dead code, code structure, performance, and gaps in tests and types, and report a ranked list of findings checked against the code. Use when the user runs /sf-analyze in Claude Code or $sf-analyze in Codex, or asks to analyze or audit the code for duplication, structure, performance, tests or types.
 ---
 
 # Analyze
@@ -9,9 +9,9 @@ Find what is worth changing in a codebase and prove each claim before it
 reaches the user. This skill only reads and reports. Fixing goes through the
 pipeline afterwards, if the user wants it.
 
-With no argument, analyze the whole repo for all three questions: duplication
-(dead code included), structure, performance. A path or a question in the
-argument narrows the run.
+With no argument, analyze the whole repo for all four questions: duplication
+(dead code included), structure, performance, and tests and types. A path or a
+question in the argument narrows the run.
 
 ## Read-only
 
@@ -44,7 +44,8 @@ Split by area so each slice holds together, for example the largest UI module
 and its dialogs; the server and data code; the remaining routes and components
 plus bundle and build config. Use the harness's own subagents (Claude Code's
 agent tool, Codex's subagents) and start them in parallel. You do any
-measuring; they only read.
+measuring; they only read. Count type escapes per file with a search, and take
+coverage only from a test script that already reports it.
 
 ## 2. The brief
 
@@ -53,7 +54,8 @@ Analyze only. Read and search; run no build, test or other scripts. Do not edit
 files, install, write to GitHub, or start other agents.
 Repo: <absolute path>. Your area: <paths>. Questions: <those in scope>.
 Duplication includes dead code: exports, files, routes and dependencies that
-nothing uses.
+nothing uses. Tests and types: non-trivial logic with no test, and type escapes
+(`any`, casts, `@ts-ignore`, disabled lint rules) where they hide a real risk.
 <performance checklist, below, when performance is in scope>
 For each finding: file:line, impact (high, medium or low), the problem, and a
 one-line fix. At most 25 findings. Be skeptical: estimate impact as it would
@@ -97,8 +99,9 @@ plainly"):
 1. **Performance**, ranked by payoff.
 2. **Duplication and dead code**.
 3. **Structure**.
-4. **Bugs found along the way**: reported, not fixed.
-5. **Where I'd start**: the quick wins grouped as one small PR, and each
+4. **Tests and types**.
+5. **Bugs found along the way**: reported, not fixed.
+6. **Where I'd start**: the quick wins grouped as one small PR, and each
    mechanical refactor (splitting a large file, say) as its own PR, each group
    with its findings and a rough size in lines. A finding that needs a product
    decision stays out of the groups; name the decision instead.
