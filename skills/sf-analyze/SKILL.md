@@ -14,20 +14,20 @@ structure, performance. A path or a question in the argument narrows the run.
 
 ## Read-only
 
-Until the user answers the final question, change nothing: no edits or new
-files in the repo, no commits or branches, no installs, no GitHub writes.
-Read-only commands are fine. To measure something, such as bundle size, you may
-run the repo's existing build or check scripts once you have read what they and
-their hooks run. Stay local: nothing that installs, deploys, migrates,
-publishes, or connects to a database or outside service. If a measurement needs
-one of those, skip it and say so. Record `git status --porcelain` at the start
-and compare it before reporting. If a script changed the tree, say so and leave
-it: don't revert or clean.
+Until the user answers the final question, change nothing: no edits or new files
+in the repo, no commits or branches, no installs, no GitHub writes. Read-only
+commands are fine. To measure something, such as bundle size, you may run the
+repo's existing build or check scripts once you have read what they and their
+hooks run. Stay local: nothing that installs, deploys, migrates, publishes,
+rewrites tracked files, or connects to a database or outside service. If a
+measurement needs one of those, skip it and say so. Record
+`git status --porcelain` at the start and compare it before reporting. If a
+script changed the tree, say so and leave it: don't revert or clean.
 
 ## 1. Size the code
 
-List the tracked files in scope (`git ls-files -z -- <path>`), drop lockfiles
-and generated, vendored and asset files, and count the lines of the rest
+List the tracked files in scope (`git ls-files -z -- <path>`), drop lockfiles,
+docs, and generated, vendored and asset files, and count the lines of the rest
 (`xargs -0 wc -l`). Note the largest files and directories:
 they are the hotspots. Then pick the fan-out:
 
@@ -104,8 +104,8 @@ what was measured, what was only judged, and anything left out of the run.
 ## 5. Ask what next
 
 Ask once, as PRINCIPLES.md says ("Ask the question itself"), naming the groups
-and the repo any issues would go to. When no group is ready to act on, offer
-only the last two options:
+and the GitHub repo any issues would go to. Leave out an option that has no
+group, repo or page to act on; if only Stop is left, say so and end:
 
 - **File issues**: one GitHub issue per group, its findings (file:line, impact,
   fix) as the body. No labels and no spec: `sf-spec`, or `sf-build` and
