@@ -115,18 +115,20 @@ what was measured, what was only judged, and anything left out of the run.
 
 ## 5. Ask what next
 
-Search the repo's open issues for each group's main file paths
-(`gh issue list --search`); if the search can't run, say so. Then ask once, as
-PRINCIPLES.md says ("Ask the question itself"), naming the groups, any open
-issue that already covers one, and the GitHub repo new issues would go to. Leave
-out an option that has nothing to act on; if only Stop is left, say so and end:
+Search the repo's open issues (`gh issue list --search`) for each group's main
+file paths and a few plain words naming the problem, never code, and check
+whether a match really covers the group. If the search can't run, say so and
+leave out File issues. Then ask once, as PRINCIPLES.md says ("Ask the question
+itself"), naming the groups, any open issue that covers one and its author, and
+the GitHub repo new issues would go to. Leave out an option that has nothing to
+act on; if only Stop is left, say so and end:
 
 - **File issues**: one GitHub issue per group no open issue covers, its findings
   (file:line, impact, fix) as the body. No labels and no spec: `sf-spec`,
   `sf-build` or `sf-ship` takes them from there.
 - **`/sf-build` the first group** (`$sf-build` in Codex): run the `sf-build`
-  skill with the group's issue if it has one, otherwise its findings as the
-  request. This answer is its command.
+  skill with the group's issue if it covers just that group, otherwise its
+  findings, citing any related issue. This answer is its command.
 - **Publish the report as a page**, offered only where the harness can.
 - **Stop.**
 
