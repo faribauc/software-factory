@@ -115,13 +115,14 @@ what was measured, what was only judged, and anything left out of the run.
 
 ## 5. Ask what next
 
-Search the repo's open issues (`gh issue list --search`) for each group's main
-file paths and a few plain words naming the problem, never code, and check
-whether a match really covers the group. If the search can't run, say so and
-leave out File issues. Then ask once, as PRINCIPLES.md says ("Ask the question
-itself"), naming the groups, any open issue that covers one and its author, and
-the GitHub repo new issues would go to. Leave out an option that has nothing to
-act on; if only Stop is left, say so and end:
+Search the repo's open issues (`gh issue list --search`) once for each group's
+main file paths and once for a few plain words naming the problem, never code
+(every term in one query must match), and check whether a match really covers
+the group. If the search can't run, say so and leave out File issues. Then ask
+once, as PRINCIPLES.md says ("Ask the question itself"), naming the groups, any
+open issue that covers or relates to one and its author, and the GitHub repo new
+issues would go to. Leave out an option that has nothing to act on; if only Stop
+is left, say so and end:
 
 - **File issues**: one GitHub issue per group no open issue covers, its findings
   (file:line, impact, fix) as the body. No labels and no spec: `sf-spec`,
