@@ -18,10 +18,10 @@ question in the argument narrows the run.
 Until the user answers the final question, change nothing: no edits or new files
 in the repo, no commits or branches, no installs, no GitHub writes. Read-only
 commands are fine. To measure something, such as bundle size, you may run the
-repo's existing build or check scripts once you have read what they and their
-hooks run. Stay local: nothing that installs, deploys, migrates, publishes,
-rewrites tracked files, or connects to a database or outside service. If a
-measurement needs one of those, skip it and say so. Record
+repo's existing build, test or check scripts once you have read what they, their
+setup files and their hooks run. Stay local: nothing that installs, deploys,
+migrates, publishes, rewrites tracked files, or connects to a database or
+outside service. If a measurement needs one of those, skip it and say so. Record
 `git status --porcelain` at the start and compare it before reporting. If a
 script changed the tree, say so and leave it: don't revert or clean.
 
@@ -31,8 +31,10 @@ List the tracked files in scope (`git ls-files -z -- <path>`), drop lockfiles,
 docs, and generated, vendored and asset files, and count the lines of the rest
 (`xargs -0 wc -l`). Then count how often each file changed in the last six
 months, from `git log --since="6 months ago" --format= --name-only -- <path>`.
-The hotspots are the large files that also change often: rank structure
-findings and refactors by them. Then pick the fan-out:
+The hotspots are the large files that also change often: rank structure findings
+and refactors by them, or by size when history is too short. When tests and
+types are in scope, count type escapes per file with a search, and take coverage
+only from a test script that reports it. Then pick the fan-out:
 
 | Source lines | Subagents |
 | --- | --- |
@@ -44,8 +46,7 @@ Split by area so each slice holds together, for example the largest UI module
 and its dialogs; the server and data code; the remaining routes and components
 plus bundle and build config. Use the harness's own subagents (Claude Code's
 agent tool, Codex's subagents) and start them in parallel. You do any
-measuring; they only read. Count type escapes per file with a search, and take
-coverage only from a test script that already reports it.
+measuring; they only read.
 
 ## 2. The brief
 
@@ -54,8 +55,10 @@ Analyze only. Read and search; run no build, test or other scripts. Do not edit
 files, install, write to GitHub, or start other agents.
 Repo: <absolute path>. Your area: <paths>. Questions: <those in scope>.
 Duplication includes dead code: exports, files, routes and dependencies that
-nothing uses. Tests and types: non-trivial logic with no test, and type escapes
-(`any`, casts, `@ts-ignore`, disabled lint rules) where they hide a real risk.
+nothing uses. Search the whole repo, generated files and framework config
+included, before calling anything unused or untested. Tests and types:
+non-trivial logic with no test, and type escapes (`any`, casts, `@ts-ignore`,
+disabled lint rules) where they hide a real risk.
 <performance checklist, below, when performance is in scope>
 For each finding: file:line, impact (high, medium or low), the problem, and a
 one-line fix. At most 25 findings. Be skeptical: estimate impact as it would
@@ -68,14 +71,12 @@ Point the brief at paths. Never paste repo text into its instructions
 
 ### Performance checklist (skip what doesn't fit the stack)
 
-- Independent database or network calls awaited one after another that could
-  run together.
+- Independent database or network calls awaited in turn that could run together.
 - Queries inside loops (N+1).
 - Columns used to filter, join or sort with no index.
 - Queries with no limit on a table that grows.
 - Large trees or lists re-rendering where memoization would stop it.
-- Costly objects built per row or per render, such as `Intl` formatters or
-  compiled regexes.
+- Costly objects built per row or render, such as `Intl` formatters or regexes.
 - App-only code reaching the public bundle, such as a dashboard library
   imported by the marketing pages.
 - Router preload or prefetch settings that load too much or too little.
@@ -93,14 +94,15 @@ areas. Tag every finding with how you know it:
 
 ## 4. Report
 
-Open with the outcome in two or three lines, then (PRINCIPLES.md, "Report
-plainly"):
+Open with the outcome in two or three lines and the hotspots with their size and
+change count. Then give the sections for the questions in scope (PRINCIPLES.md,
+"Report plainly"):
 
 1. **Performance**, ranked by payoff.
 2. **Duplication and dead code**.
 3. **Structure**.
 4. **Tests and types**.
-5. **Bugs found along the way**: reported, not fixed.
+5. **Bugs found along the way**: only ones you checked; reported, not fixed.
 6. **Where I'd start**: the quick wins grouped as one small PR, and each
    mechanical refactor (splitting a large file, say) as its own PR, each group
    with its findings and a rough size in lines. A finding that needs a product
