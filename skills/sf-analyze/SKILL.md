@@ -34,7 +34,7 @@ months, from `git log --since="6 months ago" --format= --name-only -- <path>`.
 The hotspots are the large files that also change often: rank structure findings
 and refactors by them, or by size when history is too short. When tests and
 types are in scope, count type escapes per file with a search, and take coverage
-only from a test script that reports it. Then pick the fan-out:
+only from a test script that already reports it. Then pick the fan-out:
 
 | Source lines | Subagents |
 | --- | --- |
@@ -95,8 +95,8 @@ areas. Tag every finding with how you know it:
 ## 4. Report
 
 Open with the outcome in two or three lines and the hotspots with their size and
-change count. Then give the sections for the questions in scope (PRINCIPLES.md,
-"Report plainly"):
+change count. Then sections 1 to 4 for the questions in scope, and always 5 and
+6 (PRINCIPLES.md, "Report plainly"):
 
 1. **Performance**, ranked by payoff.
 2. **Duplication and dead code**.
