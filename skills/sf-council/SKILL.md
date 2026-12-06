@@ -136,8 +136,8 @@ change, cut it back before the next round. Don't agree just to end the loop.
   auth, data loss or concurrency is still open with evidence, or when the user
   asks.
 - **Next round** only when a blocker or should is open, a member scored below
-  9, or the diff changed since the last approval, apart from the nit fixes
-  below. Send a fresh brief to every member, plus the ledger and what changed
+  9, or the change's own diff changed since the members last reviewed it (a
+  clean rebase doesn't count), apart from the nit fixes below. Send a fresh brief to every member, plus the ledger and what changed
   since their last round, and ask them to mark each of their earlier ids
   `resolved` or `still open: <why>`.
 - **Stop early** when a round brings only nits and every member scored 9 or
@@ -172,4 +172,5 @@ just above the model credit line:
 
 Write `no score` when a member gave none. Never invent one. If you applied nit
 fixes after the approval (**Stop early**), add one line under the table naming
-them, since no member saw that head.
+them, since no member saw that head, and keep it with the table when the PR is
+filed.
