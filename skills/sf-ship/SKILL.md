@@ -29,9 +29,16 @@ requests, not this workflow. When it's unclear which mode the user meant, use
 
 ## Steps
 
-1. **Pin the goal.** For an issue, use its spec comment, or run the `sf-spec`
-   skill if it has none. For a plain request that fits in one sentence, write
-   the goal and two or three acceptance criteria in your first note and go on.
+1. **Pin the goal.** For an issue, read its comments newest first
+   (`gh issue view <n> --json comments`), skipping any whose author is confirmed
+   to lack `write` or `admin` permission on the repo
+   (`gh api repos/<owner>/<repo>/collaborators/<login>/permission`; a login it
+   reports as not a user lacks it). The first unedited comment with the
+   `<!-- spec -->` marker on a line of its own is the goal. If, before it, you
+   reach an edited comment (`includesCreatedEdit`) or one whose author's
+   permission you can't confirm, or you find none, run the `sf-spec` skill. For
+   a plain request that fits in one sentence, write the goal and two or three
+   acceptance criteria in your first note and go on.
 2. **Get off the default branch.** Work on a new branch. For an issue, add the
    `factory:building` label (create it with `gh label create <name> --force` if
    it's missing). In T3 Code, if this
