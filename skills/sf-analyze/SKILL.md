@@ -133,7 +133,8 @@ is left, say so and end:
   skill with the group's issue if it covers just that group, otherwise its
   findings, citing any related issue. This answer is its command. Leave it out,
   and say why, when the group's issue is already being built: a
-  `factory:building` label or a PR in its `closedByPullRequestsReferences`
+  `factory:building` label or an open PR in its
+  `closedByPullRequestsReferences`
   (`gh issue view <n> --json labels,closedByPullRequestsReferences`).
 - **Publish the report as a page**, offered only where the harness can.
 - **Stop.**
