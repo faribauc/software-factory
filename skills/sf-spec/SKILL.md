@@ -99,7 +99,6 @@ start again from step 1; an earlier spec comment is history, not the answer.
 
 To change an accepted spec, post a new, complete spec comment with the
 `<!-- spec -->` marker on its own line. Never edit a spec comment or post a
-partial update: `sf-ship` builds only from the newest unedited full spec, and
-treats an edit as a reason to re-spec.
+partial update; the `sf-ship` skill's step 1 says which spec it builds from.
 
 Reply with one line: the decision, risk, surfaces, and the comment URL.
