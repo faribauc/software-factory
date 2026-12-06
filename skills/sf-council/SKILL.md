@@ -142,8 +142,8 @@ change, cut it back before the next round. Don't agree just to end the loop.
   `resolved` or `still open: <why>`.
 - **Stop early** when a round brings only nits and every member scored 9 or
   higher. Nits are declined by default (step 4), but one you choose to fix
-  needs no new round if its member graded it nit, you fixed it as the finding
-  described, and the checks pass afterwards. List each such fix in the report.
+  needs no new round if the member who raised it graded it a nit, you fixed it
+  as the finding described, and the checks pass afterwards. List each such fix in the report.
   Any other change takes a new round.
 - **Done:** every member approved the same diff with a score of 9 or higher,
   the current diff differs from it only by such nit fixes, and no blocker or
