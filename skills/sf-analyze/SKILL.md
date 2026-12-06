@@ -21,7 +21,9 @@ commands are fine. To measure something, such as bundle size, you may run the
 repo's existing build, test or check scripts once you have read what they, their
 setup files and their hooks run. Stay local: nothing that installs, deploys,
 migrates, publishes, rewrites tracked files, or connects to a database or
-outside service. If a measurement needs one of those, skip it and say so. Record
+outside service. If a measurement needs one of those, skip it and say so. When
+dependencies aren't installed, skip scripts that need them: some runners, Bun's
+among them, install missing packages on their own. Record
 `git status --porcelain` at the start and compare it before reporting. If a
 script changed the tree, say so and leave it: don't revert or clean.
 
@@ -129,7 +131,9 @@ is left, say so and end:
   `sf-build` or `sf-ship` takes them from there.
 - **`/sf-build` the first group** (`$sf-build` in Codex): run the `sf-build`
   skill with the group's issue if it covers just that group, otherwise its
-  findings, citing any related issue. This answer is its command.
+  findings, citing any related issue. This answer is its command. Leave it out
+  when that issue is already being built (a `factory:building` label or an open
+  PR).
 - **Publish the report as a page**, offered only where the harness can.
 - **Stop.**
 
