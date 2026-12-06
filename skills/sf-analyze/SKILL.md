@@ -1,6 +1,6 @@
 ---
 name: sf-analyze
-description: Analyze a codebase, read-only, for duplication, code structure and performance, and report a ranked list of findings checked against the code. Use when the user runs /sf-analyze in Claude Code or $sf-analyze in Codex, or asks to analyze or audit the code for duplication, structure or performance.
+description: Analyze a codebase, read-only, for duplication and dead code, code structure and performance, and report a ranked list of findings checked against the code. Use when the user runs /sf-analyze in Claude Code or $sf-analyze in Codex, or asks to analyze or audit the code for duplication, structure or performance.
 ---
 
 # Analyze
@@ -9,8 +9,9 @@ Find what is worth changing in a codebase and prove each claim before it
 reaches the user. This skill only reads and reports. Fixing goes through the
 pipeline afterwards, if the user wants it.
 
-With no argument, analyze the whole repo for all three questions: duplication,
-structure, performance. A path or a question in the argument narrows the run.
+With no argument, analyze the whole repo for all three questions: duplication
+(dead code included), structure, performance. A path or a question in the
+argument narrows the run.
 
 ## Read-only
 
@@ -28,8 +29,10 @@ script changed the tree, say so and leave it: don't revert or clean.
 
 List the tracked files in scope (`git ls-files -z -- <path>`), drop lockfiles,
 docs, and generated, vendored and asset files, and count the lines of the rest
-(`xargs -0 wc -l`). Note the largest files and directories:
-they are the hotspots. Then pick the fan-out:
+(`xargs -0 wc -l`). Then count how often each file changed in the last six
+months, from `git log --since="6 months ago" --format= --name-only -- <path>`.
+The hotspots are the large files that also change often: rank structure
+findings and refactors by them. Then pick the fan-out:
 
 | Source lines | Subagents |
 | --- | --- |
@@ -49,6 +52,8 @@ measuring; they only read.
 Analyze only. Read and search; run no build, test or other scripts. Do not edit
 files, install, write to GitHub, or start other agents.
 Repo: <absolute path>. Your area: <paths>. Questions: <those in scope>.
+Duplication includes dead code: exports, files, routes and dependencies that
+nothing uses.
 <performance checklist, below, when performance is in scope>
 For each finding: file:line, impact (high, medium or low), the problem, and a
 one-line fix. At most 25 findings. Be skeptical: estimate impact as it would
@@ -90,7 +95,7 @@ Open with the outcome in two or three lines, then (PRINCIPLES.md, "Report
 plainly"):
 
 1. **Performance**, ranked by payoff.
-2. **Duplication**.
+2. **Duplication and dead code**.
 3. **Structure**.
 4. **Bugs found along the way**: reported, not fixed.
 5. **Where I'd start**: the quick wins grouped as one small PR, and each

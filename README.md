@@ -51,7 +51,7 @@ issue ─ spec ─ code ─ checks ─ council ─ pr ─ merge gate ─ merged 
 | [`sf-ship`](skills/sf-ship/SKILL.md) | `/sf-ship <request or issue>`: the same flow, then merge once the merge gate passes. |
 | [`sf-pr`](skills/sf-pr/SKILL.md) | File, watch and update PRs, post comments, revive old PRs, take over unfinished work. |
 | [`sf-release`](skills/sf-release/SKILL.md) | `/sf-release`: pick each package's SemVer bump from its changes, confirm the plan, then version, tag, publish and check it the way the repo already does. |
-| [`sf-analyze`](skills/sf-analyze/SKILL.md) | `/sf-analyze [path or question]`: a read-only look for duplication, structure and performance problems, checked against the code and ranked, with the first PRs to make. |
+| [`sf-analyze`](skills/sf-analyze/SKILL.md) | `/sf-analyze [path or question]`: a read-only look for duplication, dead code, structure and performance problems, checked against the code and ranked, with the first PRs to make. |
 | [`sf-dashboard`](skills/sf-dashboard/SKILL.md) | Start the local dashboard. |
 | [`sf-saas`](skills/sf-saas/SKILL.md) | `/sf-saas`: interview you about a SaaS product, then create its repository and file its foundation issues. |
 
