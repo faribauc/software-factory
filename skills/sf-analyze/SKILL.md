@@ -131,12 +131,13 @@ is left, say so and end:
   `sf-build` or `sf-ship` takes them from there.
 - **`/sf-build` the first group** (`$sf-build` in Codex): run the `sf-build`
   skill with the group's issue if it covers just that group, otherwise its
-  findings, citing any related issue. This answer is its command. Leave it out
-  when that issue is already being built (a `factory:building` label or an open
-  PR).
+  findings, citing any related issue. This answer is its command. Leave it out,
+  and say why, when the group's issue is already being built: a
+  `factory:building` label or a PR in its `closedByPullRequestsReferences`
+  (`gh issue view <n> --json labels,closedByPullRequestsReferences`).
 - **Publish the report as a page**, offered only where the harness can.
 - **Stop.**
 
-Apart from that search, nothing leaves the machine without that answer. Before
-anything does, check it for secrets and private details, and keep a security bug
-out of a public issue: tell the user instead.
+Apart from those GitHub reads, nothing leaves the machine without that answer.
+Before anything does, check it for secrets and private details, and keep a
+security bug out of a public issue: tell the user instead.
