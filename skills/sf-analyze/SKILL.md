@@ -135,7 +135,8 @@ is left, say so and end:
   and say why, when the group's issue is already being built: a
   `factory:building` label or an open PR in its
   `closedByPullRequestsReferences`
-  (`gh issue view <n> --json labels,closedByPullRequestsReferences`).
+  (`gh issue view <n> --json labels,closedByPullRequestsReferences`, then
+  `gh pr view <url> --json state` for each).
 - **Publish the report as a page**, offered only where the harness can.
 - **Stop.**
 
