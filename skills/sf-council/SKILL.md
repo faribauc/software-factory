@@ -135,14 +135,19 @@ change, cut it back before the next round. Don't agree just to end the loop.
 - **Budget:** three rounds. Up to five when a blocker or should on security,
   auth, data loss or concurrency is still open with evidence, or when the user
   asks.
-- **Next round** only when a blocker or should is open, a member scored below
-  9, or behaviour changed since the last approval. Send a fresh brief to every
-  member, plus the ledger and what changed since their last round, and ask them
-  to mark each of their earlier ids `resolved` or `still open: <why>`.
+- **Next round** only when a blocker or should is open, a member scored below 9,
+  or the change's own diff changed since the members last reviewed it (a clean
+  rebase doesn't count), apart from the nit fixes below. Send a fresh brief to
+  every member, plus the ledger and what changed since their last round, and ask
+  them to mark each of their earlier ids `resolved` or `still open: <why>`.
 - **Stop early** when a round brings only nits and every member scored 9 or
-  higher.
-- **Done:** every member approves the current diff with a score of 9 or higher,
-  and no blocker or should is open. A member who gave no score hasn't approved.
+  higher. Nits are declined by default (step 4), but one you choose to fix needs
+  no new round if the member who raised it graded it a nit, you fixed it as the
+  finding described, and the checks pass afterwards. List each such fix in the
+  report. Any other change takes a new round.
+- **Done:** every member approved the same diff with a score of 9 or higher,
+  the current diff differs from it only by such nit fixes, and no blocker or
+  should is open. A member who gave no score hasn't approved.
 - **Stuck:** a finding is still disputed after two exchanges, or the budget runs
   out. Running out of budget is not approval. Put both sides in two or three lines
   each and let the user decide.
@@ -165,4 +170,7 @@ just above the model credit line:
 | <model> | 7/10 | 9/10 |
 ```
 
-Write `no score` when a member gave none. Never invent one.
+Write `no score` when a member gave none. Never invent one. If you applied nit
+fixes after the approval (**Stop early**), add one line under the table naming
+them, since no member saw that head, and keep it with the table when the PR is
+filed.
