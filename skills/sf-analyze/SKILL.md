@@ -95,8 +95,9 @@ areas. Tag every finding with how you know it:
 ## 4. Report
 
 Open with the outcome in two or three lines and the hotspots with their size and
-change count. Then sections 1 to 4 for the questions in scope, and always 5 and
-6 (PRINCIPLES.md, "Report plainly"):
+change count. If nothing beyond counts could be measured (say, dependencies
+aren't installed), say so here and how to fix it. Then sections 1 to 4 for the
+questions in scope, and always 5 and 6 (PRINCIPLES.md, "Report plainly"):
 
 1. **Performance**, ranked by payoff.
 2. **Duplication and dead code**.
@@ -113,9 +114,11 @@ what was measured, what was only judged, and anything left out of the run.
 
 ## 5. Ask what next
 
-Ask once, as PRINCIPLES.md says ("Ask the question itself"), naming the groups
-and the GitHub repo any issues would go to. Leave out an option that has no
-group, repo or page to act on; if only Stop is left, say so and end:
+First search the repo's open issues (`gh issue list --search`) for each group,
+and name any already filed. Then ask once, as PRINCIPLES.md says ("Ask the
+question itself"), naming the groups and the GitHub repo any issues would go to.
+A group already filed gets no new issue. Leave out an option that has no group,
+repo or page to act on; if only Stop is left, say so and end:
 
 - **File issues**: one GitHub issue per group, its findings (file:line, impact,
   fix) as the body. No labels and no spec: `sf-spec`, or `sf-build` and
