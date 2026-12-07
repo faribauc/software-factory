@@ -42,6 +42,15 @@ Three seats, one per provider, each at high reasoning effort:
   for seat B: Spark can lead the security lens, and Muse has the tightest
   limit. Decide before round 1; if a later round shows a seat's condition
   holds, move that seat up, never back.
+- **Seat B spends the tightest limit.** Muse runs out first, so:
+  - Leave seat B out when the change only touches docs, comments or prompt
+    text, or changes fewer than about 50 lines that don't touch security. Seats
+    A and C are then the council; say so in the report.
+  - Seat B reviews round 1 only. Later rounds go to seats A and C, who also
+    mark seat B's ids. Bring seat B back only to settle one of its own blockers
+    or shoulds that you dispute.
+  - Seat B's brief carries the diff itself and keeps it to the changed code
+    (see the brief below).
 - **Never seat the builder's model.** A model reviewing its own work is not an
   independent reviewer.
 - **One seat per provider.** If a provider is unavailable, fill its seat with a
@@ -95,6 +104,10 @@ VERDICT: APPROVE or CHANGES
 <id> [blocker|should|nit] <file>:<line> <the problem>. Fix: <the smallest fix>
 ```
 
+For seat B, paste the diff output below the brief when it's under about 400
+lines, and replace "Read the surrounding code, not just the diff." with "Open
+only the changed files and the code they call directly."
+
 Give stable ids per member (`A1`, `B1`, `C1`) so later rounds can refer to them.
 
 ### Lenses
@@ -139,8 +152,9 @@ change, cut it back before the next round. Don't agree just to end the loop.
 - **Next round** only when a blocker or should is open, a member scored below 9,
   or the change's own diff changed since the members last reviewed it (a clean
   rebase doesn't count), apart from the nit fixes below. Send a fresh brief to
-  every member, plus the ledger and what changed since their last round, and ask
-  them to mark each of their earlier ids `resolved` or `still open: <why>`.
+  every member still seated (seat B sits out after round 1), plus the ledger
+  and what changed since their last round, and ask them to mark each of their
+  earlier ids, and seat B's, `resolved` or `still open: <why>`.
 - **Stop early** when a round brings only nits and every member scored 9 or
   higher. Nits are declined by default (step 4), but one you choose to fix needs
   no new round if the member who raised it graded it a nit, you fixed it as the
@@ -148,7 +162,9 @@ change, cut it back before the next round. Don't agree just to end the loop.
   report. Any other change takes a new round.
 - **Done:** every member approved the same diff with a score of 9 or higher,
   the current diff differs from it only by such nit fixes, and no blocker or
-  should is open. A member who gave no score hasn't approved.
+  should is open. A member who gave no score hasn't approved. Seat B's round 1
+  counts as approval when it scored 9 or higher, or when seats A and C marked
+  each of its blockers and shoulds resolved.
 - **Stuck:** a finding is still disputed after two exchanges, or the budget runs
   out. Running out of budget is not approval. Put both sides in two or three lines
   each and let the user decide.
@@ -171,7 +187,7 @@ just above the model credit line:
 | <model> | 7/10 | 9/10 |
 ```
 
-Write `no score` when a member gave none. Never invent one. If you applied nit
-fixes after the approval (**Stop early**), add one line under the table naming
-them, since no member saw that head, and keep it with the table when the PR is
-filed.
+Write `no score` when a member gave none, and `sat out` for seat B in a round
+it skipped. Never invent one. If you applied nit fixes after the approval
+(**Stop early**), add one line under the table naming them, since no member saw
+that head, and keep it with the table when the PR is filed.
