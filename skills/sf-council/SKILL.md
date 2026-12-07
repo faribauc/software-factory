@@ -31,16 +31,17 @@ Three seats, one per provider, each at high reasoning effort:
 | Seat | Default model | Leads on |
 | --- | --- | --- |
 | A | GPT-6.2 Sol (Codex) when the change is risky, otherwise GPT-6.1 Terra | correctness and scope, in depth |
-| B | Muse Wonder 1.0 when the change touches security, otherwise Muse Spark 1.3 | security when the change touches it, otherwise ux and ui |
+| B | Muse Spark 1.3, or Muse Wonder 1.0 when the change touches auth, permissions, payments or secrets | security when the change touches it, otherwise ux and ui |
 | C | Claude's flagship that isn't the builder's model: Claude Fable 5.2, or Claude Opus 5.5 when Fable built the change | ux and ui when the change touches `ui`, otherwise security |
 
 - **Lighter models save the user's limits.** A change touches security when
   it touches anything the security lens below covers. It is risky when it
   touches security, stored data (schema, migrations, deletes) or concurrency,
   or changes more than about 300 lines, new files included. Judge from the
-  diff, not only the spec header. When unsure, take the stronger model. Decide
-  before round 1; if a later round shows a seat's condition holds, move that
-  seat up, never back.
+  diff, not only the spec header. When unsure, take the stronger model, except
+  for seat B: Spark can lead the security lens, and Muse has the tightest
+  limit. Decide before round 1; if a later round shows a seat's condition
+  holds, move that seat up, never back.
 - **Never seat the builder's model.** A model reviewing its own work is not an
   independent reviewer.
 - **One seat per provider.** If a provider is unavailable, fill its seat with a
