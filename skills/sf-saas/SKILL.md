@@ -20,6 +20,10 @@ The command has two modes:
   interview only about the piece, then file its issues. The product's own
   decisions win over these defaults; where they differ, say so and ask.
 
+The `sf-mobile` and `sf-desktop` skills run these same steps for their apps and
+read `repo.md`, `docs-system.md`, `ui.md` and `issues.md` too, so keep those
+four true for any product, not only a SaaS.
+
 ## References
 
 Read the one you need when you need it.
@@ -34,6 +38,7 @@ Read the one you need when you need it.
 | [billing.md](references/billing.md) | Polar: plans in metadata, provisioning, webhook sync, entitlements |
 | [api.md](references/api.md) | API keys, the request pipeline, metering, environments, MCP, SDK |
 | [apps.md](references/apps.md) | Dashboard, admin, marketing site, customer docs, translations |
+| [native-clients.md](references/native-clients.md) | The routes the product's own mobile and desktop apps call, with session tokens |
 | [ui.md](references/ui.md) | The design system package, Storybook, themes, the design phase and screens |
 | [lifecycle.md](references/lifecycle.md) | Legal pages, export, deletion or retention, purge, email |
 | [observability.md](references/observability.md) | Sentry, PostHog, scrubbing |

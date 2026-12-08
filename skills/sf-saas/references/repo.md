@@ -7,11 +7,13 @@ no restructure. Create only the folders the product's modules need.
 
 ```
 apps/
-  dashboard/      the signed-in app (always)
+  dashboard/      the signed-in app (always in a SaaS)
   admin/          operator app (if in scope)
   web/            marketing site and customer docs, prerendered (if in scope)
-  api/            public API, webhooks, MCP (if there's a public API; otherwise webhooks live in dashboard)
+  api/            public API, webhooks, MCP, native app routes (if there's a public API or a native app calls the backend; otherwise webhooks live in dashboard)
   jobs/           scheduled scripts: retention (if in scope)
+  mobile/         Expo app (the sf-mobile skill)
+  desktop/        Electron or Tauri app (the sf-desktop skill)
 packages/
   config/         product identity and settings
   env/            env loading and the list of secrets
@@ -22,6 +24,8 @@ packages/
   docs/           customer docs as Markdown (with web)
   start-kit/      TanStack Start plumbing and the theme script, shared by the apps
   ui/             design system, screens and Storybook
+  ui-native/      the mobile app's design system (with mobile)
+  contract/       route schemas shared with native apps (with a native app and a backend)
   testing/        guards, fakes, factories
   typescript-config/
   sdk-typescript/ public client, a submodule of its own repository (if in scope)
@@ -51,7 +55,7 @@ AGENTS.md  CLAUDE.md (links to AGENTS.md)  PRODUCT.md  CONTEXT.md  README.md  .e
 | --- | --- |
 | Bun | Package manager, and the runtime of the servers and scripts. Pinned in `packageManager` and in CI |
 | Vite+ (`vite-plus`, CLI `vp`) | The toolchain: `vp check` (Oxfmt, Oxlint, type checks), `vp test` (Vitest), `vp run` (tasks), `vp pack` (the SDK's build), `vp hooks` and `vp staged` (git hooks). Runs on Node 22.18 or later |
-| TanStack Start | Every app: Vite, file routes, server functions; Nitro's `bun` preset for servers |
+| TanStack Start | Every web app: Vite, file routes, server functions; Nitro's `bun` preset for servers |
 | Tailwind v4, shadcn/ui | Styling and primitives, added with the shadcn CLI into `packages/ui` |
 | TypeScript | `strict`, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, bundler resolution; shared configs in `typescript-config`. Type checks run through Vite+'s TypeScript Go toolchain |
 
@@ -100,8 +104,8 @@ ignore and a line in `docs/testing.md` saying why.
 | --- | --- |
 | `verify` | `vp check`, `vp run -r test` (coverage gates included), `docs:check`, and the SDK's verify if present. CI, the pre-push hook and agents run it |
 | `verify:full` | `verify` plus the Storybook build, end to end and workflow lint (`actionlint` in Docker) |
-| `dev` per app | Fixed ports: web 3000, dashboard 3001, admin 3003, api 3004, Storybook 6006 |
-| `dev:api -- --memory` | The API on an in-memory database with a seeded account and a printed key |
+| `dev` per app | Fixed ports: web 3000, dashboard 3001, admin 3003, api 3004, desktop renderer 3005, Storybook 6006, mobile Storybook 6007, Metro 8081 |
+| `dev:api -- --memory` | The API on an in-memory database with a seeded account (and a printed key, with API keys) |
 | `generate-routes` | Regenerate route trees after route changes; commit them |
 | `db:generate`, `db:migrate` | drizzle-kit: generate a migration from the schema; apply pending ones |
 | `docs:check` | The docs guard (`docs-system.md`) |

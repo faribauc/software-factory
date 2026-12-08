@@ -26,7 +26,7 @@ rules for `api.<domain>`.
 
 Locally, `bun run dev` in `apps/api` serves on 3004; `dev:api -- --memory` runs
 on an in-memory database migrated and seeded with a test account, and prints a
-working key.
+working key when the product has API keys.
 
 ## Environments (optional)
 

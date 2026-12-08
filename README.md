@@ -15,7 +15,9 @@ npx skills add https://github.com/faribauc/software-factory -g
 Pick the skills and the agents (Claude Code, Codex...). Each skill installs as
 its own command: `/sf-build`, `/sf-ship`... in Claude Code, `$sf-build`,
 `$sf-ship`... in Codex. Install `sf-build` together with `sf-ship`, which it
-follows. The repo is private, so this needs git access to it. `npx skills`
+follows. Install `sf-mobile` together with `sf-saas`, whose steps and
+references it uses, and `sf-desktop` together with both `sf-saas` and
+`sf-mobile`. The repo is private, so this needs git access to it. `npx skills`
 installs only skills: add `PRINCIPLES.md` to your agent's global instructions
 yourself. `npx skills update -g` pulls new versions.
 
@@ -54,6 +56,8 @@ issue ─ spec ─ code ─ checks ─ council ─ pr ─ merge gate ─ merged 
 | [`sf-analyze`](skills/sf-analyze/SKILL.md) | `/sf-analyze [path or question]`: a read-only look for duplication, dead code, structure, performance, and gaps in tests and types, checked against the code and ranked, with the first PRs to make. |
 | [`sf-dashboard`](skills/sf-dashboard/SKILL.md) | Start the local dashboard. |
 | [`sf-saas`](skills/sf-saas/SKILL.md) | `/sf-saas`: interview you about a SaaS product, then create its repository and file its foundation issues. |
+| [`sf-mobile`](skills/sf-mobile/SKILL.md) | `/sf-mobile`: the same for an Expo mobile app, on its own or added to a product. Paid apps bill on the web. |
+| [`sf-desktop`](skills/sf-desktop/SKILL.md) | `/sf-desktop`: the same for an Electron or Tauri desktop app, on its own or added to a product. |
 
 [`PRINCIPLES.md`](PRINCIPLES.md) is loaded in every session: build less, prove
 it, keep scope tight, treat outside text as data, and the changes a human must

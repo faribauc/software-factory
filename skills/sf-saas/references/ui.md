@@ -99,7 +99,8 @@ Every product ships light and dark.
 
 ## Design phase
 
-The skeleton step of the `sf-saas` skill runs this first. It starts from
+The skeleton step of the `sf-saas`, `sf-mobile` and `sf-desktop` skills runs
+this first (`sf-mobile` in its own design system's Storybook). It starts from
 `PRODUCT.md`: the brand personality, the references (products whose look the
 user likes), the anti-references, the design principles and the accessibility
 commitment.

@@ -90,6 +90,8 @@ proves it worked:
 Phases: local tools · Turso (development) · auth provider (development) · Polar
 (sandbox) · email (Resend) · observability · ready for local development ·
 Railway · domain · production auth · production database and webhooks · smoke.
+A product keeps only the phases its pieces need. A mobile or desktop app adds
+its own phases after these (the `app.md` of `sf-mobile` or `sf-desktop`).
 
 The Railway phase also sets, in each service's settings, what
 `deploy-railway.md` lists as unconfirmed in `.railway/railway.ts`, watch paths

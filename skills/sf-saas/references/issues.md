@@ -48,7 +48,7 @@ the skill) is already on `main`, so the first issue builds on it.
 | 5 | Email: templates, layout, log and Resend transports | core | 1 | `lifecycle.md` |
 | 6 | Legal pages and, for business products, the terms gate | core | 2 | `lifecycle.md`, `auth.md` |
 | 7 | Billing: Polar client, catalogue and metadata, provisioning, webhook sync, `/billing`, the Polar fake | billing | 2, 5 | `billing.md`, `testing.md` |
-| 8 | API service: `apps/api`, host allow-list, rate limits, `/health`, the route list, `dev:api` | API | 1 | `api.md`, `deploy-railway.md` |
+| 8 | API service: `apps/api`, host allow-list, rate limits, `/health`, the route list, `dev:api` | API, or native apps | 1 | `api.md`, `deploy-railway.md` |
 | 9 | API keys and the pipeline: keys, `withApiKey`, gates, metering, quota emails, the keys page | API | 7, 8 | `api.md` |
 | 10 | Test environments: roles granted by plan, environment pages | API, environments | 9 | `api.md` |
 | 11 | Admin app: operator access, tenant list and detail, disable and enable, key revoke, audit timeline | admin | 2 (and 9 for keys) | `apps.md`, `auth.md` |
@@ -61,7 +61,8 @@ the skill) is already on `main`, so the first issue builds on it.
 | 18 | Retention job and purge: the cron script, claims, win-backs, final notice, purge, unsubscribe | retention | 17, 5 | `lifecycle.md`, `deploy-railway.md` |
 | 19 | Translations: General Translation wiring, language selector, account language, translated emails | i18n | 2, 5 | `apps.md`, `lifecycle.md` |
 | 20 | End-to-end suite: Playwright against built apps, provider mock server, axe in light and dark, the flows built so far | core | 2 | `testing.md` |
-| 21 | Deploy: finish `.railway/railway.ts` for every service (built from the repo root), and in `docs/setup.md` each service's watch paths, the production checklist and the smoke steps | core | every issue above | `deploy-railway.md`, `docs-system.md` |
+| 21 | Deploy: finish `.railway/railway.ts` for every service (built from the repo root), and in `docs/setup.md` each service's watch paths, the production checklist and the smoke steps | core | every other issue filed | `deploy-railway.md`, `docs-system.md` |
+| 22 | Native client routes: `/app/v1/*` in `apps/api`, `withSession`, the session route with provisioning, the minimum app versions, idempotency keys, `packages/contract`, shared handlers | native apps (`sf-mobile`, `sf-desktop`) | 2, 8 (and 7 if it charges) | `native-clients.md`, `api.md`, `auth.md`, `billing.md` |
 
 Later issues extend the end-to-end suite with their own flows; issue 20 sets it
 up once sign-in exists. The product's own first feature is filed by the user
@@ -74,3 +75,6 @@ catalogue rows for the piece, rewrite their dependencies against what already
 exists, and file only those. If the product's patterns differ from the
 references (another database, another auth provider), the spec follows the
 product and says so under Assumptions.
+
+A mobile or desktop app is added with the `sf-mobile` or `sf-desktop` skill,
+which files its own catalogue on top of this one.

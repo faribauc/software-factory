@@ -21,7 +21,9 @@ small while you answer it.
    every round. Write the intent and what's out of scope in two sentences.
 4. **Look at UI changes yourself.** For a `ui` surface, run the app and check
    the changed pages in the browser at desktop and phone width (T3's preview
-   in T3 Code). Record what you saw, with screenshots where you can, and give
+   in T3 Code). A mobile app is checked on a simulator in T3's Device panel,
+   and a desktop app in its own window, as the product's `AGENTS.md` says.
+   Record what you saw, with screenshots where you can, and give
    it to the members. They may not have a browser.
 
 ## 2. Seat the council

@@ -7,7 +7,8 @@ skills before wiring routes or config.
 
 - **Data goes through server functions** (`createServerFn`), each with a zod
   validator on its input. No `/api/*` data routes: `/api/*` belongs to the auth
-  provider's routes.
+  provider's routes. The product's own mobile apps and bundled desktop apps call
+  `apps/api` instead (`native-clients.md`).
 - **Server functions are thin.** They call plain handlers in
   `src/server/handlers/` that take `deps` (database, providers, email,
   analytics) and return values. Tests call handlers with test deps; one
