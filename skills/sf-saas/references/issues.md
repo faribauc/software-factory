@@ -46,7 +46,7 @@ the skill) is already on `main`, so the first issue builds on it.
 | 3 | Teams: memberships, roles, invites, the `/team` page | teams | 2 | `auth.md` |
 | 4 | Observability and consent: scrubber, Sentry and PostHog in apps and server, event catalogue, the consent gate and storage registry, the banner gating PostHog and Sentry session replay, the storage test | core | 2 | `consent.md`, `observability.md`, `ui.md`, `testing.md` |
 | 5 | Email: templates, layout, log and Resend transports | core | 1 | `lifecycle.md` |
-| 6 | Legal pages and, for business products, the terms gate | core | 2 | `lifecycle.md`, `auth.md` |
+| 6 | Legal pages and, for business products, the terms gate. The privacy policy is the `lifecycle.md` baseline plus the decisions doc's Privacy laws, copied into the spec with what each adds | core | 2, 4 | `lifecycle.md`, `auth.md`, `consent.md` |
 | 7 | Billing: Polar client, catalogue and metadata, provisioning, webhook sync, `/billing`, the Polar fake | billing | 2, 5 | `billing.md`, `testing.md` |
 | 8 | API service: `apps/api`, host allow-list, rate limits, `/health`, the route list, `dev:api` | API, or native apps | 1 | `api.md`, `deploy-railway.md` |
 | 9 | API keys and the pipeline: keys, `withApiKey`, gates, metering, quota emails, the keys page | API | 7, 8 | `api.md` |
@@ -65,10 +65,12 @@ the skill) is already on `main`, so the first issue builds on it.
 | 22 | Native client routes: `/app/v1/*` in `apps/api`, `withSession`, the session route with provisioning, the minimum app versions, idempotency keys, `packages/contract`, shared handlers | native apps (`sf-mobile`, `sf-desktop`) | 2, 8 (and 7 if it charges) | `native-clients.md`, `api.md`, `auth.md`, `billing.md` |
 
 Later issues extend the end-to-end suite with their own flows; issue 20 sets it
-up once sign-in exists. Any later issue that adds a tracking tool, an embed or
-a browser storage key lists `consent.md` among its references. The product's
-own first feature is filed by the user through `/sf-spec` once the foundation
-it needs is in.
+up once sign-in exists. Any later issue that adds a tracking tool, an embed or a
+browser storage key lists `consent.md` among its references. Any that adds a
+processor or other recipient lists `lifecycle.md`, updates the policy's
+processor table and re-runs the privacy law check (`interview.md`). The
+product's own first feature is filed by the user through `/sf-spec` once the
+foundation it needs is in.
 
 ## Adding a piece to an existing product
 
@@ -77,6 +79,11 @@ catalogue rows for the piece, rewrite their dependencies against what already
 exists, and file only those. If the product's patterns differ from the
 references (another database, another auth provider), the spec follows the
 product and says so under Assumptions.
+
+A piece that changes an input of the privacy law check (`interview.md`), such as
+a processor, the storage region, the operator, a market, tracking or marketing
+email, re-runs the check. Its spec then updates the decisions doc's "Privacy
+laws" line, the roadmap and the policy.
 
 A mobile or desktop app is added with the `sf-mobile` or `sf-desktop` skill,
 which files its own catalogue on top of this one.

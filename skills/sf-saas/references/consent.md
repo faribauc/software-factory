@@ -33,6 +33,7 @@ the policy and the banner, and decides that handling then.
 by exact name or prefix. Each entry has:
 
 - `category`: `necessary` or `analytics`;
+- `area`: `cookie`, `localStorage`, `sessionStorage` or `indexedDB`;
 - for a cookie, the `Path` and `Domain` it is set with;
 - `provider`: us, or one of the processors named in the privacy policy;
 - `purpose`, in one line;
@@ -40,6 +41,9 @@ by exact name or prefix. Each entry has:
 
 A tool's entries land in the same commit as the tool. The privacy page renders
 its cookie table from this list, so the code and the policy can't drift apart.
+The table never shows the raw key name; its columns are in `lifecycle.md`
+("The privacy policy"). The names stay here for the gate, the cleanup and the
+storage test.
 
 ## The choice
 
