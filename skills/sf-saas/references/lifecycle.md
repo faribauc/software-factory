@@ -65,15 +65,17 @@ policy holds up even where the check missed something.
    | PostHog | Product analytics | Cookieless browser events; server-side events with the user and tenant ids; after consent, browser identification and masked session replay | EU storage, US company |
 
    Each row also gives its transfer safeguard and where to get a copy, and a
-   link to the provider's retention policy (its privacy policy where it has no
-   separate retention page). Define each link once in the page, for the table
-   and item 9 to share. Where these references don't give a company's country
-   or storage location, write a placeholder, never a guess; the same goes for
-   a link that wasn't opened while writing the policy.
+   retention link: the page where the provider says how long it keeps the data
+   the product sends it (a retention page, its documentation or its data
+   processing agreement; its privacy policy only when that covers this data).
+   Define each link once in the page, as one constant the table and item 9
+   both read. Where these references don't give a company's country or storage
+   location, write a placeholder, never a guess; the same goes for a retention
+   link that wasn't opened and checked while writing the policy.
 
    Recipients that act as their own controller get a separate list, each with
-   what it receives, why, its country, a link to its own privacy policy and a
-   retention link as above.
+   what it receives, why, its country, a link to its own privacy policy, and
+   its retention link as above when that is a different page.
    Polar, as merchant of record, goes there: billing details, payment, country
    and tax details; a US-based company. Whether it is its own controller or a
    processor is for the user or counsel to confirm, and the list says so until
@@ -82,18 +84,20 @@ policy holds up even where the check missed something.
    of them is in the operator's own jurisdiction, say that plainly too.
 8. **Who has access.** The categories of staff with access, as a placeholder:
    the founder, support, operators in the admin app.
-9. **Retention.** The product's own periods are stated as numbers, one per
-   kind of data, never only "as long as necessary":
+9. **Retention.** The product's own periods are stated plainly, one per kind
+   of data, with the day counts from `RETENTION`, never only "as long as
+   necessary":
    - account and product data: until deletion, or the purge day in `RETENTION`;
-   - for retention products, the win-back and final-notice days before the
-     purge, from `RETENTION`.
+   - for retention products, the win-back and final-notice days after
+     closing, from `RETENTION`.
 
    What a provider keeps (backups, logs, error and analytics data, Polar's
-   billing records) is never quoted as a figure or left as a placeholder,
-   since the provider sets it and can change it. One entry links each
-   provider's retention policy from item 6, along the lines of: "Copies kept
-   by our providers, including their backups and logs: each deletes them
-   under its own retention policy (Turso, Sentry, PostHog, …)".
+   billing records) is never quoted as a figure, nor given a placeholder for
+   one, since it follows the provider's terms and plan and can change without
+   the policy changing. One entry gives every retention link from item 6
+   (both lists), along the lines of: "What our providers keep, including
+   their backups and logs: each deletes it under its own retention policy
+   (Turso, Sentry, PostHog, Polar, …)".
 10. **Rights.** Access, correction, deletion, restriction, objection (including
     to marketing) and portability, plus any right the check adds. How to use
     them: the export on `/account` (the copy in a structured, commonly used

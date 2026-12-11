@@ -103,7 +103,7 @@ Retention adds an index on `(retentionQueue, retentionDueAt)` for the due query.
   `turso db create <new> --from-db <db> --timestamp <RFC3339>`. It never
   restores in place; switching `TURSO_DATABASE_URL` to the copy is the restore.
   The window depends on the Turso plan (24 hours on Free); the privacy policy
-  states it.
+  links Turso's retention page rather than stating it (`lifecycle.md`).
 
 ## Purge
 
