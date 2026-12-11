@@ -78,5 +78,10 @@ exists, and file only those. If the product's patterns differ from the
 references (another database, another auth provider), the spec follows the
 product and says so under Assumptions.
 
+A piece that changes an input of the privacy law check (`interview.md`), such
+as a processor, the storage region, the operator, a market or tracking,
+re-runs the check. Its spec then updates the decisions doc's "Privacy laws"
+line, the roadmap and the policy.
+
 A mobile or desktop app is added with the `sf-mobile` or `sf-desktop` skill,
 which files its own catalogue on top of this one.

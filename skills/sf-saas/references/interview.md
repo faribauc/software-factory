@@ -66,8 +66,8 @@ a recommendation wherever the answer isn't free text.
    responsible for protecting personal information; and the privacy contact
    email. Nothing is pre-filled. The answer fills the policy's "operated by"
    section (`lifecycle.md`, "The privacy policy").
-5. The privacy law check (below) runs after round 6, once the stack is
-   settled.
+5. The privacy law check (below) runs after the stack round, once the stack
+   is settled.
 
 **Round 6: the stack**, only for rows below the answers put in doubt.
 
@@ -112,12 +112,12 @@ it in the issues.
 
 ## The privacy law check
 
-It runs after round 6, once the operator, the Region and the processors are
-settled. If any of them changes later, run it again for that change and have
-the user confirm again. It finds the privacy laws that apply to this product,
-so the policy (`lifecycle.md`, "The privacy policy") can add what each one
-asks. The skill names no law itself: the check does,
-for each product. Say plainly that this is not legal advice.
+It runs after the stack round, once the operator, the Region and the
+processors are settled. If any of its inputs (below) changes later, run it
+again for that change and have the user confirm again. It finds the privacy
+laws that apply to this product, so the policy (`lifecycle.md`, "The privacy
+policy") can add what each one asks. The skill names no law itself; the check
+does, for each product. Say plainly that this is not legal advice.
 
 **Inputs:**
 
@@ -183,9 +183,9 @@ apply, the laws checked that don't apply (one line each on why), then the
 deciding questions. The user confirms the list.
 
 **Record** in the decisions doc an "Operator" line and a "Privacy laws" line:
-each law with its regulator, its source and how it was read, what it adds and
-the operator's work, plus each deciding question's answer, or the assumption
-still in use when the user defers it. A market the user blocks is recorded
-there too. The operator's work goes in `docs/roadmap.md` as a pre-launch list
-marked "not code" (`lifecycle.md`); blocking a market, when chosen, is a
-separate roadmap item.
+each law with its regulator and complaint link, its source and how it was read,
+what it adds and the operator's work, plus each deciding question's answer, or
+the assumption still in use when the user defers it. A market the user blocks is
+recorded there too. The operator's work goes in `docs/roadmap.md` as a
+pre-launch list marked "not code" (`lifecycle.md`); blocking a market, when
+chosen, is a separate pre-launch roadmap item.

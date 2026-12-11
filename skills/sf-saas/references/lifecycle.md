@@ -6,7 +6,7 @@ Public `/privacy` and `/terms` on the site (or the dashboard when there's no
 site), plus `/data-deletion` for consumer products. OAuth providers (Google's
 consent screen, Meta's app settings) need these URLs before a public launch.
 
-- A version (business products, for the terms gate), and the privacy policy's
+- A version (business products, for the terms gate), and each page's
   effective and last-updated dates, in `LEGAL` (`repo.md`); change them
   whenever the text changes.
 - Each page has its own tab title.
@@ -107,9 +107,9 @@ policy holds up even where the check missed something.
     gives it.
 15. **Security.** An optional short paragraph on the measures taken, in
     general terms, with no configuration details.
-16. **Changes.** The effective date changes. Business products re-prompt
-    through the terms gate (`auth.md`); consumer products show a notice at the
-    next sign-in or send it by email, as the user's copy says.
+16. **Changes.** The dates change. Business products bump the privacy version
+    the terms gate reads, so it re-prompts (`auth.md`); consumer products show
+    a notice at the next sign-in or send it by email, as the user's copy says.
 17. **Business products: subprocessors.** The processor table is the
     subprocessor list, and the terms or the data processing agreement authorise
     it. Customers are told before a subprocessor is added or replaced, with
@@ -124,7 +124,8 @@ pre-launch list:
 
 - the work the privacy law check found (`interview.md`);
 - whether Polar is a processor or its own controller, confirmed;
-- for consumer products, how the notice of policy changes goes out.
+- for consumer products, how the notice of policy changes goes out;
+- for business products, how the subprocessor notice goes out.
 
 Signing each processor's data processing agreement is already a setup step
 (`docs-system.md`).
