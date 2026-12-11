@@ -42,6 +42,7 @@ Read the one you need when you need it.
 | [ui.md](references/ui.md) | The design system package, Storybook, themes, the design phase and screens |
 | [lifecycle.md](references/lifecycle.md) | Legal pages, export, deletion or retention, purge, email |
 | [observability.md](references/observability.md) | Sentry, PostHog, scrubbing |
+| [consent.md](references/consent.md) | Tracking consent: categories, the storage registry, the gate, the banner, withdrawal |
 | [testing.md](references/testing.md) | The test kit, provider fakes, end to end, accessibility, coverage gates |
 | [deploy-railway.md](references/deploy-railway.md) | Railway services, `.railway/railway.ts`, Turso, domains, production auth |
 | [deploy-aws.md](references/deploy-aws.md) | The move to AWS when a product outgrows Railway |
@@ -95,7 +96,11 @@ uncommitted until the user approves:
   anti-references, design principles, accessibility (`docs-system.md`).
 - `docs/architecture.md`: the pieces and where each runs, then **Decisions**,
   one line each: *chose X over Y because Z*, covering every row of the
-  interview table, including the defaults kept.
+  interview table, including the defaults kept. The Region line also says
+  where data lives: the apps and the database in that region, PostHog and
+  Sentry in the EU (`observability.md`), and the auth provider, Polar and
+  Resend, which are US-based companies whatever the region, so nobody reads
+  "EU hosting" as all data staying in the EU.
 - `docs/roadmap.md`: what was left out on purpose and where it would go.
 - The issue plan: the issues from `issues.md` this product gets, in order.
 
@@ -166,6 +171,8 @@ Each reference has its own area's rules. These hold everywhere:
 - **Secrets never live in code, client bundles or committed files.** Only public
   identifiers reach the browser (`VITE_*`).
 - **Every browser input is validated on the server**, where it's received.
+- **Nothing that needs consent runs before it**, and every browser storage key
+  is in the registry (`consent.md`).
 - **Every webhook is signature-checked first**, and replays are safe.
 - **Writes that must happen once are idempotent:** derived ids, conditional
   writes, claim then act.

@@ -24,9 +24,9 @@ writes queries.
   tests.
 - Use a **database** token (`turso db tokens create <db>`), never a Platform API
   token; `--read-only` for anything that only reads.
-- Create the Turso database in the region nearest the Railway region; every
-  query crosses the network, so keep round trips per request low (one batch
-  rather than several queries).
+- The Turso database sits next to the Railway services (`deploy-railway.md`,
+  "Region"). Every query still crosses the network, so keep round trips per
+  request low (one batch rather than several queries).
 
 ## Migrations
 
