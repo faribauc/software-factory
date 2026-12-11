@@ -6,12 +6,13 @@ Public `/privacy` and `/terms` on the site (or the dashboard when there's no
 site), plus `/data-deletion` for consumer products. OAuth providers (Google's
 consent screen, Meta's app settings) need these URLs before a public launch.
 
-- A version (business products, for the terms gate) or an effective date in
-  config; change it whenever the text changes.
+- A version (business products, for the terms gate), and the privacy policy's
+  effective and last-updated dates, in `LEGAL` (`repo.md`); change them
+  whenever the text changes.
 - Each page has its own tab title.
 - The copy is the user's: write placeholders marked as such. The operator's
-  details are the exception: they come from the interview (`interview.md`,
-  round 5).
+  details are the exception: they come from the decisions doc's "Operator"
+  line (`interview.md`, round 5).
 
 ### The privacy policy
 
@@ -25,7 +26,8 @@ policy holds up even where the check missed something.
    reader's questions ("What do we collect?"), short sections, no jargon.
 2. **Operated by.** "<Product> is operated by <legal name>", with its address,
    the privacy contact email, and the title and contact of the
-   person responsible for protecting personal information.
+   person responsible for protecting personal information, all from the
+   decisions doc's "Operator" line.
 3. **Dates.** The effective date and the date of the last update, from `LEGAL`
    in config.
 4. **What, how and why.** What is collected, by category (account, product
@@ -40,12 +42,13 @@ policy holds up even where the check missed something.
    | Running the account, billing, account emails | Contract |
    | Security, abuse protection, the audit trail, error monitoring | Legitimate interest: keeping the service secure and working |
    | Cookieless analytics and server-side events | Legitimate interest: improving the product |
-   | Analytics with identifiers, session replay | Consent |
+   | Analytics that stores an identifier on the device, session replay | Consent |
    | Win-back emails, and keeping a closed account until the purge (business products) | Legitimate interest: winning former customers back, and letting them reopen |
+
 5. **Required or optional.** What is required and what happens without it: no
    account without an email, no paid plan without billing details. Analytics
-   with identifiers is optional, and declining it changes nothing in the
-   product.
+   that stores an identifier on the device is optional, and declining it
+   changes nothing in the product.
 6. **Processors, by name.** A table of every processor the product uses: its
    name, role, what it receives, where it stores data, the country the company
    is based in, and the transfer safeguard an applicable law calls for (a
@@ -59,10 +62,11 @@ policy holds up even where the check missed something.
    | Turso | Database | All account and product data, and backups | The location paired with that region (`deploy-railway.md`) |
    | Resend | Email delivery | Email address, name, message content | US-based company |
    | Sentry | Error monitoring | Scrubbed errors and traces with the user id; masked session replay after consent | EU storage, US company |
-   | PostHog | Product analytics | Cookieless events; after consent, the user and tenant ids and masked session replay | EU storage, US company |
+   | PostHog | Product analytics | Cookieless browser events; server-side events with the user and tenant ids; after consent, browser identification and masked session replay | EU storage, US company |
 
-   Where the repo doesn't say a company's home country, write a placeholder,
-   never a guess.
+   Each row also gives its transfer safeguard and where to get a copy. Where
+   these references don't give a company's country or storage location, write
+   a placeholder, never a guess.
 
    Recipients that act as their own controller get a separate list, each with
    what it receives, why, its country and a link to its own privacy policy.
@@ -86,7 +90,8 @@ policy holds up even where the check missed something.
     format: JSON), delete now or close, unsubscribe, and the privacy contact for
     the rest.
 11. **Tracking.** Functions that can identify, locate or profile a person
-    (`identify()`, behaviour analytics, session replay) are off by default.
+    from the device (`identify()` in the browser, analytics that stores an
+    identifier on the device, session replay) are off by default.
     They turn on only through **Accept** on the banner, and "Privacy choices"
     turns them off as easily (`consent.md`). Session replay is masked. If the
     analytics tool derives a location from the IP address, the policy says so:
@@ -100,7 +105,8 @@ policy holds up even where the check missed something.
     purpose, category, area, lifetime and provider of each entry, never the
     raw key name. The provider is "us" or the processor's name as the policy
     gives it.
-15. **Security.** An optional short paragraph on the measures taken.
+15. **Security.** An optional short paragraph on the measures taken, in
+    general terms, with no configuration details.
 16. **Changes.** The effective date changes. Business products re-prompt
     through the terms gate (`auth.md`); consumer products show a notice at the
     next sign-in or send it by email, as the user's copy says.
@@ -117,8 +123,11 @@ The policy rests on each of these. They go in `docs/roadmap.md` as a
 pre-launch list:
 
 - the work the privacy law check found (`interview.md`);
-- each processor's data processing agreement, signed (`docs-system.md`);
-- whether Polar is a processor or its own controller, confirmed.
+- whether Polar is a processor or its own controller, confirmed;
+- for consumer products, how the notice of policy changes goes out.
+
+Signing each processor's data processing agreement is already a setup step
+(`docs-system.md`).
 
 ## Export
 

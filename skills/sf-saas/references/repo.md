@@ -153,7 +153,7 @@ holds no secrets.
 | `apiKeyPrefixForRole()` | `<keyPrefix>_live_` for production, `<keyPrefix>_test_` otherwise |
 | `EMAIL` | Sender, support and alerts addresses |
 | `RETENTION` | Win-back and final-notice days, the purge day (retention products) |
-| `LEGAL` | Terms and privacy versions or effective date |
+| `LEGAL` | Terms and privacy versions; the privacy policy's effective and last-updated dates |
 | Limits | API rate limits, body cap, analytics host |
 
 Rules: derive, don't repeat; no secrets; no tier names. Test the derivations:

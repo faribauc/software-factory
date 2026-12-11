@@ -17,10 +17,10 @@ a recommendation wherever the answer isn't free text.
    tenant per user.
 3. Name, slug, apex domain, and the GitHub owner for the private repository.
 4. Languages the users read. More than one means translations (`apps.md`).
-5. Where are most users: the EU, the US (east or west), elsewhere, or
-   worldwide? This gives the tax note in round 4, the markets for the privacy
-   law check (round 5) and the Region challenge. It doesn't pick the region on
-   its own: the Region row defaults to US East.
+5. Where are most users: the EU, the US (east or west), or elsewhere
+   (worldwide included)? This gives the tax note in round 4, the starting
+   point for the privacy law check's markets, and the Region challenge. It
+   doesn't pick the region on its own: the Region row defaults to US East.
 6. Does it sell to businesses in the EU? Yes raises the Region challenge: ask
    whether those customers require their data hosted in the EU.
 
@@ -50,7 +50,7 @@ a recommendation wherever the answer isn't free text.
    Polar metadata, never code). Which plan every new account starts on.
 3. The tax note in the decisions doc comes from round 1's answer on where
    users are (Polar is the merchant of record, so it collects tax). Ask for
-   the main countries only when that answer was "elsewhere" or "worldwide".
+   the main countries only when that answer was "elsewhere".
 
 **Round 5: accounts and legal**
 
@@ -66,8 +66,8 @@ a recommendation wherever the answer isn't free text.
    responsible for protecting personal information; and the privacy contact
    email. Nothing is pre-filled. The answer fills the policy's "operated by"
    section (`lifecycle.md`, "The privacy policy").
-5. Run the privacy law check (below) and have the user confirm its list and
-   answer its deciding questions.
+5. The privacy law check (below) runs after round 6, once the stack is
+   settled.
 
 **Round 6: the stack**, only for rows below the answers put in doubt.
 
@@ -112,22 +112,25 @@ it in the issues.
 
 ## The privacy law check
 
-Round 5 runs it once the operator is known. It finds the privacy laws that
-apply to this product, so the policy (`lifecycle.md`, "The privacy policy")
-can add what each one asks. The skill names no law itself: the check does,
+It runs after round 6, once the operator, the Region and the processors are
+settled. If any of them changes later, run it again for that change and have
+the user confirm again. It finds the privacy laws that apply to this product,
+so the policy (`lifecycle.md`, "The privacy policy") can add what each one
+asks. The skill names no law itself: the check does,
 for each product. Say plainly that this is not legal advice.
 
 **Inputs:**
 
 - where the operator is;
-- the markets the product targets. When round 1's answer is "worldwide" or
-  "elsewhere", ask which markets it actually targets, through its languages,
-  currencies or marketing;
+- the markets the product targets, confirmed with the user whatever round 1's
+  answer was: through its languages, currencies or marketing, starting from
+  round 4's countries when it asked for them;
 - business or consumer product, and whether it sends marketing email and uses
   tracking;
 - where data is stored: the Region row, the EU for tracking
-  (`observability.md`), and every processor or other recipient in the plan
-  with its company's country, hosting and database included.
+  (`observability.md`), and every processor or other recipient in the plan,
+  including the hosting and database processors, each with its company's
+  country.
 
 **Scope.** Privacy laws, plus the rules on cookies and device storage and on
 marketing email. Check the laws of:
@@ -155,6 +158,9 @@ users as they come, or block them.
 - the operator's work it requires outside code: an assessment, a written
   agreement, a representative, a registration, a breach register and notices.
 
+Search by jurisdiction and topic, never with the operator's name, its address
+or the product's name.
+
 **When an official site blocks automated reading**, use the first fallback
 that loads, skipping any hosted on the same blocked site, and name it:
 
@@ -178,6 +184,8 @@ deciding questions. The user confirms the list.
 
 **Record** in the decisions doc an "Operator" line and a "Privacy laws" line:
 each law with its regulator, its source and how it was read, what it adds and
-the operator's work, plus the answers to the deciding questions. The
-operator's work also goes in `docs/roadmap.md` as a pre-launch list marked
-"not code" (`lifecycle.md`).
+the operator's work, plus each deciding question's answer, or the assumption
+still in use when the user defers it. A market the user blocks is recorded
+there too. The operator's work goes in `docs/roadmap.md` as a pre-launch list
+marked "not code" (`lifecycle.md`); blocking a market, when chosen, is a
+separate roadmap item.
