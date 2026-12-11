@@ -86,6 +86,12 @@ change it learns of this way as on its own: `granted` starts the tools, while
   banner. As specified, the marketing site and the admin app are such apps.
 - It is the `ConsentBanner` pattern from `packages/ui` (`ui.md`). Its one
   sentence says what is measured and recorded, and links to `/privacy`.
+- It follows the product's design language and the direction picked in the
+  design phase (`ui.md`, "Design phase"), like any other part of the app. It's
+  built from the design system's own components and tokens (`Button`; the
+  surface, type and spacing tokens) in light and dark, and its sentence takes
+  its voice from the brand personality in `PRODUCT.md`. No stock
+  consent-widget styling, third-party widget or one-off CSS.
 - It comes first in the DOM and the tab order, though it shows at the bottom,
   so keyboard and screen-reader users reach it before the page. The page keeps
   focused elements clear of it (`scroll-padding-bottom`).
