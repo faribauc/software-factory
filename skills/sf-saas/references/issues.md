@@ -65,10 +65,12 @@ the skill) is already on `main`, so the first issue builds on it.
 | 22 | Native client routes: `/app/v1/*` in `apps/api`, `withSession`, the session route with provisioning, the minimum app versions, idempotency keys, `packages/contract`, shared handlers | native apps (`sf-mobile`, `sf-desktop`) | 2, 8 (and 7 if it charges) | `native-clients.md`, `api.md`, `auth.md`, `billing.md` |
 
 Later issues extend the end-to-end suite with their own flows; issue 20 sets it
-up once sign-in exists. Any later issue that adds a tracking tool, an embed or
-a browser storage key lists `consent.md` among its references. The product's
-own first feature is filed by the user through `/sf-spec` once the foundation
-it needs is in.
+up once sign-in exists. Any later issue that adds a tracking tool, an embed or a
+browser storage key lists `consent.md` among its references. Any that adds a
+processor or other recipient lists `lifecycle.md`, updates the policy's
+processor table and re-runs the privacy law check (`interview.md`). The
+product's own first feature is filed by the user through `/sf-spec` once the
+foundation it needs is in.
 
 ## Adding a piece to an existing product
 
@@ -78,10 +80,10 @@ exists, and file only those. If the product's patterns differ from the
 references (another database, another auth provider), the spec follows the
 product and says so under Assumptions.
 
-A piece that changes an input of the privacy law check (`interview.md`), such
-as a processor, the storage region, the operator, a market or tracking,
-re-runs the check. Its spec then updates the decisions doc's "Privacy laws"
-line, the roadmap and the policy.
+A piece that changes an input of the privacy law check (`interview.md`), such as
+a processor, the storage region, the operator, a market, tracking or marketing
+email, re-runs the check. Its spec then updates the decisions doc's "Privacy
+laws" line, the roadmap and the policy.
 
 A mobile or desktop app is added with the `sf-mobile` or `sf-desktop` skill,
 which files its own catalogue on top of this one.
