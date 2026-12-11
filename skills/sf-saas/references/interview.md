@@ -17,11 +17,12 @@ a recommendation wherever the answer isn't free text.
    tenant per user.
 3. Name, slug, apex domain, and the GitHub owner for the private repository.
 4. Languages the users read. More than one means translations (`apps.md`).
-5. Where are most users: the EU, the US (east or west), or elsewhere? This
-   picks the hosting region (the Region row below) and gives the tax note in
-   round 4.
-6. Does it sell to businesses in the EU? Yes means EU hosting even when most
-   users are elsewhere.
+5. Where are most users: the EU, the US (east or west), elsewhere, or
+   worldwide? This gives the tax note in round 4, the markets for the privacy
+   law check (round 5) and the Region challenge. It doesn't pick the region on
+   its own: the Region row defaults to US East.
+6. Does it sell to businesses in the EU? Yes raises the Region challenge: ask
+   whether those customers require their data hosted in the EU.
 
 **Round 2: the look**
 
@@ -49,7 +50,7 @@ a recommendation wherever the answer isn't free text.
    Polar metadata, never code). Which plan every new account starts on.
 3. The tax note in the decisions doc comes from round 1's answer on where
    users are (Polar is the merchant of record, so it collects tax). Ask for
-   the main countries only when that answer was "elsewhere".
+   the main countries only when that answer was "elsewhere" or "worldwide".
 
 **Round 5: accounts and legal**
 
@@ -60,6 +61,13 @@ a recommendation wherever the answer isn't free text.
    before use, re-prompted on a new version); consumer products only link the
    pages. Confirm.
 3. Who writes the legal copy. The skill writes placeholders marked as such.
+4. Who operates the product: the business's legal name and address, with the
+   province or state and the country; the title and contact of the person
+   responsible for protecting personal information; and the privacy contact
+   email. Nothing is pre-filled. The answer fills the policy's "operated by"
+   section (`lifecycle.md`, "The privacy policy").
+5. Run the privacy law check (below) and have the user confirm its list and
+   answer its deciding questions.
 
 **Round 6: the stack**, only for rows below the answers put in doubt.
 
@@ -81,7 +89,7 @@ otherwise state the default in the decisions doc and move on.
 | Queries | Drizzle | Raw SQL in one module; Kysely | Never by default |
 | Migrations | drizzle-kit migrations applied by Railway's pre-deploy command | Migrate when the connection opens | A single-service product where the deploy step isn't available |
 | Hosting | Railway; AWS as the later move | Railway only; Cloudflare Workers; Fly.io | Compliance, a required AWS region or service, traffic Railway can't carry economically, or a managed WAF needed before launch (`deploy-aws.md`) |
-| Region | The Railway region nearest most users, with Turso next to it (`deploy-railway.md`, "Region"): EU when users are mostly in the EU or it sells to EU businesses; US West when most users are on the US west coast; US East for the rest of the US and as the default for "elsewhere", unless another region in `deploy-railway.md` is nearer | The other region; several regions | A customer contract requires a data location, or latency hurts a large second user base. Several regions is a later move, noted in `docs/roadmap.md` |
+| Region | US East (Virginia) for every product, with Turso next to it (`deploy-railway.md`, "Region"). Tracking stays in the EU whatever the region (`observability.md`) | US West; EU; several regions | A customer contract requires a data location (EU business customers who require EU hosting), or most users are far from US East and latency hurts them. Several regions is a later move, noted in `docs/roadmap.md` |
 | API service | Its own Railway service on `api.<domain>`, with webhooks and MCP | Routes inside the dashboard | Never by default |
 | Edge protection | Host allow-list, per-IP and per-key limits and body caps in the app; Cloudflare DNS only | Cloudflare proxy and WAF from day one | Abuse shows up, or the product is a likely target from launch |
 | Marketing site | Its own Railway service serving the prerendered files | Cloudflare Pages; served by the dashboard | Branch preview URLs for the site matter |
@@ -101,3 +109,75 @@ otherwise state the default in the decisions doc and move on.
 When the user's answer contradicts their own default, record it in the
 decisions doc as a decision (*chose X over the usual Y because Z*), and follow
 it in the issues.
+
+## The privacy law check
+
+Round 5 runs it once the operator is known. It finds the privacy laws that
+apply to this product, so the policy (`lifecycle.md`, "The privacy policy")
+can add what each one asks. The skill names no law itself: the check does,
+for each product. Say plainly that this is not legal advice.
+
+**Inputs:**
+
+- where the operator is;
+- the markets the product targets. When round 1's answer is "worldwide" or
+  "elsewhere", ask which markets it actually targets, through its languages,
+  currencies or marketing;
+- business or consumer product, and whether it sends marketing email and uses
+  tracking;
+- where data is stored: the Region row, the EU for tracking
+  (`observability.md`), and every processor or other recipient in the plan
+  with its company's country, hosting and database included.
+
+**Scope.** Privacy laws, plus the rules on cookies and device storage and on
+marketing email. Check the laws of:
+
+- the operator's own jurisdiction, at every level (national, and provincial or
+  state);
+- each targeted market;
+- each market the product reaches through what it does there, such as tracking
+  people;
+- a place where data is stored, only where its law reaches the operator.
+
+A law that applies through the operator's own establishment covers all its
+users, wherever they are. Every other market becomes one question: accept its
+users as they come, or block them.
+
+**For each law that applies:**
+
+- its name;
+- its regulator or enforcer (a cookie or email rule may have a different one
+  from the privacy law), with a link to where to complain if one exists;
+- a link to an official source, marked as read, read through a fallback
+  (named), or not read: from memory, or seen only in search results;
+- one line on why it applies;
+- what it adds to the policy beyond the baseline;
+- the operator's work it requires outside code: an assessment, a written
+  agreement, a representative, a registration, a breach register and notices.
+
+**When an official site blocks automated reading**, use the first fallback
+that loads, skipping any hosted on the same blocked site, and name it:
+
+1. the official gazette, or the amending act (then say later amendments
+   weren't checked);
+2. the regulator's own guidance, or its published copy of the law;
+3. another government's official copy.
+
+**Ask a deciding question** for anything unclear rather than guessing, each
+with the assumption used until the user answers:
+
+- whether a law with reach outside its borders applies;
+- scale thresholds: yearly revenue, users per market;
+- whether children (under 16, or under 13) will use the product;
+- whether to block a market rather than comply with its law;
+- any recipient whose company country is unknown.
+
+**Report in this order:** the inputs and the assumed markets, the laws that
+apply, the laws checked that don't apply (one line each on why), then the
+deciding questions. The user confirms the list.
+
+**Record** in the decisions doc an "Operator" line and a "Privacy laws" line:
+each law with its regulator, its source and how it was read, what it adds and
+the operator's work, plus the answers to the deciding questions. The
+operator's work also goes in `docs/roadmap.md` as a pre-launch list marked
+"not code" (`lifecycle.md`).

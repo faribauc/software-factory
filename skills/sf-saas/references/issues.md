@@ -46,7 +46,7 @@ the skill) is already on `main`, so the first issue builds on it.
 | 3 | Teams: memberships, roles, invites, the `/team` page | teams | 2 | `auth.md` |
 | 4 | Observability and consent: scrubber, Sentry and PostHog in apps and server, event catalogue, the consent gate and storage registry, the banner gating PostHog and Sentry session replay, the storage test | core | 2 | `consent.md`, `observability.md`, `ui.md`, `testing.md` |
 | 5 | Email: templates, layout, log and Resend transports | core | 1 | `lifecycle.md` |
-| 6 | Legal pages and, for business products, the terms gate | core | 2 | `lifecycle.md`, `auth.md` |
+| 6 | Legal pages and, for business products, the terms gate. The privacy policy is the `lifecycle.md` baseline plus the decisions doc's Privacy laws, copied into the spec with what each adds | core | 2 | `lifecycle.md`, `auth.md`, `interview.md` |
 | 7 | Billing: Polar client, catalogue and metadata, provisioning, webhook sync, `/billing`, the Polar fake | billing | 2, 5 | `billing.md`, `testing.md` |
 | 8 | API service: `apps/api`, host allow-list, rate limits, `/health`, the route list, `dev:api` | API, or native apps | 1 | `api.md`, `deploy-railway.md` |
 | 9 | API keys and the pipeline: keys, `withApiKey`, gates, metering, quota emails, the keys page | API | 7, 8 | `api.md` |

@@ -21,14 +21,14 @@ Services that call each other use Railway's private network
 ## Region
 
 Every service runs in the one region the interview chose (`interview.md`,
-Region), and the Turso databases sit next to it, so each query stays a short
-round trip.
+Region; US East unless the user picked another), and the Turso databases sit
+next to it, so each query stays a short round trip.
 
-| Users | Railway region | Turso location |
+| Region | Railway region | Turso location |
 | --- | --- | --- |
-| EU | EU West, Amsterdam: `europe-west4-drams3a` | Ireland: `aws-eu-west-1` |
-| US East | US East, Virginia: `us-east4-eqdc4a` | N. Virginia: `aws-us-east-1` |
+| US East (default) | US East, Virginia: `us-east4-eqdc4a` | N. Virginia: `aws-us-east-1` |
 | US West | US West, California: `us-west2` | Oregon: `aws-us-west-2` |
+| EU | EU West, Amsterdam: `europe-west4-drams3a` | Ireland: `aws-eu-west-1` |
 
 Checked on 2026-12-11 against Railway's regions page and IaC reference, and
 Turso's locations API. Railway also has Southeast Asia (Singapore,
