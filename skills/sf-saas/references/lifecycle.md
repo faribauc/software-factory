@@ -96,8 +96,8 @@ policy holds up even where the check missed something.
    one, since it follows the provider's terms and plan and can change without
    the policy changing. One entry gives every retention link from item 6
    (both lists), along the lines of: "What our providers keep, including
-   their backups and logs: each deletes it under its own retention policy
-   (Turso, Sentry, PostHog, Polar, …)".
+   backups, logs, error and analytics data, and billing records: each deletes
+   it under its own retention policy (Turso, Sentry, PostHog, Polar, …)".
 10. **Rights.** Access, correction, deletion, restriction, objection (including
     to marketing) and portability, plus any right the check adds. How to use
     them: the export on `/account` (the copy in a structured, commonly used
