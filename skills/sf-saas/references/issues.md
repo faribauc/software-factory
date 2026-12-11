@@ -44,7 +44,7 @@ the skill) is already on `main`, so the first issue builds on it.
 | 1 | Data layer: Drizzle schema for the tenant, membership and audit tables, migrations runner, `freshDb()`, tenant-first repositories | core | skeleton | `data.md`, `testing.md` |
 | 2 | Sign-in and the tenant boundary: provider wiring, provisioning (`ensureTenant` or `/welcome`), `customerCall`, the security registry test, auth pages, the app shell with its theme toggle wired, the fake auth provider | core | 1 | `auth.md`, `apps.md`, `ui.md`, `testing.md` |
 | 3 | Teams: memberships, roles, invites, the `/team` page | teams | 2 | `auth.md` |
-| 4 | Observability: scrubber, Sentry and PostHog in apps and server, consent banner, event catalogue | core | 2 | `observability.md`, `ui.md` |
+| 4 | Observability and consent: scrubber, Sentry and PostHog in apps and server, event catalogue, the consent gate and storage registry, the banner gating PostHog and Sentry session replay, the storage test | core | 2 | `consent.md`, `observability.md`, `ui.md`, `testing.md` |
 | 5 | Email: templates, layout, log and Resend transports | core | 1 | `lifecycle.md` |
 | 6 | Legal pages and, for business products, the terms gate | core | 2 | `lifecycle.md`, `auth.md` |
 | 7 | Billing: Polar client, catalogue and metadata, provisioning, webhook sync, `/billing`, the Polar fake | billing | 2, 5 | `billing.md`, `testing.md` |
@@ -65,8 +65,10 @@ the skill) is already on `main`, so the first issue builds on it.
 | 22 | Native client routes: `/app/v1/*` in `apps/api`, `withSession`, the session route with provisioning, the minimum app versions, idempotency keys, `packages/contract`, shared handlers | native apps (`sf-mobile`, `sf-desktop`) | 2, 8 (and 7 if it charges) | `native-clients.md`, `api.md`, `auth.md`, `billing.md` |
 
 Later issues extend the end-to-end suite with their own flows; issue 20 sets it
-up once sign-in exists. The product's own first feature is filed by the user
-through `/sf-spec` once the foundation it needs is in.
+up once sign-in exists. Any later issue that adds a tracking tool, an embed or
+a browser storage key lists `consent.md` among its references. The product's
+own first feature is filed by the user through `/sf-spec` once the foundation
+it needs is in.
 
 ## Adding a piece to an existing product
 

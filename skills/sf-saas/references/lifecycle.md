@@ -8,7 +8,13 @@ consent screen, Meta's app settings) need these URLs before a public launch.
 
 - The privacy policy lists the processors (the auth provider, Polar, Railway,
   Turso, Resend, Sentry, PostHog), the retention period, and the backup window
-  (the Turso plan's point-in-time recovery).
+  (the Turso plan's point-in-time recovery). It also covers (`consent.md`):
+  - what is measured and recorded, and that session replay is masked;
+  - the cookie table, rendered from the storage registry;
+  - where each processor stores data, and for the US-based ones (the auth
+    provider, Polar, Resend) the transfer basis: the EU-US Data Privacy
+    Framework or Standard Contractual Clauses;
+  - how to change the choice: the "Privacy choices" link.
 - A version (business products, for the terms gate) or an effective date in
   config; change it whenever the text changes.
 - Each page has its own tab title.

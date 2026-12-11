@@ -147,7 +147,7 @@ settings form, a home. Storybook covers each kind once.
 
 | Pattern | For |
 | --- | --- |
-| `AppShell`, `NavLink` | The signed-in layout: header, home link, nav, account area, `ThemeToggle` |
+| `AppShell`, `NavLink` | The signed-in layout: header, home link, nav, account area (with the "Privacy choices" link when the app has an analytics tool; pages outside it carry the link in their footer, `consent.md`), `ThemeToggle` |
 | `ThemeToggle` | Light, dark or system, from a value and an `onChange` |
 | `PageHeader` | The page's h1, a badge outside the heading, description, actions |
 | `CenteredMessage` | Whole-page errors, not found, signed out, not authorized |
@@ -157,7 +157,7 @@ settings form, a home. Storybook covers each kind once.
 | `CopyButton`, `SecretField` | Copy; a secret shown once |
 | `CodeBlock` | Commands and snippets |
 | `TypedConfirmDialog` | Destructive actions confirmed by typing a name |
-| `ConsentBanner` | Analytics consent |
+| `ConsentBanner` | Analytics consent (`consent.md`): a non-modal region at the bottom of the page with an accessible name; one sentence on what is measured and recorded, linking to `/privacy`; **Accept** and **Decline** of equal weight, nothing pre-selected; first in the tab order, no focus trap, focus moved to it when reopened and returned to the link when answered; takes the value and an `onChange` like `ThemeToggle`; a story per state |
 | `Logo` | The SVG mark plus the product name from config in the brand font (see the design phase) |
 
 Add only those the product's screens use.

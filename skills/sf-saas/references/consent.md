@@ -1,0 +1,130 @@
+# Consent for tracking (browser apps)
+
+Every product meets the basic tracking rules from its first commit, whatever
+tools it adds later. Everything a browser app stores or loads gets a category.
+Whatever needs consent waits behind one banner, and a test keeps it that way.
+This covers browser apps. Native apps aren't covered yet; that's a follow-up
+for `sf-mobile` and `sf-desktop`. It is an engineering baseline, not legal
+advice, and the legal copy is the user's (`lifecycle.md`).
+
+## Categories
+
+| Category | What | Consent |
+| --- | --- | --- |
+| Necessary | The sign-in session and CSRF cookies, the `consent` cookie itself, preferences written only when the user picks them (`theme`, locale), security and abuse protection | No; listed in the privacy policy |
+| Analytics | Anything that stores or reads an identifier on the device to measure or record use: persistent analytics ids, session replay in any tool, `identify()`, embeds and widgets that set their own cookies | Yes |
+
+Measurement that stores nothing in the browser and goes through the scrubber
+needs no consent, but the privacy policy describes it. That covers Sentry errors
+and traces, cookieless PostHog events, and server-side captures
+(`observability.md`).
+
+A new tool, embed or script gets its category before it ships. When in doubt,
+it's analytics.
+
+Marketing and advertising are not covered: no ad pixels and no "do not sell or
+share" handling. The first product that needs them adds a category, updates
+the policy and the banner, and decides that handling then.
+
+## The registry
+
+`packages/start-kit` exports one typed list of every cookie, `localStorage` or
+`sessionStorage` key and IndexedDB database the browser apps may set, matched
+by exact name or prefix. Each entry has:
+
+- `category`: `necessary` or `analytics`;
+- for a cookie, the `Path` and `Domain` it is set with;
+- `provider`: us, or one of the processors named in the privacy policy;
+- `purpose`, in one line;
+- `lifetime`.
+
+A tool's entries land in the same commit as the tool. The privacy page renders
+its cookie table from this list, so the code and the policy can't drift apart.
+
+## The choice
+
+A `consent` cookie holds `granted` or `denied`. It uses the same attributes as
+the `theme` cookie (`ui.md`, "Themes"), so every app on the
+product's domain shares it. Its `Max-Age` is 6 months, and then the banner asks
+again. It is written only when the user answers, and any other value counts as
+no answer. The app writes it from a server response (`Set-Cookie`), not from
+script, because Safari caps cookies written by script at 7 days.
+
+The cookie is the one source of truth. A tool's own consent storage is set to
+match it, and is never read instead of it.
+
+## The gate
+
+`packages/start-kit` exposes the current state (`granted`, `denied` or no
+answer), a way to set it, and a subscribe function. Each tool's wiring
+subscribes, so a change mid-session takes effect at once, not only on the next
+load. The gate posts every change on a `BroadcastChannel`, and re-reads the
+cookie when a tab becomes visible again. A choice made in one tab reaches the
+same app's other tabs at once (the channel is per origin), and the other apps'
+tabs, or an expired cookie, when a tab next becomes visible. A tab acts on a
+change it learns of this way as on its own: `granted` starts the tools, while
+`denied` or no answer runs Withdrawal steps 2 and 3 there.
+
+- An analytics tool stores or reads an identifier, identifies or records only
+  from `granted`: on Accept, or on a page load where `granted` is stored.
+  Storage-free capture (Categories) doesn't wait. An SDK may load earlier only
+  in a mode its docs say stores nothing until an answer (PostHog's
+  `on_reject`, `observability.md`). No other analytics script, pixel or embed
+  loads before `granted`. An embed that needs consent shows a placeholder,
+  with a button that opens the banner, until then.
+- A page load with no answer (first visit, an expired or cleared `consent`
+  cookie) first deletes the registered analytics keys and each tool's own
+  record of an earlier choice, before any tool starts. Otherwise a tool could
+  restore an old grant on its own. A page load with `denied` deletes the
+  registered analytics keys too.
+
+## The banner
+
+- It shows in every browser app that uses an analytics tool, to every visitor,
+  wherever they are, until they answer.
+- An app with only necessary storage and storage-free measurement shows no
+  banner. As specified, the marketing site and the admin app are such apps.
+- It is the `ConsentBanner` pattern from `packages/ui` (`ui.md`). Its one
+  sentence says what is measured and recorded, and links to `/privacy`.
+- It comes first in the DOM and the tab order, though it shows at the bottom,
+  so keyboard and screen-reader users reach it before the page. The page keeps
+  focused elements clear of it (`scroll-padding-bottom`).
+
+## Withdrawal
+
+Changing your mind is as easy as answering. Every page that can show the
+banner has a "Privacy choices" link that reopens it: in `AppShell`'s account
+area, and in the footer of pages outside it (the signed-out pages, and the
+site when it carries an analytics tool). Reopening moves focus to the banner;
+answering returns it to the link. Choosing Decline there:
+
+1. writes `denied`;
+2. stops each tool through its own stop call;
+3. deletes every analytics key the registry lists: cookies with the same
+   `Path` and `Domain` they were set with, storage keys by name or prefix.
+
+## Tests
+
+- **Unit**, with injected fakes:
+  - the cookie parser, where an unknown value means no answer;
+  - each state change calls the subscribed starts and stops, including a
+    change that arrives on the channel or from the visibility re-read;
+  - withdrawal deletes the registered analytics keys.
+- **End to end** (`testing.md`): `e2e/consent.spec.ts` is its own Playwright
+  project, which builds and starts each browser app with placeholder provider
+  keys aimed at the provider mock server (`VITE_*` keys are fixed at build).
+  Only this suite sets keys; the others keep them empty. It walks each app's
+  main pages and fails in two cases:
+  - any cookie, storage key or IndexedDB database isn't in the registry;
+  - any analytics key exists before an answer or after Decline, or at any
+    point in an app that shows no banner.
+
+  In the apps with a banner, it also checks that the analytics keys appear
+  after Accept, and that after Accept, deleting the `consent` cookie and
+  reloading leaves no analytics keys and captures no events. It runs
+  `expectAccessible(page)` with the banner open.
+
+## Decisions to record
+
+Each tool's category and the reason, and any product that departs from these
+rules, such as a US-only product that drops the banner.

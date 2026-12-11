@@ -93,6 +93,13 @@ Railway · domain · production auth · production database and webhooks · smok
 A product keeps only the phases its pieces need. A mobile or desktop app adds
 its own phases after these (the `app.md` of `sf-mobile` or `sf-desktop`).
 
+The observability phase creates the PostHog project on EU Cloud with Settings ›
+Project › Web analytics › Enable cookieless tracking turned on, and the Sentry
+organization with EU data storage (`observability.md`). It also signs each
+processor's data processing agreement. **Check:** in a fresh private window,
+devtools' Application › Storage on each app shows only registered necessary
+keys before the banner is answered (`consent.md`).
+
 The Railway phase also sets, in each service's settings, what
 `deploy-railway.md` lists as unconfirmed in `.railway/railway.ts`, watch paths
 first. Check that no service has a root directory set in its Railway settings,

@@ -1,7 +1,7 @@
 # Observability (`packages/observability`)
 
 **Sentry** for errors, traces and cron monitors. **PostHog** for product
-analytics, and session replay in the dashboard after consent. One shared
+analytics. Session replay in both tools, in the dashboard, after consent. One shared
 scrubber sits in front of both. Everything is off without a DSN or key, which
 is the default locally and in tests.
 
@@ -15,23 +15,25 @@ is the default locally and in tests.
 - **Analytics never breaks a request.** Server captures are sent once, with a
   short timeout and no retries, and never throw.
 - **Events come from a typed catalogue.** Users are identified by the auth
-  provider's user id, with the tenant id as the only person property; no emails,
-  names or keys in properties.
+  provider's user id, with the tenant id as the only person property; the
+  browser calls `identify()` only after consent. No emails, names or keys in
+  properties.
 - **DSNs and project keys are public config** (`SENTRY_DSN`, `VITE_SENTRY_DSN`,
   `POSTHOG_KEY`, `VITE_POSTHOG_KEY`), not secrets. A Sentry auth token for
   source maps is a secret.
+- **EU regions for every user**, whatever region the app is hosted in: one
+  PostHog project on EU Cloud (`/ingest` forwards to `eu.i.posthog.com`) and
+  one Sentry organization with EU data storage. Both are chosen when the
+  project is created and can't be moved later.
 
 ## Entry points
 
 | Import | Runtime | Exports |
 | --- | --- | --- |
 | `@<slug>/observability` | any | `scrub`, `scrubSentryEvent`, base Sentry options, the event catalogue |
-| `…/browser` | browsers | `startBrowserObservability` (once, with the Vite env values passed in), consent read and subscribe, `identify(userId, tenantId)`, `resetIdentity()` |
+| `…/browser` | browsers | `startBrowserObservability` (once, with the Vite env values and the consent state from `start-kit` passed in), `identify(userId, tenantId)`, `resetIdentity()` (which re-applies the current consent state after PostHog's reset) |
 | `…/server` | Bun servers and jobs | `initServerObservability`, `captureException`, `withCronMonitor(slug, crontab, job)`, `createServerAnalytics` |
 
-- PostHog runs **cookieless until the consent banner is accepted**; replay only
-  after consent, with every input masked. The marketing site never records
-  sessions.
 - A same-origin `/ingest` proxy route forwards to PostHog so ad blockers don't
   drop events.
 - `withCronMonitor` sends in-progress, then ok or error check-ins, so a missed
@@ -40,6 +42,55 @@ is the default locally and in tests.
 - Source maps are left out at launch (minified browser traces). When needed:
   `build.sourcemap: "hidden"`, an upload step with the auth token, and `*.map`
   kept off the public host.
+
+## Consent (browser apps)
+
+This applies `consent.md`, which holds the rules. PostHog's behaviour below was
+checked against its data-collection docs on 2026-12-11.
+
+- **Dashboard.**
+  - PostHog starts with `cookieless_mode: 'on_reject'` and
+    `disable_session_recording: true`. Replay masks all text and every input
+    (`session_recording: { maskAllInputs: true, maskTextSelector: "*" }`),
+    not only inputs.
+  - Sentry starts with no replay integration, but with
+    `replaysSessionSampleRate` and `replaysOnErrorSampleRate` set in
+    `Sentry.init`, since a replay integration added later reads them there.
+  - Replay payloads go through `scrub` too, since they skip `beforeSend`:
+    Sentry's `beforeAddRecordingEvent` and PostHog's
+    `maskCapturedNetworkRequestFn` drop query strings and redact tokens in
+    recorded URLs and requests. Console capture is turned off in both:
+    PostHog's `enable_recording_console_log: false`, and
+    `beforeAddRecordingEvent` drops Sentry's console events.
+  - **No answer:** under `on_reject`, PostHog captures no events and stores
+    nothing, so these visitors aren't counted (an accepted gap). Sentry errors
+    still report.
+  - **On `granted`** (on Accept, and on every page load where it's stored):
+    `posthog.opt_in_capturing()`, `posthog.startSessionRecording()`,
+    `identify(userId, tenantId)`, then a dynamic `import()` of Sentry's
+    `replayIntegration`, passed to `Sentry.addIntegration` only if consent is
+    still `granted` when the import resolves (or `Sentry.getReplay()?.start()`
+    when it's already added). Sentry's default replay masking (all text and
+    media) stays on.
+  - **On `denied`** (on Decline, and on every page load where it's stored):
+    `posthog.opt_out_capturing()`, which also drops PostHog's identity. PostHog
+    then sends cookieless events and stores only the choice. Nothing else
+    loads.
+  - **On withdrawal:** `posthog.stopSessionRecording()`,
+    `posthog.opt_out_capturing()` and `Sentry.getReplay()?.stop()`. Never
+    `posthog.reset()` here: it clears the stored denial too.
+- **Marketing site:** PostHog with `cookieless_mode: 'always'`, which sends
+  events, stores nothing and ignores opt-in calls. No banner, no replay.
+- **Admin app:** Sentry errors only.
+- **Registry entries** (`consent.md`): PostHog's `ph_*` cookie,
+  `localStorage` and `sessionStorage` keys and Sentry's `sentryReplay*`
+  `sessionStorage` key, all analytics. PostHog's own record of the choice is
+  named with `consent_persistence_name` and registered, with its `_out_at`
+  companion, as necessary: it only mirrors the `consent` cookie, and a page
+  load with no answer deletes it (`consent.md`, "The gate").
+- **PostHog project setting:** Settings › Project › Web analytics ›
+  **Enable cookieless tracking** must be on. Without it, PostHog drops
+  cookieless events with an ingestion warning.
 
 ## Starter events
 
@@ -53,4 +104,7 @@ Add the product's own activation events.
 
 Scrubbing with property tests (keys and emails never survive); Sentry through an
 in-memory transport (scrubbed events, release, cron check-ins); the no-DSN path;
-PostHog through an injected `fetch` (sent once, never throws).
+PostHog through an injected `fetch` (sent once, never throws). The consent
+wiring through injected PostHog and Sentry fakes: each state calls the
+functions listed under Consent, and nothing else. The storage test in
+`consent.md` covers the browser end to end.

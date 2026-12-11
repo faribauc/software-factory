@@ -69,7 +69,8 @@ tests.
    `/__test/state`.
 2. A fresh libSQL file database, migrated.
 3. The **built** apps (`vite build`, then the Bun server), pointed at the mocks,
-   with env-file loading off and analytics keys empty.
+   with env-file loading off and analytics keys empty. The consent suite builds
+   and starts its own copies with placeholder keys (`consent.md`).
 4. The prerendered site, served like Railway serves it (directory index,
    `404.html` with status 404, `.md` as Markdown).
 
