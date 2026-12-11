@@ -96,7 +96,11 @@ uncommitted until the user approves:
   anti-references, design principles, accessibility (`docs-system.md`).
 - `docs/architecture.md`: the pieces and where each runs, then **Decisions**,
   one line each: *chose X over Y because Z*, covering every row of the
-  interview table, including the defaults kept.
+  interview table, including the defaults kept. The Region line also says
+  where data lives: the apps and the database in that region, PostHog and
+  Sentry in the EU (`observability.md`), and the auth provider, Polar and
+  Resend, which are US-based companies whatever the region, so nobody reads
+  "EU hosting" as all data staying in the EU.
 - `docs/roadmap.md`: what was left out on purpose and where it would go.
 - The issue plan: the issues from `issues.md` this product gets, in order.
 

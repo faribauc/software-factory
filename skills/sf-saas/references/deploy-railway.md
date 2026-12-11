@@ -18,6 +18,35 @@ creates the Railway project, the Turso databases and the domains.
 Services that call each other use Railway's private network
 (`RAILWAY_PRIVATE_DOMAIN`), never public domains.
 
+## Region
+
+Every service runs in the one region the interview chose (`interview.md`,
+Region), and the Turso databases sit next to it, so each query stays a short
+round trip.
+
+| Users | Railway region | Turso location |
+| --- | --- | --- |
+| EU | EU West, Amsterdam: `europe-west4-drams3a` | Ireland: `aws-eu-west-1` |
+| US East | US East, Virginia: `us-east4-eqdc4a` | N. Virginia: `aws-us-east-1` |
+| US West | US West, California: `us-west2` | Oregon: `aws-us-west-2` |
+
+Checked on 2026-12-11 against Railway's regions page and IaC reference, and
+Turso's locations API. Railway also has Southeast Asia (Singapore,
+`asia-southeast1-eqsg3a`); check Turso's current locations before pairing it.
+
+- In `.railway/railway.ts`, the region is set through `replicas`, keyed by
+  region, on every service (the jobs service too): `replicas: { [region]: 1 }`
+  from one constant at the top of the file. The IaC reference has no separate
+  `region` field.
+- **Not confirmed:** the reference's examples key `replicas` by a short id
+  (`europe-west4`), while its regions page gives the full id
+  (`europe-west4-drams3a`). Run `railway config plan` and use the form it
+  accepts. Until that's confirmed, the setup checklist also sets the region in
+  each service's settings.
+- Railway can move a service to another region later without downtime, as
+  long as it has no volume. A Turso group's location is fixed when it's
+  created, so moving the data means a new group and a copy.
+
 ## The build
 
 - Nitro with the `bun` preset in each app's `vite.config.ts`:
@@ -55,6 +84,8 @@ import { defineRailway, github, preserve, project, service } from "railway/iac";
 
 const repo = "<owner>/<repo>";
 
+const region = "<railway region id>"; // "Region" above
+
 export default defineRailway((ctx) => {
   const prod = ctx.environment === "production";
 
@@ -64,6 +95,7 @@ export default defineRailway((ctx) => {
     preDeploy: "bun run db:migrate",
     start: "bun apps/api/.output/server/index.mjs",
     healthcheck: "/health",
+    replicas: { [region]: 1 },
     domains: prod ? ["api.<domain>"] : [],
     env: {
       APP_DOMAINS: prod ? "api.<domain>" : "",
@@ -80,6 +112,7 @@ export default defineRailway((ctx) => {
     build: "bun run --filter @<slug>/dashboard build",
     start: "bun apps/dashboard/.output/server/index.mjs",
     healthcheck: "/health",
+    replicas: { [region]: 1 },
     domains: prod ? ["app.<domain>"] : [],
     env: {
       APP_DOMAINS: prod ? "app.<domain>" : "",
@@ -202,8 +235,13 @@ dry run, `lifecycle.md`); when emails are translated, the build command is
 
 ## Turso
 
-1. `turso db create <slug>` and `<slug>-dev`, in the region nearest the Railway
-   region.
+1. `turso group create <slug> --location <turso location>`, once, at the
+   location paired with the Railway region ("Region"), then
+   `turso db create <slug> --group <slug>` and
+   `turso db create <slug>-dev --group <slug>`. Turso's lower plans allow one
+   group per account: there, reuse the existing group when `turso group list`
+   shows it at the paired location, and otherwise ask the user to choose
+   between a plan with more groups and another location.
 2. A database token each: `turso db tokens create <db>` (never a Platform API
    token); `--read-only` for anything that only reads.
 3. Set `TURSO_DATABASE_URL` (`libsql://…`) and `TURSO_AUTH_TOKEN` on the

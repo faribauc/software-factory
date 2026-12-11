@@ -81,7 +81,11 @@ proves it worked:
 ```markdown
 ### 3. Turso (development)
 
-1. `turso db create <slug>-dev`, then `turso db tokens create <slug>-dev`.
+1. `turso group create <slug> --location <turso location>` (the location
+   paired with the Railway region, and the one-group limit of Turso's lower
+   plans: `deploy-railway.md`, "Region" and "Turso"), then
+   `turso db create <slug>-dev --group <slug>` and
+   `turso db tokens create <slug>-dev`.
 2. Put the `libsql://` URL and the token in `.env.local`.
 
 **Check:** `bun run db:migrate` applies every migration and exits 0.
@@ -102,9 +106,11 @@ keys before the banner is answered (`consent.md`).
 
 The Railway phase also sets, in each service's settings, what
 `deploy-railway.md` lists as unconfirmed in `.railway/railway.ts`, watch paths
-first. Check that no service has a root directory set in its Railway settings,
-then check watch paths both ways: a commit touching only the root `docs/`
-folder deploys nothing,
+and the region first. Check that every service runs in the region from the
+decisions doc (`deploy-railway.md`, "Region") and that `turso group list` shows
+the paired Turso location. Check that no service has a root directory set in
+its Railway settings, then check watch paths both ways: a commit touching only
+the root `docs/` folder deploys nothing,
 and one touching only `packages/env` deploys every service.
 
 Each provider step says which of its environments to use (Clerk development

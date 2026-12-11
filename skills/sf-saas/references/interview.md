@@ -17,6 +17,11 @@ a recommendation wherever the answer isn't free text.
    tenant per user.
 3. Name, slug, apex domain, and the GitHub owner for the private repository.
 4. Languages the users read. More than one means translations (`apps.md`).
+5. Where are most users: the EU, the US (east or west), or elsewhere? This
+   picks the hosting region (the Region row below) and gives the tax note in
+   round 4.
+6. Does it sell to businesses in the EU? Yes means EU hosting even when most
+   users are elsewhere.
 
 **Round 2: the look**
 
@@ -42,8 +47,9 @@ a recommendation wherever the answer isn't free text.
 1. Does it charge, now or soon? Billing is always Polar (`billing.md`).
 2. The plans: names, prices, currencies, and what each allows (limits become
    Polar metadata, never code). Which plan every new account starts on.
-3. Where the customers are, for the tax note in the decisions doc (Polar is the
-   merchant of record, so it collects tax).
+3. The tax note in the decisions doc comes from round 1's answer on where
+   users are (Polar is the merchant of record, so it collects tax). Ask for
+   the main countries only when that answer was "elsewhere".
 
 **Round 5: accounts and legal**
 
@@ -75,6 +81,7 @@ otherwise state the default in the decisions doc and move on.
 | Queries | Drizzle | Raw SQL in one module; Kysely | Never by default |
 | Migrations | drizzle-kit migrations applied by Railway's pre-deploy command | Migrate when the connection opens | A single-service product where the deploy step isn't available |
 | Hosting | Railway; AWS as the later move | Railway only; Cloudflare Workers; Fly.io | Compliance, a required AWS region or service, traffic Railway can't carry economically, or a managed WAF needed before launch (`deploy-aws.md`) |
+| Region | The Railway region nearest most users, with Turso next to it (`deploy-railway.md`, "Region"): EU when users are mostly in the EU or it sells to EU businesses; US West when most users are on the US west coast; US East for the rest of the US and as the default for "elsewhere", unless another region in `deploy-railway.md` is nearer | The other region; several regions | A customer contract requires a data location, or latency hurts a large second user base. Several regions is a later move, noted in `docs/roadmap.md` |
 | API service | Its own Railway service on `api.<domain>`, with webhooks and MCP | Routes inside the dashboard | Never by default |
 | Edge protection | Host allow-list, per-IP and per-key limits and body caps in the app; Cloudflare DNS only | Cloudflare proxy and WAF from day one | Abuse shows up, or the product is a likely target from launch |
 | Marketing site | Its own Railway service serving the prerendered files | Cloudflare Pages; served by the dashboard | Branch preview URLs for the site matter |
