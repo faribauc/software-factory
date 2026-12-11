@@ -157,7 +157,7 @@ settings form, a home. Storybook covers each kind once.
 | `CopyButton`, `SecretField` | Copy; a secret shown once |
 | `CodeBlock` | Commands and snippets |
 | `TypedConfirmDialog` | Destructive actions confirmed by typing a name |
-| `ConsentBanner` | Analytics consent (`consent.md`): a non-modal region at the bottom of the page with an accessible name; one sentence on what is measured and recorded, linking to `/privacy`; **Accept** and **Decline** of equal weight, nothing pre-selected; first in the tab order, no focus trap, focus moved to it when reopened and returned to the link when answered; takes the value and an `onChange` like `ThemeToggle`; a story per state |
+| `ConsentBanner` | Analytics consent (`consent.md`): a non-modal region at the bottom of the page with an accessible name; one sentence on what is measured and recorded, linking to `/privacy`; **Accept** and **Decline** of equal weight, nothing pre-selected; first in the tab order, no focus trap, focus moved to it when reopened and returned to the link when answered; takes the value and an `onChange` like `ThemeToggle`; built from the design system's components and the brand's tokens (`consent.md`, "The banner"); a story per state, checked next to `Design/Brand` in both themes and, like a screen, at phone width |
 | `Logo` | The SVG mark plus the product name from config in the brand font (see the design phase) |
 
 Add only those the product's screens use.
