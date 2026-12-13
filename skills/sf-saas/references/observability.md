@@ -106,7 +106,7 @@ at each `posthog-js` upgrade.
     so it stays silent for the rest of the page. After a Decline that arrives
     while PostHog is still importing, PostHog is never initialised.
 - **Marketing site:** the same gate, banner and PostHog wiring as the
-  dashboard, but never session replay or `identify()`. Sentry errors report as
+  dashboard, but never session replay in either tool or `identify()`. Sentry errors report as
   in the dashboard.
 - **Admin app:** Sentry errors only.
 - **Registry entries** (`consent.md`): PostHog's `ph_*` cookie,

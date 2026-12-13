@@ -74,8 +74,9 @@ change it learns of this way as on its own: `granted` starts the tools, while
 - An analytics tool runs only from `granted`: on Accept, or on a page load
   where `granted` is stored. Before an answer and after a first Decline its
   code doesn't download, it stores nothing and the browser sends it nothing.
-  After a withdrawal it stores nothing and starts no new request; what it
-  had queued is dropped before it reaches the provider (`observability.md`).
+  Once a tab learns of a withdrawal, it stores nothing there and starts no
+  new request; what it had queued is dropped before it reaches the provider
+  (`observability.md`).
   That holds for every analytics script, SDK, pixel and embed, in any mode. An embed that
   needs consent shows a placeholder, with a button that opens the banner,
   until then.
@@ -135,9 +136,10 @@ link. Choosing Decline there:
     on a page load where `consent` doesn't read `granted` (no answer,
     `denied`, a deleted cookie), or at any point in an app that shows no
     banner. The suite recognises PostHog's code by content, not by file name:
-    a string only `posthog-js` holds, such as `__ph_opt_in_out_`, in any
-    script response. So a static import that puts it in the initial bundle
-    fails too;
+    a string only `posthog-js` holds, such as its `[PostHog.js]` log prefix,
+    in any script response. Not one the app's own code holds, such as a
+    registry key or an init option. So a static import that puts it in the
+    initial bundle fails too;
   - any PostHog request or Sentry replay envelope reaches the mock after
     withdrawal. The browser may still send what it queued before the
     Decline; `/ingest` and Sentry's event processor drop it
