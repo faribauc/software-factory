@@ -61,7 +61,8 @@ match it, and is never read instead of it.
 
 `packages/start-kit` exposes the current state (`granted`, `denied` or no
 answer), a way to set it, and a subscribe function. A change reaches the
-subscribers only once the cookie is written. Each tool's wiring
+subscribers only once the cookie is written. If the write fails, the banner
+says the choice wasn't saved and stays open. Each tool's wiring
 subscribes, so a change mid-session takes effect at once, not only on the next
 load. The gate posts every change on a `BroadcastChannel`, and re-reads the
 cookie when a tab becomes visible again. A choice made in one tab reaches the
@@ -129,8 +130,12 @@ link. Choosing Decline there:
   - any analytics key exists before an answer or after Decline, or at any
     point in an app that shows no banner;
   - the browser sends any request to `/ingest`, or downloads PostHog's code,
-    before an answer or after a Decline with no Accept before it, or at any
-    point in an app that shows no banner;
+    on a page load where `consent` doesn't read `granted` (no answer,
+    `denied`, a deleted cookie), or at any point in an app that shows no
+    banner. The suite recognises PostHog's code by content, not by file name:
+    a string only `posthog-js` holds, such as `__ph_opt_in_out_`, in any
+    script response. So a static import that puts it in the initial bundle
+    fails too;
   - any PostHog request or Sentry replay envelope reaches the mock after
     withdrawal. The browser may still send what it queued before the
     Decline; `/ingest` and Sentry's event processor drop it
@@ -143,7 +148,7 @@ link. Choosing Decline there:
   test browser passes for a regular one (user agent, client-hint brands,
   `navigator.webdriver`), because PostHog drops a bot's events, and "no
   request" would otherwise prove nothing. After Accept, deleting the `consent`
-  cookie and reloading leaves no analytics keys and sends PostHog nothing. It
+  cookie and reloading leaves no analytics keys and sends `/ingest` nothing. It
   runs `expectAccessible(page)` with the banner open.
 
 ## Decisions to record
