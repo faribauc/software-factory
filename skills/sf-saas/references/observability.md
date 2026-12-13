@@ -31,14 +31,14 @@ is the default locally and in tests.
 | Import | Runtime | Exports |
 | --- | --- | --- |
 | `@<slug>/observability` | any | `scrub`, `scrubSentryEvent`, base Sentry options, the event catalogue |
-| `…/browser` | browsers | `startBrowserObservability` (once, with the Vite env values and the consent state from `start-kit` passed in), `identify(userId, tenantId)`, `resetIdentity()` (which does nothing unless PostHog is loaded and consent is `granted`; it then runs `posthog.reset()` and `posthog.opt_in_capturing()`) |
+| `…/browser` | browsers | `startBrowserObservability` (once, with the Vite env values and the consent state from `start-kit` passed in), `identify(userId, tenantId)`, `resetIdentity()` (which does nothing unless PostHog is loaded and consent is `granted`; it then runs `posthog.reset()` and `posthog.opt_in_capturing({ captureEventName: false })`, so a sign-out sends no `$opt_in`) |
 | `…/server` | Bun servers and jobs | `initServerObservability`, `captureException`, `withCronMonitor(slug, crontab, job)`, `createServerAnalytics` |
 
 - A same-origin `/ingest` proxy route, in each app that runs PostHog, forwards
   to it so ad blockers don't drop events. It forwards a request only when its
   `consent` cookie reads `granted`, and answers any other with 204. So nothing
   reaches PostHog without consent, even from a tab that hasn't yet learned of
-  a Decline.
+  a Decline. It forwards no `Cookie` or `Authorization` header.
 - `withCronMonitor` sends in-progress, then ok or error check-ins, so a missed
   or failed scheduled run alerts.
 - Releases are named `<app>@<commit>` from `RAILWAY_GIT_COMMIT_SHA`.
@@ -56,8 +56,10 @@ at each `posthog-js` upgrade.
 
 - **Dashboard.**
   - PostHog isn't in the initial bundle. A dynamic `import()` of `posthog-js`
-    runs only on `granted`, once per page, and `posthog.init` only if consent
-    is still `granted` when the import resolves. It is initialised with:
+    runs only on `granted`, and `posthog.init` only if consent is still
+    `granted` when the import resolves; a later `granted` then tries again.
+    Once initialised, it isn't initialised again in that page. It is
+    initialised with:
     - `opt_out_capturing_by_default: true`,
       `opt_out_persistence_by_default: true` and
       `disable_session_recording: true`, and no cookieless mode;
@@ -75,9 +77,10 @@ at each `posthog-js` upgrade.
   - Replay payloads go through `scrub` too, since they skip `beforeSend`:
     Sentry's `beforeAddRecordingEvent` and PostHog's
     `maskCapturedNetworkRequestFn` drop query strings and redact tokens in
-    recorded URLs and requests. `beforeAddRecordingEvent` also drops
-    every event unless the `consent` cookie reads `granted`, since Sentry's
-    replay doesn't pass through `/ingest`. Console capture is turned off in both:
+    recorded URLs and requests. A Sentry event processor also drops
+    every `replay_event` unless the `consent` cookie reads `granted`:
+    Sentry's replay doesn't pass through `/ingest`, and its `stop()` sends
+    what it had buffered. Console capture is turned off in both:
     PostHog's `enable_recording_console_log: false`, and
     `beforeAddRecordingEvent` drops Sentry's console events.
   - **No answer or `denied`:** PostHog isn't loaded: none of its code

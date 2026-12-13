@@ -60,7 +60,8 @@ match it, and is never read instead of it.
 ## The gate
 
 `packages/start-kit` exposes the current state (`granted`, `denied` or no
-answer), a way to set it, and a subscribe function. Each tool's wiring
+answer), a way to set it, and a subscribe function. A change reaches the
+subscribers only once the cookie is written. Each tool's wiring
 subscribes, so a change mid-session takes effect at once, not only on the next
 load. The gate posts every change on a `BroadcastChannel`, and re-reads the
 cookie when a tab becomes visible again. A choice made in one tab reaches the
@@ -107,7 +108,7 @@ area, and in the footer of pages outside it (the signed-out pages, and the
 site). Reopening moves focus to the banner; answering returns it to the
 link. Choosing Decline there:
 
-1. writes `denied`, and waits for the cookie;
+1. writes `denied`;
 2. stops each tool through its own stop call;
 3. deletes every analytics key the registry lists: cookies with the same
    `Path` and `Domain` they were set with, storage keys by name or prefix.
@@ -123,13 +124,17 @@ link. Choosing Decline there:
   project, which builds and starts each browser app with placeholder provider
   keys aimed at the provider mock server (`VITE_*` keys are fixed at build).
   Only this suite sets keys; the others keep them empty. It walks each app's
-  main pages and fails in three cases:
+  main pages and fails in four cases:
   - any cookie, storage key or IndexedDB database isn't in the registry;
   - any analytics key exists before an answer or after Decline, or at any
     point in an app that shows no banner;
-  - any request reaches PostHog (the mock, behind `/ingest`) before an
-    answer, after Decline or after withdrawal, or at any point in an app that
-    shows no banner.
+  - the browser sends any request to `/ingest`, or downloads PostHog's code,
+    before an answer or after a Decline with no Accept before it, or at any
+    point in an app that shows no banner;
+  - any PostHog request or Sentry replay envelope reaches the mock after
+    withdrawal. The browser may still send what it queued before the
+    Decline; `/ingest` and Sentry's event processor drop it
+    (`observability.md`).
 
   In each app with a banner, it walks the main pages in these states: no
   answer; Decline; Accept; Accept, then Decline through "Privacy choices".

@@ -100,7 +100,8 @@ its own phases after these (the `app.md` of `sf-mobile` or `sf-desktop`).
 The observability phase creates the PostHog project on EU Cloud and the Sentry
 organization with EU data storage (`observability.md`). It also signs each
 processor's data processing agreement. **Check:** in a fresh private window,
-before the banner is answered and again after Decline, devtools'
+before the banner is answered and again after a Decline with no Accept
+before it, devtools'
 Application › Storage on each app shows only registered necessary keys and
 its Network tab shows no request to `/ingest` (`consent.md`).
 
