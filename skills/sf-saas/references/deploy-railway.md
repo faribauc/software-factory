@@ -9,7 +9,7 @@ creates the Railway project, the Turso databases and the domains.
 
 | Service | App | Domain | Notes |
 | --- | --- | --- | --- |
-| `web` | `apps/web` | `<domain>`, `www.<domain>` | Serves the prerendered files: directory index, `404.html` with status 404, long cache on hashed assets, HTML revalidated |
+| `web` | `apps/web` | `<domain>`, `www.<domain>` | Serves the prerendered files: directory index, `404.html` with status 404, long cache on hashed assets, HTML revalidated; plus the consent and `/ingest` routes (`apps.md`) |
 | `dashboard` | `apps/dashboard` | `app.<domain>` | Owns migrations when there's no `api` |
 | `admin` | `apps/admin` | `admin.<domain>` | |
 | `api` | `apps/api` | `api.<domain>` | Public API, webhooks, unsubscribe, MCP; owns migrations |

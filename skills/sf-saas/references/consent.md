@@ -104,10 +104,10 @@ change it learns of this way as on its own: `granted` starts the tools, while
 Changing your mind is as easy as answering. Every page that can show the
 banner has a "Privacy choices" link that reopens it: in `AppShell`'s account
 area, and in the footer of pages outside it (the signed-out pages, and the
-site). Reopening moves focus to the banner;
-answering returns it to the link. Choosing Decline there:
+site). Reopening moves focus to the banner; answering returns it to the
+link. Choosing Decline there:
 
-1. writes `denied`;
+1. writes `denied`, and waits for the cookie;
 2. stops each tool through its own stop call;
 3. deletes every analytics key the registry lists: cookies with the same
    `Path` and `Domain` they were set with, storage keys by name or prefix.
@@ -123,16 +123,13 @@ answering returns it to the link. Choosing Decline there:
   project, which builds and starts each browser app with placeholder provider
   keys aimed at the provider mock server (`VITE_*` keys are fixed at build).
   Only this suite sets keys; the others keep them empty. It walks each app's
-  main pages and fails in four cases:
+  main pages and fails in three cases:
   - any cookie, storage key or IndexedDB database isn't in the registry;
   - any analytics key exists before an answer or after Decline, or at any
     point in an app that shows no banner;
-  - any request reaches PostHog (`/ingest`, forwarded to the mock) before an
-    answer or after a first Decline, or at any point in an app that shows no
-    banner;
-  - after withdrawal, PostHog receives an event captured later than the
-    Decline, or any request once its flush interval (3 s) has passed. What
-    was captured with consent may still arrive within that interval.
+  - any request reaches PostHog (the mock, behind `/ingest`) before an
+    answer, after Decline or after withdrawal, or at any point in an app that
+    shows no banner.
 
   In each app with a banner, it walks the main pages in these states: no
   answer; Decline; Accept; Accept, then Decline through "Privacy choices".

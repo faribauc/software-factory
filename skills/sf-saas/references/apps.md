@@ -94,7 +94,7 @@ Same stack and plumbing, its own session cookie, every server function through
   consent banner, never session replay or `identify()` (`observability.md`).
   The footer has a "Privacy choices" link (`consent.md`). Besides the files,
   the site's server has the route that writes the `consent` cookie and the
-  `/ingest` proxy.
+  `/ingest` proxy (`observability.md`).
 - Links to the dashboard point at localhost in dev and the production URL in
   builds.
 
