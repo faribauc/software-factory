@@ -12,7 +12,7 @@ advice, and the legal copy is the user's (`lifecycle.md`).
 | Category | What | Consent |
 | --- | --- | --- |
 | Necessary | The sign-in session and CSRF cookies, the `consent` cookie itself, preferences written only when the user picks them (`theme`, locale), security and abuse protection | No; listed in the privacy policy |
-| Analytics | Anything in the browser that measures or records use: product analytics events, with or without a stored identifier (cookieless counting included), session replay in any tool, `identify()`, embeds and widgets that set their own cookies | Yes |
+| Analytics | Anything in the browser that measures or records use: product analytics events, with or without a stored identifier (cookieless counting included), session replay in any tool, `identify()`, embeds and widgets that measure use or set their own cookies | Yes |
 
 Two things need no consent, but the privacy policy describes them: Sentry
 errors and traces, which report faults rather than measure use and go through
@@ -104,7 +104,7 @@ change it learns of this way as on its own: `granted` starts the tools, while
 Changing your mind is as easy as answering. Every page that can show the
 banner has a "Privacy choices" link that reopens it: in `AppShell`'s account
 area, and in the footer of pages outside it (the signed-out pages, and the
-site when it carries an analytics tool). Reopening moves focus to the banner;
+site). Reopening moves focus to the banner;
 answering returns it to the link. Choosing Decline there:
 
 1. writes `denied`;
@@ -123,17 +123,23 @@ answering returns it to the link. Choosing Decline there:
   project, which builds and starts each browser app with placeholder provider
   keys aimed at the provider mock server (`VITE_*` keys are fixed at build).
   Only this suite sets keys; the others keep them empty. It walks each app's
-  main pages and fails in three cases:
+  main pages and fails in four cases:
   - any cookie, storage key or IndexedDB database isn't in the registry;
   - any analytics key exists before an answer or after Decline, or at any
     point in an app that shows no banner;
-  - any request reaches PostHog (the mock) before an answer, after Decline or
-    after withdrawal, or at any point in an app that shows no banner.
+  - any request reaches PostHog (`/ingest`, forwarded to the mock) before an
+    answer or after a first Decline, or at any point in an app that shows no
+    banner;
+  - after withdrawal, PostHog receives an event captured later than the
+    Decline, or any request once its flush interval (3 s) has passed. What
+    was captured with consent may still arrive within that interval.
 
-  In the apps with a banner, it also checks that after Accept the analytics
-  keys appear and a PostHog request reaches the mock. That request proves the
-  suite can see one: the suite hides the test browser's automation flag
-  (`navigator.webdriver`), because PostHog drops a bot's events, and "no
+  In each app with a banner, it walks the main pages in these states: no
+  answer; Decline; Accept; Accept, then Decline through "Privacy choices".
+  After Accept it checks that the analytics keys appear and that a PostHog
+  request reaches the mock. That request proves the suite can see one: the
+  test browser passes for a regular one (user agent, client-hint brands,
+  `navigator.webdriver`), because PostHog drops a bot's events, and "no
   request" would otherwise prove nothing. After Accept, deleting the `consent`
   cookie and reloading leaves no analytics keys and sends PostHog nothing. It
   runs `expectAccessible(page)` with the banner open.

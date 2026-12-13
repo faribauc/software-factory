@@ -31,11 +31,11 @@ is the default locally and in tests.
 | Import | Runtime | Exports |
 | --- | --- | --- |
 | `@<slug>/observability` | any | `scrub`, `scrubSentryEvent`, base Sentry options, the event catalogue |
-| `…/browser` | browsers | `startBrowserObservability` (once, with the Vite env values and the consent state from `start-kit` passed in), `identify(userId, tenantId)`, `resetIdentity()` (which re-applies the current consent state after PostHog's reset) |
+| `…/browser` | browsers | `startBrowserObservability` (once, with the Vite env values and the consent state from `start-kit` passed in), `identify(userId, tenantId)`, `resetIdentity()` (which does nothing unless PostHog is loaded, and re-applies the current consent state after PostHog's reset) |
 | `…/server` | Bun servers and jobs | `initServerObservability`, `captureException`, `withCronMonitor(slug, crontab, job)`, `createServerAnalytics` |
 
-- A same-origin `/ingest` proxy route forwards to PostHog so ad blockers don't
-  drop events.
+- A same-origin `/ingest` proxy route, in each app that runs PostHog, forwards
+  to it so ad blockers don't drop events.
 - `withCronMonitor` sends in-progress, then ok or error check-ins, so a missed
   or failed scheduled run alerts.
 - Releases are named `<app>@<commit>` from `RAILWAY_GIT_COMMIT_SHA`.
@@ -47,15 +47,23 @@ is the default locally and in tests.
 
 This applies `consent.md`, which holds the rules. PostHog's behaviour below was
 checked against the source of `posthog-js` 1.458.9 (`consent.js` and `reset`,
-`opt_out_capturing` in `posthog-core.js`) on 2026-12-12.
+`opt_out_capturing` in `posthog-core.js`) on 2026-12-12. Check it again
+when `posthog-js` is upgraded.
 
 - **Dashboard.**
   - PostHog isn't in the initial bundle. A dynamic `import()` of `posthog-js`
-    and `posthog.init` run only on `granted`, once per page. It is initialised
-    with `opt_out_capturing_by_default: true`,
-    `opt_out_persistence_by_default: true` and
-    `disable_session_recording: true`, and with no cookieless mode. Replay
-    masks all text and every input
+    runs only on `granted`, once per page, and `posthog.init` only if consent
+    is still `granted` when the import resolves. It is initialised with:
+    - `opt_out_capturing_by_default: true`,
+      `opt_out_persistence_by_default: true` and
+      `disable_session_recording: true`, and no cookieless mode;
+    - `advanced_disable_flags: true`, since no product flag comes from
+      PostHog and `reset()` otherwise ends with a flags request;
+    - a `before_send` that drops the event unless the `consent` cookie reads
+      `granted`, for a tab that hasn't yet learned of a Decline made in
+      another app.
+
+    Replay masks all text and every input
     (`session_recording: { maskAllInputs: true, maskTextSelector: "*" }`),
     not only inputs.
   - Sentry starts with no replay integration, but with
@@ -71,9 +79,9 @@ checked against the source of `posthog-js` 1.458.9 (`consent.js` and `reset`,
     downloads, nothing is stored and nothing is sent, so these visitors aren't
     counted (an accepted gap). Sentry errors still report.
   - **On `granted`** (on Accept, and on every page load where it's stored):
-    load PostHog, then `posthog.opt_in_capturing()` (skipped when
-    `posthog.has_opted_in_capturing()` is already true, so a reload sends no
-    second `$opt_in`), `posthog.startSessionRecording()`,
+    load PostHog, then `posthog.opt_in_capturing()`, which sends no second
+    `$opt_in` when PostHog already holds the grant,
+    `posthog.startSessionRecording()`,
     `identify(userId, tenantId)`, then a dynamic `import()` of Sentry's
     `replayIntegration`, passed to `Sentry.addIntegration` only if consent is
     still `granted` when the import resolves (or `Sentry.getReplay()?.start()`
@@ -81,12 +89,13 @@ checked against the source of `posthog-js` 1.458.9 (`consent.js` and `reset`,
     media) stays on.
   - **On withdrawal** (a Decline once PostHog has loaded in this page):
     `posthog.stopSessionRecording()`, `posthog.opt_out_capturing()`, then
-    `posthog.reset()` for a new anonymous id, and
-    `Sentry.getReplay()?.stop()`. `reset()` clears PostHog's own record of the
-    choice, and the gate's cleanup deletes it too. With the two `by_default`
-    options PostHog then counts as opted out, so it stays silent for the rest
-    of the page. A Decline that arrives while PostHog is still loading waits
-    for the load, so the opt-out lands after the opt-in.
+    `posthog.reset(true)` for a new anonymous and device id, and
+    `Sentry.getReplay()?.stop()`. The opt-out sends what was captured with
+    consent, replay included, and nothing after it. `reset()` clears
+    PostHog's own record of the choice, and the gate's cleanup deletes it
+    too. With the two `by_default` options PostHog then counts as opted out,
+    so it stays silent for the rest of the page. After a Decline that arrives
+    while PostHog is still importing, PostHog is never initialised.
 - **Marketing site:** the same gate, banner and PostHog wiring as the
   dashboard, but never session replay or `identify()`. Sentry errors report as
   in the dashboard.
@@ -110,6 +119,7 @@ Scrubbing with property tests (keys and emails never survive); Sentry through an
 in-memory transport (scrubbed events, release, cron check-ins); the no-DSN path;
 PostHog through an injected `fetch` (sent once, never throws). The consent
 wiring through injected PostHog and Sentry fakes: each state calls the
-functions listed under Consent, and nothing else, and PostHog's loader is
-never called before `granted`. The storage test in
+functions listed under Consent, and nothing else; PostHog's loader is never
+called before `granted`, and a Decline during the import leaves PostHog
+uninitialised. The storage test in
 `consent.md` covers the browser end to end.

@@ -46,9 +46,8 @@ policy holds up even where the check missed something.
    | Win-back emails, and keeping a closed account until the purge (business products) | Legitimate interest: winning former customers back, and letting them reopen |
 
 5. **Required or optional.** What is required and what happens without it: no
-   account without an email, no paid plan without billing details. Analytics
-   that stores an identifier on the device is optional, and declining it
-   changes nothing in the product.
+   account without an email, no paid plan without billing details. Browser
+   analytics is optional, and declining it changes nothing in the product.
 6. **Processors, by name.** A table of every processor the product uses: its
    name, role, what it receives, where it stores data, the country the company
    is based in, and the transfer safeguard an applicable law calls for (a

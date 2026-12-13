@@ -100,9 +100,9 @@ its own phases after these (the `app.md` of `sf-mobile` or `sf-desktop`).
 The observability phase creates the PostHog project on EU Cloud and the Sentry
 organization with EU data storage (`observability.md`). It also signs each
 processor's data processing agreement. **Check:** in a fresh private window,
-before the banner is answered, devtools' Application › Storage on each app
-shows only registered necessary keys and its Network tab shows no request to
-PostHog (`consent.md`).
+before the banner is answered and again after Decline, devtools'
+Application › Storage on each app shows only registered necessary keys and
+its Network tab shows no request to `/ingest` (`consent.md`).
 
 The Railway phase also sets, in each service's settings, what
 `deploy-railway.md` lists as unconfirmed in `.railway/railway.ts`, watch paths
