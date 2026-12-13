@@ -72,9 +72,11 @@ change it learns of this way as on its own: `granted` starts the tools, while
 `denied` or no answer runs Withdrawal steps 2 and 3 there.
 
 - An analytics tool runs only from `granted`: on Accept, or on a page load
-  where `granted` is stored. Before an answer and after Decline its code
-  doesn't download, it stores nothing and no request goes to it. That holds
-  for every analytics script, SDK, pixel and embed, in any mode. An embed that
+  where `granted` is stored. Before an answer and after a first Decline its
+  code doesn't download, it stores nothing and the browser sends it nothing.
+  After a withdrawal it stores nothing and starts no new request; what it
+  had queued is dropped before it reaches the provider (`observability.md`).
+  That holds for every analytics script, SDK, pixel and embed, in any mode. An embed that
   needs consent shows a placeholder, with a button that opens the banner,
   until then.
 - A page load with no answer (first visit, an expired or cleared `consent`
