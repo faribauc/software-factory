@@ -90,10 +90,11 @@ Same stack and plumbing, its own session cookie, every server function through
   status 404.
 - Home page, pricing (from the Polar catalogue at build) and legal pages are
   the product's copy.
-- Analytics stay light: Sentry errors and PostHog with
-  `cookieless_mode: 'always'`, no banner, never session replay
-  (`observability.md`). The footer has a "Privacy choices" link only when the
-  site carries an analytics tool (`consent.md`).
+- Analytics stay light: Sentry errors, and PostHog only after Accept on the
+  consent banner, never session replay or `identify()` (`observability.md`).
+  The footer has a "Privacy choices" link (`consent.md`). Besides the files,
+  the site's server has the route that writes the `consent` cookie and the
+  `/ingest` proxy (`observability.md`).
 - Links to the dashboard point at localhost in dev and the production URL in
   builds.
 
