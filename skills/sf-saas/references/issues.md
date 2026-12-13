@@ -44,7 +44,7 @@ the skill) is already on `main`, so the first issue builds on it.
 | 1 | Data layer: Drizzle schema for the tenant, membership and audit tables, migrations runner, `freshDb()`, tenant-first repositories | core | skeleton | `data.md`, `testing.md` |
 | 2 | Sign-in and the tenant boundary: provider wiring, provisioning (`ensureTenant` or `/welcome`), `customerCall`, the security registry test, auth pages, the app shell with its theme toggle wired, the fake auth provider | core | 1 | `auth.md`, `apps.md`, `ui.md`, `testing.md` |
 | 3 | Teams: memberships, roles, invites, the `/team` page | teams | 2 | `auth.md` |
-| 4 | Observability and consent: scrubber, Sentry and PostHog in apps and server, event catalogue, the consent gate and storage registry, the banner gating PostHog and Sentry session replay, the storage test | core | 2 | `consent.md`, `observability.md`, `ui.md`, `testing.md` |
+| 4 | Observability and consent: scrubber, Sentry and PostHog in apps and server, event catalogue, the consent gate and storage registry, the banner gating PostHog and Sentry session replay in the dashboard, the storage test | core | 2 | `consent.md`, `observability.md`, `ui.md`, `testing.md` |
 | 5 | Email: templates, layout, log and Resend transports | core | 1 | `lifecycle.md` |
 | 6 | Legal pages and, for business products, the terms gate. The privacy policy is the `lifecycle.md` baseline plus the decisions doc's Privacy laws, copied into the spec with what each adds | core | 2, 4 | `lifecycle.md`, `auth.md`, `consent.md` |
 | 7 | Billing: Polar client, catalogue and metadata, provisioning, webhook sync, `/billing`, the Polar fake | billing | 2, 5 | `billing.md`, `testing.md` |
@@ -52,7 +52,7 @@ the skill) is already on `main`, so the first issue builds on it.
 | 9 | API keys and the pipeline: keys, `withApiKey`, gates, metering, quota emails, the keys page | API | 7, 8 | `api.md` |
 | 10 | Test environments: roles granted by plan, environment pages | API, environments | 9 | `api.md` |
 | 11 | Admin app: operator access, tenant list and detail, disable and enable, key revoke, audit timeline | admin | 2 (and 9 for keys) | `apps.md`, `auth.md` |
-| 12 | Marketing site and customer docs: prerendered site, docs package, SEO, 404 | site | skeleton | `apps.md`, `ui.md` |
+| 12 | Marketing site and customer docs: prerendered site, docs package, SEO, 404, the consent banner gating PostHog | site | skeleton, 4 | `apps.md`, `ui.md`, `consent.md`, `observability.md` |
 | 13 | `llms.txt`, `llms-full.txt` and Markdown twins | API, llms | 12 | `apps.md` |
 | 14 | MCP server: docs tools and product tools through the pipeline | API, MCP | 9, 12 | `api.md` |
 | 15 | TypeScript SDK: its own public repository as a submodule, golden fixtures, contract test, trusted publishing | API, SDK | 9 | `api.md` |

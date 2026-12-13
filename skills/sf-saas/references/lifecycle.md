@@ -41,8 +41,8 @@ policy holds up even where the check missed something.
    | --- | --- |
    | Running the account, billing, account emails | Contract |
    | Security, abuse protection, the audit trail, error monitoring | Legitimate interest: keeping the service secure and working |
-   | Cookieless analytics and server-side events | Legitimate interest: improving the product |
-   | Analytics that stores an identifier on the device, session replay | Consent |
+   | Server-side events | Legitimate interest: improving the product |
+   | Browser analytics, browser identification, session replay | Consent |
    | Win-back emails, and keeping a closed account until the purge (business products) | Legitimate interest: winning former customers back, and letting them reopen |
 
 5. **Required or optional.** What is required and what happens without it: no
@@ -62,7 +62,7 @@ policy holds up even where the check missed something.
    | Turso | Database | All account and product data, and backups | The location paired with that region (`deploy-railway.md`) |
    | Resend | Email delivery | Email address, name, message content | US-based company |
    | Sentry | Error monitoring | Scrubbed errors and traces with the user id; masked session replay after consent | EU storage, US company |
-   | PostHog | Product analytics | Cookieless browser events; server-side events with the user and tenant ids; after consent, browser identification and masked session replay | EU storage, US company |
+   | PostHog | Product analytics | Server-side events with the user and tenant ids; after consent, browser events, identification and masked session replay | EU storage, US company |
 
    Each row also gives its transfer safeguard and where to get a copy, and a
    retention link: the page where the provider says how long it keeps the data
@@ -104,8 +104,8 @@ policy holds up even where the check missed something.
     format: JSON), delete now or close, unsubscribe, and the privacy contact for
     the rest.
 11. **Tracking.** Functions that can identify, locate or profile a person
-    from the device (`identify()` in the browser, analytics that stores an
-    identifier on the device, session replay) are off by default.
+    from the device (browser analytics, `identify()` in the browser, session
+    replay) are off by default.
     They turn on only through **Accept** on the banner, and "Privacy choices"
     turns them off as easily (`consent.md`). Session replay is masked. If the
     analytics tool derives a location from the IP address, the policy says so:

@@ -46,11 +46,16 @@ is the default locally and in tests.
 ## Consent (browser apps)
 
 This applies `consent.md`, which holds the rules. PostHog's behaviour below was
-checked against its data-collection docs on 2026-12-11.
+checked against the source of `posthog-js` 1.458.9 (`consent.js` and `reset`,
+`opt_out_capturing` in `posthog-core.js`) on 2026-12-12.
 
 - **Dashboard.**
-  - PostHog starts with `cookieless_mode: 'on_reject'` and
-    `disable_session_recording: true`. Replay masks all text and every input
+  - PostHog isn't in the initial bundle. A dynamic `import()` of `posthog-js`
+    and `posthog.init` run only on `granted`, once per page. It is initialised
+    with `opt_out_capturing_by_default: true`,
+    `opt_out_persistence_by_default: true` and
+    `disable_session_recording: true`, and with no cookieless mode. Replay
+    masks all text and every input
     (`session_recording: { maskAllInputs: true, maskTextSelector: "*" }`),
     not only inputs.
   - Sentry starts with no replay integration, but with
@@ -62,35 +67,34 @@ checked against its data-collection docs on 2026-12-11.
     recorded URLs and requests. Console capture is turned off in both:
     PostHog's `enable_recording_console_log: false`, and
     `beforeAddRecordingEvent` drops Sentry's console events.
-  - **No answer:** under `on_reject`, PostHog captures no events and stores
-    nothing, so these visitors aren't counted (an accepted gap). Sentry errors
-    still report.
+  - **No answer or `denied`:** PostHog isn't loaded: none of its code
+    downloads, nothing is stored and nothing is sent, so these visitors aren't
+    counted (an accepted gap). Sentry errors still report.
   - **On `granted`** (on Accept, and on every page load where it's stored):
-    `posthog.opt_in_capturing()`, `posthog.startSessionRecording()`,
+    load PostHog, then `posthog.opt_in_capturing()` (skipped when
+    `posthog.has_opted_in_capturing()` is already true, so a reload sends no
+    second `$opt_in`), `posthog.startSessionRecording()`,
     `identify(userId, tenantId)`, then a dynamic `import()` of Sentry's
     `replayIntegration`, passed to `Sentry.addIntegration` only if consent is
     still `granted` when the import resolves (or `Sentry.getReplay()?.start()`
     when it's already added). Sentry's default replay masking (all text and
     media) stays on.
-  - **On `denied`** (on Decline, and on every page load where it's stored):
-    `posthog.opt_out_capturing()`, which also drops PostHog's identity. PostHog
-    then sends cookieless events and stores only the choice. Nothing else
-    loads.
-  - **On withdrawal:** `posthog.stopSessionRecording()`,
-    `posthog.opt_out_capturing()` and `Sentry.getReplay()?.stop()`. Never
-    `posthog.reset()` here: it clears the stored denial too.
-- **Marketing site:** PostHog with `cookieless_mode: 'always'`, which sends
-  events, stores nothing and ignores opt-in calls. No banner, no replay.
+  - **On withdrawal** (a Decline once PostHog has loaded in this page):
+    `posthog.stopSessionRecording()`, `posthog.opt_out_capturing()`, then
+    `posthog.reset()` for a new anonymous id, and
+    `Sentry.getReplay()?.stop()`. `reset()` clears PostHog's own record of the
+    choice, and the gate's cleanup deletes it too. With the two `by_default`
+    options PostHog then counts as opted out, so it stays silent for the rest
+    of the page. A Decline that arrives while PostHog is still loading waits
+    for the load, so the opt-out lands after the opt-in.
+- **Marketing site:** the same gate, banner and PostHog wiring as the
+  dashboard, but never session replay or `identify()`. Sentry errors report as
+  in the dashboard.
 - **Admin app:** Sentry errors only.
 - **Registry entries** (`consent.md`): PostHog's `ph_*` cookie,
-  `localStorage` and `sessionStorage` keys and Sentry's `sentryReplay*`
-  `sessionStorage` key, all analytics. PostHog's own record of the choice is
-  named with `consent_persistence_name` and registered, with its `_out_at`
-  companion, as necessary: it only mirrors the `consent` cookie, and a page
-  load with no answer deletes it (`consent.md`, "The gate").
-- **PostHog project setting:** Settings › Project › Web analytics ›
-  **Enable cookieless tracking** must be on. Without it, PostHog drops
-  cookieless events with an ingestion warning.
+  `localStorage` and `sessionStorage` keys, its own record of the choice
+  (`__ph_opt_in_out_*`, with its `_out_at` companion) and Sentry's
+  `sentryReplay*` `sessionStorage` key, all analytics.
 
 ## Starter events
 
@@ -106,5 +110,6 @@ Scrubbing with property tests (keys and emails never survive); Sentry through an
 in-memory transport (scrubbed events, release, cron check-ins); the no-DSN path;
 PostHog through an injected `fetch` (sent once, never throws). The consent
 wiring through injected PostHog and Sentry fakes: each state calls the
-functions listed under Consent, and nothing else. The storage test in
+functions listed under Consent, and nothing else, and PostHog's loader is
+never called before `granted`. The storage test in
 `consent.md` covers the browser end to end.

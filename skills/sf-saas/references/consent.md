@@ -12,11 +12,11 @@ advice, and the legal copy is the user's (`lifecycle.md`).
 | Category | What | Consent |
 | --- | --- | --- |
 | Necessary | The sign-in session and CSRF cookies, the `consent` cookie itself, preferences written only when the user picks them (`theme`, locale), security and abuse protection | No; listed in the privacy policy |
-| Analytics | Anything that stores or reads an identifier on the device to measure or record use: persistent analytics ids, session replay in any tool, `identify()`, embeds and widgets that set their own cookies | Yes |
+| Analytics | Anything in the browser that measures or records use: product analytics events, with or without a stored identifier (cookieless counting included), session replay in any tool, `identify()`, embeds and widgets that set their own cookies | Yes |
 
-Measurement that stores nothing in the browser and goes through the scrubber
-needs no consent, but the privacy policy describes it. That covers Sentry errors
-and traces, cookieless PostHog events, and server-side captures
+Two things need no consent, but the privacy policy describes them: Sentry
+errors and traces, which report faults rather than measure use and go through
+the scrubber, and server-side captures, which run nothing on the device
 (`observability.md`).
 
 A new tool, embed or script gets its category before it ships. When in doubt,
@@ -69,25 +69,24 @@ tabs, or an expired cookie, when a tab next becomes visible. A tab acts on a
 change it learns of this way as on its own: `granted` starts the tools, while
 `denied` or no answer runs Withdrawal steps 2 and 3 there.
 
-- An analytics tool stores or reads an identifier, identifies or records only
-  from `granted`: on Accept, or on a page load where `granted` is stored.
-  Storage-free capture (Categories) doesn't wait. An SDK may load earlier only
-  in a mode its docs say stores nothing until an answer (PostHog's
-  `on_reject`, `observability.md`). No other analytics script, pixel or embed
-  loads before `granted`. An embed that needs consent shows a placeholder,
-  with a button that opens the banner, until then.
+- An analytics tool runs only from `granted`: on Accept, or on a page load
+  where `granted` is stored. Before an answer and after Decline its code
+  doesn't download, it stores nothing and no request goes to it. That holds
+  for every analytics script, SDK, pixel and embed, in any mode. An embed that
+  needs consent shows a placeholder, with a button that opens the banner,
+  until then.
 - A page load with no answer (first visit, an expired or cleared `consent`
-  cookie) first deletes the registered analytics keys and each tool's own
-  record of an earlier choice, before any tool starts. Otherwise a tool could
-  restore an old grant on its own. A page load with `denied` deletes the
-  registered analytics keys too.
+  cookie) or with `denied` first deletes the registered analytics keys, before
+  any tool starts. They include each tool's own record of an earlier choice,
+  which could otherwise restore an old grant on its own.
 
 ## The banner
 
 - It shows in every browser app that uses an analytics tool, to every visitor,
-  wherever they are, until they answer.
-- An app with only necessary storage and storage-free measurement shows no
-  banner. As specified, the marketing site and the admin app are such apps.
+  wherever they are, until they answer. As specified, those are the dashboard
+  and the marketing site.
+- An app with no analytics tool shows no banner. As specified, the admin app
+  is one.
 - It is the `ConsentBanner` pattern from `packages/ui` (`ui.md`). Its one
   sentence says what is measured and recorded, and links to `/privacy`.
 - It follows the product's design language and the direction picked in the
@@ -124,17 +123,23 @@ answering returns it to the link. Choosing Decline there:
   project, which builds and starts each browser app with placeholder provider
   keys aimed at the provider mock server (`VITE_*` keys are fixed at build).
   Only this suite sets keys; the others keep them empty. It walks each app's
-  main pages and fails in two cases:
+  main pages and fails in three cases:
   - any cookie, storage key or IndexedDB database isn't in the registry;
   - any analytics key exists before an answer or after Decline, or at any
-    point in an app that shows no banner.
+    point in an app that shows no banner;
+  - any request reaches PostHog (the mock) before an answer, after Decline or
+    after withdrawal, or at any point in an app that shows no banner.
 
-  In the apps with a banner, it also checks that the analytics keys appear
-  after Accept, and that after Accept, deleting the `consent` cookie and
-  reloading leaves no analytics keys and captures no events. It runs
-  `expectAccessible(page)` with the banner open.
+  In the apps with a banner, it also checks that after Accept the analytics
+  keys appear and a PostHog request reaches the mock. That request proves the
+  suite can see one: the suite hides the test browser's automation flag
+  (`navigator.webdriver`), because PostHog drops a bot's events, and "no
+  request" would otherwise prove nothing. After Accept, deleting the `consent`
+  cookie and reloading leaves no analytics keys and sends PostHog nothing. It
+  runs `expectAccessible(page)` with the banner open.
 
 ## Decisions to record
 
 Each tool's category and the reason, and any product that departs from these
-rules, such as a US-only product that drops the banner.
+rules, such as a US-only product that drops the banner, or one that counts
+visitors without consent in a cookieless mode.
