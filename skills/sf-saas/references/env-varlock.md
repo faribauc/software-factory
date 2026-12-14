@@ -35,9 +35,11 @@ variables its code reads today. The schema must list all of them before
 `.env.example` goes. The old plaintext `.env.local` files leave Varlock's load
 paths before the new source is checked, so they can't hide a missing value;
 when encrypted local values are the source, they are encrypted in place
-instead. Once the source works, no plaintext value stays on disk, and the setup
-checklist says so. File it as one issue outside the catalogue (`issues.md`),
-risk `high`, surface `security`, listing this reference and `repo.md`.
+instead. The check confirms the source supplies every key the old files set
+that the app still reads, naming only the missing keys. Once it passes, no
+plaintext value stays on disk, and the setup checklist says so. File it as one
+issue outside the catalogue (`issues.md`), risk `high`, surface `security`,
+listing this reference and `repo.md`.
 
 ## Build rules
 
@@ -55,9 +57,9 @@ risk `high`, surface `security`, listing this reference and `repo.md`.
   only Varlock reads a source. The apps read `process.env` and `VITE_*` values
   as in the default, `packages/env` and the bootstrap (`apps.md`) load no file,
   and no build output, source map or image holds a resolved secret.
-- **Development commands run under `varlock run --inject vars`**, behind
-  `railway run`, naming the development environment and the service, when
-  Railway supplies the values ("By host"). They use the source only once it is
+- **Development commands run under `varlock run --inject vars`.** When Railway
+  supplies the values, that sits behind `railway run`, naming the development
+  environment and the service ("By host"). They use the source only once it is
   set up: until then a fresh checkout starts the dev servers with empty values.
   Prove that once.
 - **Development values never come from production.** They come from a local
@@ -107,11 +109,11 @@ Production values stay where the Hosting row's reference keeps them; Varlock
 never moves them. When Varlock runs at start, it reads only what the host gives
 that service, never a development source (a local file or a developer's
 manager); on AWS that is its plugin reading the service's named parameters.
-When it runs at start, each service loads a schema, or a filtered part of one,
-holding only the values it reads, so it neither needs nor gets another
-service's secrets. One root schema loaded whole is for development and CI only.
-Each such service has `varlock` pinned in its dependencies and its schema
-shipped with it, and one check proves it boots with only its own values.
+Each service it starts loads a schema, or a filtered part of one, holding only
+the values it reads, so it neither needs nor gets another service's secrets.
+One root schema loaded whole is for development and CI only. Each such service
+has `varlock` pinned in its dependencies and its schema shipped with it, and
+one check proves it boots with only its own values.
 
 - **Railway** (`deploy-railway.md`, "Variables"): production values stay sealed
   Railway variables.
