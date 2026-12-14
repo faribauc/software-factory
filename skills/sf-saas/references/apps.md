@@ -21,7 +21,8 @@ skills before wiring routes or config.
   reported to Sentry. The client's `unwrap()` throws an `ApiError` into TanStack
   Query.
 - **Bootstrap once per process**, as the first request middleware after the
-  host allow-list: load `.env.local` locally (unless `<APP>_ENV_FILE=none`),
+  host allow-list: load `.env.local` locally (unless `<APP>_ENV_FILE=none`;
+  with Varlock, no file, `env-varlock.md`),
   derive the app's URL and the auth redirect URI from config unless set, and
   swap in an in-memory database when `<APP>_DB=memory`. Server-only modules are
   imported dynamically so they stay out of the client bundle.

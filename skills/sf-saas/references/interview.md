@@ -69,8 +69,8 @@ a recommendation wherever the answer isn't free text.
 5. The privacy law check (below) runs after the stack round, once the stack
    is settled.
 
-**Round 6: the stack**, only for rows below the answers put in doubt, plus
-the "Env and secrets" row, which is always asked.
+**Round 6: the stack**, only for rows below the answers put in doubt, plus,
+for a new product, the "Env and secrets" row, which is always asked.
 
 ## The stack table
 
@@ -102,7 +102,7 @@ otherwise state the default in the decisions doc and move on.
 | Observability | Sentry for errors, traces and cron monitors; PostHog for analytics and replay; one scrubber | PostHog only; Sentry only | Never by default |
 | Design system | `packages/ui`, Storybook-first, a story per component and per unique screen, light and dark | `packages/ui` without Storybook; shadcn per app | Never by default |
 | Translations | General Translation, generated at build | Paraglide; Lingui | The build can't call a paid service, or translations must be reviewed and committed |
-| Env and secrets | Local `.env` files: `.env.example` committed, `.env.local` ignored, read by `packages/env` (`repo.md`) | Varlock: a committed, typed `.env.schema`, with values from encrypted local files, a secrets manager or the host (`env-varlock.md`) | Asked. Varlock leads to the follow-up questions in `env-varlock.md` |
+| Env and secrets | Local `.env` files: `.env.example` committed, `.env.local` ignored, read by `packages/env` (`repo.md`) | Varlock: a committed, typed `.env.schema`, with values from encrypted local files, a secrets manager or the host (`env-varlock.md`) | Asked, recommending local files. Varlock when the user doesn't want secrets in plaintext on disk, or already keeps them in a secrets manager. It adds a dependency and the follow-up questions in `env-varlock.md` |
 | Testing | The full kit, coverage gates included (`testing.md`) | No gates; lighter kit | Never by default |
 | Account ending | Asked: delete now or retention | Always one of them | Asked |
 | Terms gate | Business products | Always; never | Asked to confirm |
