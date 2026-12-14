@@ -81,19 +81,18 @@ gzip, with `Vary: Accept-Encoding`.
   (Nitro's own file handler off) in `nitro()`. Its `dir` is `.output/public`,
   resolved from the built module (`import.meta.url`), not the working directory,
   and the server fails at start when it's missing, outside dev, where Vite
-  serves the files. Nitro runs
-  `server/middleware/` files in name order, before TanStack Start, so on `web`
-  the host allow-list is itself the first one (`1.hosts.ts`, `start-kit`'s
-  check), letting `/health` through since Railway's healthcheck arrives as
-  `healthcheck.railway.app`; the files come second (`2.files.ts`). srvx
-  compresses text types from 1 KB to 10 MB; a path with no file goes on to the
-  app (the consent and `/ingest` routes, the 404). Cache headers stay in route
-  rules: `/assets/**` `public, max-age=31536000, immutable`, everything else
-  revalidated. srvx's type list has no `.md`, so `2.files.ts` answers the `.md`
-  twins itself as `text/markdown; charset=utf-8`, uncompressed (**open**, in
-  `docs/roadmap.md` too). Checked on 2026-12-13 on a product served this way,
-  with no CDN: pages and `/assets/*` JS answer `content-encoding: br`, or `gzip`
-  when only gzip is accepted.
+  serves the files. Nitro runs `server/middleware/` files in name order, before
+  TanStack Start, so on `web` the host allow-list is itself the first one
+  (`1.hosts.ts`, `start-kit`'s check), letting `/health` through since Railway's
+  healthcheck arrives as `healthcheck.railway.app`; the files come second
+  (`2.files.ts`). srvx compresses text types from 1 KB to 10 MB; a path with no
+  file goes on to the app (the consent and `/ingest` routes, the 404). Cache
+  headers stay in route rules: `/assets/**` `public, max-age=31536000,
+  immutable`, everything else revalidated. srvx's type list has no `.md`, so
+  `2.files.ts` answers the `.md` twins itself as `text/markdown; charset=utf-8`,
+  uncompressed (**open**, in `docs/roadmap.md` too). Checked on 2026-12-13 on a
+  product served this way, with no CDN: pages and `/assets/*` JS answer
+  `content-encoding: br`, or `gzip` when only gzip is accepted.
 - **Railway's CDN, the alternative. Not confirmed:** turned on per service with
   `railway cdn enable --service web` (the IaC field, `cdn: { enabled: true }`,
   isn't confirmed; check the reference before writing it). Railway's CDN page
