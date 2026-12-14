@@ -22,12 +22,14 @@ the decisions doc's env line.
    - A secrets manager or password manager the user already has, through a
      Varlock plugin (1Password, Bitwarden, Infisical, Doppler, pass, a cloud
      secret store…). Ask which one.
-   - Values another tool puts in the environment, such as the host's CLI or
-     direnv. Varlock only checks them.
-2. **Does Varlock run in production?** Either the host keeps setting values as
-   it does today and Varlock checks the schema only in the build and CI, or the
-   servers start under `varlock run` so their output also hides secret values.
-   Recommend the first unless the user wants that log redaction.
+   - Values another tool puts in the environment, such as the host's CLI
+     ("By host" below) or direnv. Varlock only checks them.
+2. **Does Varlock run in production?** Read the Hosting row first: the options
+   depend on the host ("By host" below). Either production values reach the
+   app the way the host reference already says, and Varlock checks the schema
+   only in the build and CI, or Varlock also runs when the servers start.
+   Recommend the first unless the user wants what the second adds on that
+   host.
 3. **What the chosen source needs**, from Varlock's docs for it. For encrypted
    values, the operating system: the key's protection differs by OS, and Linux
    needs the TPM tools installed. For a plugin, how it signs in on the
@@ -70,3 +72,27 @@ the variables its code reads today. The schema must list all of them before
   in `docs/architecture.md`.
 - **The setup checklist** (`docs-system.md`) says where each value goes for the
   chosen source, instead of `.env.local`.
+
+## By host
+
+Production values stay where the Hosting row's reference keeps them; Varlock
+never moves them. What changes is whether Varlock sits in front of them.
+
+- **Railway** (`deploy-railway.md`, "Variables"): production values stay
+  sealed Railway variables.
+  - Varlock only in the build and CI: nothing changes on Railway.
+  - Varlock at runtime: each service's start command runs under
+    `varlock run --inject vars`, so its logs hide secret values.
+  - Local values from the host: they come from a Railway environment for
+    development, through `railway run` in front of the dev commands.
+  - Add `/.env.schema` to every service's watch paths, so a schema change
+    deploys.
+- **AWS** (`deploy-aws.md`): secrets stay SSM SecureString parameters under
+  `/<slug>/<target>/`, each task allowed to read only its own.
+  - Varlock only in the build and CI: the app keeps reading them once at start.
+  - Varlock at runtime: Varlock's AWS plugin resolves the sensitive items from
+    those parameters at start, and replaces the app's own reader.
+  - Local values from the host: the plugin reads a separate development path
+    with the developer's own AWS credentials, never the production one.
+- **Moving from Railway to AWS** keeps the schema. Only where production
+  values come from changes, as above.
