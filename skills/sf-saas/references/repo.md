@@ -161,6 +161,10 @@ key prefixes per role, hosts, retention days ascending with the purge last.
 
 ## Env files and secrets
 
+This is the default. When the user picked Varlock in the interview,
+`env-varlock.md` replaces the `.env.example` and `.env.local` bullets and the
+secret-keys array in `packages/env`. The rest still holds.
+
 - `.env.example`, committed: every variable, grouped by setup step, with where
   to get it and how to generate it (`openssl rand -base64 32`).
 - `.env.local` at the root for development, never committed (`.env*` ignored
