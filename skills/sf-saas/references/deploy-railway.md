@@ -9,7 +9,7 @@ creates the Railway project, the Turso databases and the domains.
 
 | Service | App | Domain | Notes |
 | --- | --- | --- | --- |
-| `web` | `apps/web` | `<domain>`, `www.<domain>` | Serves the prerendered files: directory index, `404.html` with status 404, long cache on hashed assets, HTML revalidated; plus the consent and `/ingest` routes (`apps.md`) |
+| `web` | `apps/web` | `<domain>`, `www.<domain>` | Serves the prerendered files, compressed ("Compression"): directory index, `404.html` with status 404, long cache on hashed assets, HTML revalidated; plus the consent and `/ingest` routes (`apps.md`) |
 | `dashboard` | `apps/dashboard` | `app.<domain>` | Owns migrations when there's no `api` |
 | `admin` | `apps/admin` | `admin.<domain>` | |
 | `api` | `apps/api` | `api.<domain>` | Public API, webhooks, unsubscribe, MCP; owns migrations |
@@ -68,6 +68,49 @@ Turso's locations API. Railway also has Southeast Asia (Singapore,
 - Translations run inside the build (`gt translate`), with their keys as
   Railway variables.
 - Every server has `/health`, for Railway's healthcheck.
+
+## Compression
+
+Nitro compresses nothing it serves (its build-time `compressPublicAssets` is
+off by default and untried here), and Railway's edge passes responses on as
+they are unless its CDN is on. `web` compresses its files itself: brotli, else
+gzip, with `Vary: Accept-Encoding`.
+
+- **`web`:** `staticMiddleware` from `srvx/static` (srvx 1.x) serves the files
+  from a Nitro middleware, with `serverDir: "./server"` and `serveStatic: false`
+  (Nitro's own file handler off) in `nitro()`. Its `dir` is `.output/public`,
+  resolved from the built module (`import.meta.url`), not the working directory,
+  and the server fails at start when it's missing, outside dev, where Vite
+  serves the files. Nitro runs `server/middleware/` files in name order, before
+  TanStack Start, so on `web` the host allow-list is itself the first one
+  (`1.hosts.ts`, `start-kit`'s check), letting `/health` through since Railway's
+  healthcheck arrives as `healthcheck.railway.app`; the files come second
+  (`2.files.ts`). srvx compresses text types from 1 KB to 10 MB; a path with no
+  file goes on to the app (the consent and `/ingest` routes, the 404). Cache
+  headers stay in route rules: `/assets/**` `public, max-age=31536000,
+  immutable`, everything else revalidated. srvx's type list has no `.md`, so
+  `2.files.ts` answers the `.md` twins itself as `text/markdown; charset=utf-8`,
+  uncompressed (**open**, in `docs/roadmap.md` too). Checked on 2026-12-13 on a
+  product served this way, with no CDN: pages and `/assets/*` JS answer
+  `content-encoding: br`, or `gzip` when only gzip is accepted.
+- **Railway's CDN, the alternative. Not confirmed:** turned on per service with
+  `railway cdn enable --service web` (the IaC field, `cdn: { enabled: true }`,
+  isn't confirmed; check the reference before writing it). Railway's CDN page
+  (checked 2026-12-13) says the edge compresses what the service sends
+  uncompressed, from 256 bytes, and forwards a response that already has
+  `Content-Encoding` as is; it doesn't say outright that it compresses a
+  response it doesn't cache (`x-cache: DYNAMIC`). Keep srvx until, with its
+  `compress: false` in a preview environment, the compression check in "Going to
+  production" passes and a second request for an asset answers `x-cache: HIT`.
+- **`dashboard`, `admin`, `api`:** no edge cache in front of a service with
+  user accounts without its own review. The CDN's cache key ignores cookies,
+  and it caches images, fonts, CSV, PDF, zip and other static types by default
+  with no cache header, so a signed-in response is served to other people
+  unless it is `private` or `no-store`. **Open:** nothing proven yet
+  compresses their responses inside Nitro, files or server-rendered; they go
+  out uncompressed, and the product's `docs/roadmap.md` says so. One product's
+  dashboard compresses its `/assets/*` with srvx in its own server, outside
+  Nitro, and still sends its HTML uncompressed.
 
 ## `.railway/railway.ts`
 
@@ -184,7 +227,8 @@ stale `*.up.railway.app` address:
 - locally: loopback only (`localhost`, `127.0.0.1`, `::1`);
 - on Railway: also `RAILWAY_PUBLIC_DOMAIN` (Railway sets it to the custom
   domain once there is one) and the comma-separated `APP_DOMAINS`;
-- anything else gets 403 from the first request middleware.
+- anything else gets 403 from the first request middleware (on `web`, the
+  first Nitro middleware: "Compression").
 
 The list is parsed once (trimmed, lowercased, trailing dot dropped) and the
 Host header's hostname compared at any port. It lives in `start-kit` with
@@ -287,7 +331,10 @@ In this order; each step ends with a check.
 5. **Smoke:** each host on its domain; production sign-in; your data there and
    a second account sees none; the `*.up.railway.app` address gets 403; every
    `/health` 200; a keyed endpoint without a key 401; a webhook without a
-   signature 400.
+   signature 400; the site compressed: `curl -sI -H 'Accept-Encoding: br'`
+   on `https://<domain>/` and on a `.js` file over 1 KB from that page
+   answers `content-encoding: br` and `vary: Accept-Encoding`, and with
+   `Accept-Encoding: gzip`, `content-encoding: gzip` ("Compression").
 
 ## When to leave Railway
 

@@ -77,8 +77,8 @@ Same stack and plumbing, its own session cookie, every server function through
 
 ## Marketing site (`apps/web`, port 3000)
 
-**Prerendered entirely** at build; its own Railway service serves the files
-(`deploy-railway.md`).
+**Prerendered entirely** at build; its own Railway service serves the files,
+compressed (`deploy-railway.md`, "Compression").
 
 - Prerender from `/` following links; list unlinked pages (`/404`,
   `robots.txt`, `llms-full.txt`) in the config. Bundle server dependencies so
@@ -148,5 +148,5 @@ General Translation (`gt-tanstack-start` and the `gt` CLI), pinned:
 Handlers with test deps; the security registry (`auth.md`); `Result` mapping
 with no leaked internals; bootstrap locally and in production; safe redirects.
 End to end per page with axe. Site: heading ids and anchors, SEO tags, robots,
-the 404, `llms.txt` and the twins when present. Docs: freshness, tokens, no
-internal links, search ranking.
+the 404, brotli on a page and a JS file, `llms.txt` and the twins when present.
+Docs: freshness, tokens, no internal links, search ranking.

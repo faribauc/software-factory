@@ -71,8 +71,9 @@ tests.
 3. The **built** apps (`vite build`, then the Bun server), pointed at the mocks,
    with env-file loading off and analytics keys empty. The consent suite builds
    and starts its own copies with placeholder keys (`consent.md`).
-4. The prerendered site, served like Railway serves it (directory index,
-   `404.html` with status 404, `.md` as Markdown).
+4. The prerendered site, served by the built `web` server as on Railway
+   (directory index, `404.html` with status 404, `.md` as Markdown, brotli
+   when the request accepts it).
 
 Each test starts signed out with fresh mocks and a new random user (an
 automatic fixture). A `signIn(page, path)` helper visits and accepts the terms

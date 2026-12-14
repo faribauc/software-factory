@@ -131,6 +131,8 @@ for read-only smoke checks. Include only the surfaces the product ships:
 
 - For each deployed service with a public page or health endpoint, request it
   and check for its documented success response.
+- For the site, the compression check in `deploy-railway.md` ("Going to
+  production", smoke).
 - For a keyed API, make a read-only request to a protected endpoint without
   a key and check for its documented authentication error.
 - For a signed webhook, send a request with an invalid signature and check
