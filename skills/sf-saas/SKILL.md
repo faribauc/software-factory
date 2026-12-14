@@ -32,6 +32,7 @@ Read the one you need when you need it.
 | --- | --- |
 | [interview.md](references/interview.md) | The question rounds, each default with its alternatives and when an alternative wins |
 | [repo.md](references/repo.md) | Monorepo layout, tooling, scripts, CI, product config, env files |
+| [env-varlock.md](references/env-varlock.md) | Env with Varlock when the user picks it: follow-up questions and build rules |
 | [docs-system.md](references/docs-system.md) | `AGENTS.md`, `PRODUCT.md`, `CONTEXT.md`, area docs, `docs:check`, the setup checklist |
 | [auth.md](references/auth.md) | WorkOS or Clerk, tenancy, the tenant boundary, operator access, terms gate |
 | [data.md](references/data.md) | Turso with Drizzle, migrations, entities, concurrency, purge |
@@ -131,11 +132,12 @@ After approval, and only then:
    env, Vite or workspace config), restart that server and reload the page.
 5. Build the rest of the skeleton from `repo.md`: the monorepo layout, Vite+
    (`vp check`, `vp test`, `vp run`, with the `vite` override TanStack Start
-   needs), TypeScript, the env module and `.env.example`, `verify` and the git
-   hooks, CI, the docs from step 2 plus `AGENTS.md`, `CONTEXT.md`,
-   `docs/README.md` and `docs:check`, the test kit's guards (`testing.md`), the
-   theme script in each app's document head (`ui.md`), and `.railway/railway.ts`
-   describing the services (not applied).
+   needs), TypeScript, the env module and `.env.example` (`.env.schema` when
+   the user picked Varlock, `env-varlock.md`), `verify` and the git hooks, CI,
+   the docs from step 2 plus `AGENTS.md`, `CONTEXT.md`, `docs/README.md` and
+   `docs:check`, the test kit's guards (`testing.md`), the theme script in each
+   app's document head (`ui.md`), and `.railway/railway.ts` describing the
+   services (not applied).
 6. Run `verify` until it's green. Commit with short messages and push to
    `main`. Protect `main`: pull requests required and CI must pass.
 
