@@ -69,8 +69,9 @@ a recommendation wherever the answer isn't free text.
 5. The privacy law check (below) runs after the stack round, once the stack
    is settled.
 
-**Round 6: the stack**, only for rows below the answers put in doubt, plus,
-for a new product, the "Env and secrets" row, which is always asked.
+**Round 6: the stack**, only for rows below the answers put in doubt, plus the
+"Env and secrets" row, always asked for a new product or when the piece being
+added is its env setup.
 
 ## The stack table
 

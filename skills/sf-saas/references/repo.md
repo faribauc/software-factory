@@ -163,7 +163,8 @@ key prefixes per role, hosts, retention days ascending with the purge last.
 
 This is the default. When the user picked Varlock in the interview,
 `env-varlock.md` replaces the `.env.example` and `.env.local` bullets, and
-`packages/env` reads only the environment. The rest still holds.
+`packages/env` reads only the environment and keeps no list of its own. The
+rest still holds.
 
 - `.env.example`, committed: every variable, grouped by setup step, with where
   to get it and how to generate it (`openssl rand -base64 32`).

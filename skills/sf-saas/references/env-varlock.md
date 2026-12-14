@@ -15,8 +15,9 @@ Varlock's current docs while building.
 Ask these in the same round the user picks Varlock, and record the answers on
 the decisions doc's env line.
 
-1. **Where do local values come from?** Offer these without favouring any one:
-   where secrets live is the user's preference.
+1. **Where do development values come from?** Recommend the source that fits
+   the reason the user gave for picking Varlock; if they named a manager,
+   confirm it instead of asking. With no reason given, favour none.
    - Encrypted values in a gitignored local file (`varlock(local:…)`). The key
      is held by the machine's hardware where it has support (a TPM, the Secure
      Enclave), otherwise by a key file on the same disk, which only obscures
@@ -29,8 +30,6 @@ the decisions doc's env line.
 2. **Does Varlock run in production?** Ask once the Hosting row is settled,
    with that host's two options from "By host". Recommend leaving production
    as its host reference already runs it.
-3. **For encrypted values only:** which operating system each developer uses,
-   so the setup checklist covers what their machine needs.
 
 In "add a piece" mode, switching an existing product to Varlock starts from
 the variables its code reads today. The schema must list all of them before
@@ -39,72 +38,82 @@ the variables its code reads today. The schema must list all of them before
 ## Build rules
 
 - **One list.** The committed `.env.schema` is the only list of variables. It
-  replaces `.env.example` and the secret-keys list in `packages/env`. Every
-  item has a type and a description or `@docs` link saying where its value
-  comes from. Every other `.env*` file stays ignored by git.
+  replaces `.env.example` and the secret-keys list in `packages/env`; the
+  product's own leak checks and the test setup's blanking take their lists
+  from it. Every item has a type and a description or `@docs` link saying
+  where its value comes from. Git ignores `.env*` except `.env.schema`, and no
+  key file lives in the repo.
 - **Command line only.** Varlock wraps commands (`varlock run --inject vars --
   …`, which leaves out the blob of every resolved value it otherwise injects)
   and checks the schema (`varlock load`). Don't add its framework integration
-  (the Vite plugin): the apps read `process.env` and `VITE_*` values as in the
-  default, `packages/env` and the bootstrap (`apps.md`) read the environment
-  and load no file, and no build output, source map or image holds a resolved
-  secret.
+  (the Vite plugin), and turn off Bun's and Vite's own env-file loading, so
+  only Varlock reads a source. The apps read `process.env` and `VITE_*` values
+  as in the default, `packages/env` and the bootstrap (`apps.md`) load no
+  file, and no build output, source map or image holds a resolved secret.
+- **Development commands run under `varlock run`**, behind the host's own
+  command when the host supplies the values (`railway run -- varlock run …`).
+- **Development values never come from production:** a host's development
+  environment or path, or a development-only vault, read with access that
+  can't reach production values.
 - **Sensitive by default** (`@defaultSensitive`). Only the public `VITE_*`
   identifiers are marked not sensitive, so the browser rule stays as it is.
-  The product's own checks that secrets stay out of the client bundle, server
-  output and logs take their list of secrets from the schema's sensitive
-  items. Varlock's redaction and `varlock scan` match exact values only, so
-  they add to those checks, never replace them.
+  Varlock's redaction and `varlock scan` match exact values only, so they add
+  to the product's own leak checks, never replace them.
 - **`APP_ENV` is set explicitly** in every environment and in CI, and declared
   as an enum. Don't rely on Varlock's platform detection.
-- **Required means required where it's used.** Mark values required for the
-  environments that read them, so production-only values are required only
-  when `APP_ENV` is `production`; `varlock init`'s default leaves empty items
-  optional. One check proves a production load fails when a required value is
-  missing.
-- **Builds check only what they bake in:** the public values. Secrets are
-  checked where the server reads them: at start when Varlock runs in
-  production, or by the default setup's checks when it doesn't.
+- **Required only in production.** Nothing is required in development or
+  test, so the dev servers start with empty values, as in the default. In
+  production a missing required value fails at start: in Varlock's check when
+  it runs at start, otherwise in `packages/env`'s. One check proves a
+  production load fails when a required value is missing.
+- **Builds keep their inputs.** A build step that needs a secret (translation
+  keys, the billing catalogue at prerender) gets it as in the default, from CI
+  or the host for that step only, and bakes in only public values.
 - **Types come from the schema** (`@generateTsTypes`), with icons turned off so
   generating them needs no network.
 - **Tests and CI load no secret source.** Test commands, the end-to-end build
   and its servers included, never run under `varlock run` with a real source,
-  so the guards in `testing.md` hold as they are. CI checks the schema with
-  `APP_ENV=test` and no secrets.
+  so the guards in `testing.md` hold as they are; its separate job with a
+  testing token keeps that token. CI checks the schema with `APP_ENV=test`,
+  without resolving any secret.
 - **The monorepo layout is decided while building:** one schema at the root or
   one per app, from Varlock's docs and the apps in the plan. Record the choice
   in `docs/architecture.md`.
 - **Docs and issues follow the choice.** The setup checklist (`docs-system.md`)
   says where each value goes for the chosen source instead of `.env.local`,
-  including how a plugin signs in. Every issue spec that touches env vars lists
-  this reference.
+  how a plugin signs in, and what each OS needs for encrypted values.
+  `AGENTS.md` says a dev start may ask the user to unlock the source, and that
+  an agent who can't get it reports the server as not started. Every issue
+  spec that touches env vars lists this reference.
 
 ## By host
 
 Production values stay where the Hosting row's reference keeps them; Varlock
-never moves them. Development values never come from production.
+never moves them. When Varlock runs at start, it reads only what the host
+gives that service, never a local or plugin source. Each service then checks
+only the values it reads, with `varlock` pinned in its dependencies and the
+schema shipped with it, and one check proves it boots with only its own
+values.
 
 - **Railway** (`deploy-railway.md`, "Variables"): production values stay
   sealed Railway variables.
   - Production as it is: the servers read Railway's variables, and Varlock
     runs only in development and CI.
   - Varlock at start: each service's start command runs under
-    `varlock run --inject vars`. Every value is checked at boot, and output
+    `varlock run --inject vars`. Its values are checked at boot, and output
     that goes to a pipe or a file, as Railway's logs do, hides exact secret
     values.
   - Development values from Railway: a separate environment for development
-    holds them, unsealed (`railway run` can't read sealed values), and
-    `railway run` against it goes in front of the dev commands.
+    holds them, unsealed (`railway run` can't read sealed values).
   - Each service's watch paths include the schema files it loads, so a schema
     change deploys it.
 - **AWS** (`deploy-aws.md`): secrets stay SSM SecureString parameters under
   `/<slug>/<target>/`.
   - Production as it is: the app keeps reading them once at start, and
     Varlock runs only in development and CI.
-  - Varlock at start: its AWS plugin resolves the secrets from those
-    parameters and replaces the app's own reader. Each task or function role
-    still reads only its named parameters (`deploy-aws.md`), never a path.
+  - Varlock at start, for the container commands it wraps: its AWS plugin
+    resolves the secrets from those parameters in place of the app's reader.
+    Functions and anything unwrapped keep the reader. Each role still reads
+    only its named parameters (`deploy-aws.md`), never a path.
   - Development values from AWS: a separate development path, read with the
     developer's own credentials, which can't reach production's.
-- **Moving from Railway to AWS** keeps the schema. Only where production
-  values come from changes, as above.
