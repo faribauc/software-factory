@@ -80,7 +80,8 @@ gzip, with `Vary: Accept-Encoding`.
   from a Nitro middleware, with `serverDir: "./server"` and `serveStatic: false`
   (Nitro's own file handler off) in `nitro()`. Its `dir` is `.output/public`,
   resolved from the built module (`import.meta.url`), not the working directory,
-  and the server fails at start when it's missing. Nitro runs
+  and the server fails at start when it's missing, outside dev, where Vite
+  serves the files. Nitro runs
   `server/middleware/` files in name order, before TanStack Start, so on `web`
   the host allow-list is itself the first one (`1.hosts.ts`, `start-kit`'s
   check), letting `/health` through since Railway's healthcheck arrives as
