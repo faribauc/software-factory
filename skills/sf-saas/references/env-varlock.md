@@ -36,10 +36,10 @@ variables its code reads today. The schema must list all of them before
 paths before the new source is checked, so they can't hide a missing value;
 when encrypted local values are the source, they are encrypted in place
 instead. The check confirms the source supplies every key the old files set
-that the app still reads, naming only the missing keys. Once it passes, no
-plaintext value stays on disk, and the setup checklist says so. File it as one
-issue outside the catalogue (`issues.md`), risk `high`, surface `security`,
-listing this reference and `repo.md`.
+that the app still reads, reporting any missing key by name, never a value.
+Once it passes, no plaintext value stays on disk, and the setup checklist says
+so. File it as one issue outside the catalogue (`issues.md`), risk `high`,
+surface `security`, listing this reference and `repo.md`.
 
 ## Build rules
 
@@ -59,9 +59,9 @@ listing this reference and `repo.md`.
   and no build output, source map or image holds a resolved secret.
 - **Development commands run under `varlock run --inject vars`.** When Railway
   supplies the values, that sits behind `railway run`, naming the development
-  environment and the service ("By host"). They use the source only once it is
-  set up: until then a fresh checkout starts the dev servers with empty values.
-  Prove that once.
+  environment and the service ("By host"). The commands use the source only
+  once it is set up: until then a fresh checkout starts the dev servers with
+  empty values. Prove that once.
 - **Development values never come from production.** They come from a local
   file, a host's development environment or path, or a development-only vault,
   read with access that can't reach production values.
