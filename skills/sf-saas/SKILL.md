@@ -44,7 +44,7 @@ Read the one you need when you need it.
 | [observability.md](references/observability.md) | Sentry, PostHog, scrubbing |
 | [consent.md](references/consent.md) | Tracking consent: categories, the storage registry, the gate, the banner, withdrawal |
 | [testing.md](references/testing.md) | The test kit, provider fakes, end to end, accessibility, coverage gates |
-| [deploy-railway.md](references/deploy-railway.md) | Railway services, `.railway/railway.ts`, Turso, domains, production auth |
+| [deploy-railway.md](references/deploy-railway.md) | Railway services, compression, `.railway/railway.ts`, Turso, domains, production auth |
 | [deploy-aws.md](references/deploy-aws.md) | The move to AWS when a product outgrows Railway |
 | [issues.md](references/issues.md) | The foundation issue catalogue, its order and what each issue's spec holds |
 

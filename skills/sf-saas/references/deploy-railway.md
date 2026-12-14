@@ -9,7 +9,7 @@ creates the Railway project, the Turso databases and the domains.
 
 | Service | App | Domain | Notes |
 | --- | --- | --- | --- |
-| `web` | `apps/web` | `<domain>`, `www.<domain>` | Serves the prerendered files: directory index, `404.html` with status 404, long cache on hashed assets, HTML revalidated; plus the consent and `/ingest` routes (`apps.md`) |
+| `web` | `apps/web` | `<domain>`, `www.<domain>` | Serves the prerendered files, compressed ("Compression"): directory index, `404.html` with status 404, long cache on hashed assets, HTML revalidated; plus the consent and `/ingest` routes (`apps.md`) |
 | `dashboard` | `apps/dashboard` | `app.<domain>` | Owns migrations when there's no `api` |
 | `admin` | `apps/admin` | `admin.<domain>` | |
 | `api` | `apps/api` | `api.<domain>` | Public API, webhooks, unsubscribe, MCP; owns migrations |
@@ -68,6 +68,42 @@ Turso's locations API. Railway also has Southeast Asia (Singapore,
 - Translations run inside the build (`gt translate`), with their keys as
   Railway variables.
 - Every server has `/health`, for Railway's healthcheck.
+
+## Compression
+
+Nitro sends every response uncompressed (`compressPublicAssets` is off by
+default), and Railway's edge passes it on as is unless its CDN is on. So each
+server compresses what it serves: brotli, else gzip, with
+`Vary: Accept-Encoding`.
+
+- **`web`:** the files go through `staticMiddleware` from `srvx/static`
+  (srvx 1.x) as Nitro middleware in `apps/web/server/middleware/`, after the
+  host allow-list, with Nitro's own file handler off (`serveStatic: false` in
+  `nitro()`). It compresses text types from 1 KB to 10 MB, and a path with no
+  file goes on to the app. Cache headers stay in route rules: `/assets/**`
+  `public, max-age=31536000, immutable`, everything else revalidated. Its type
+  list has no `.md`, so a middleware before it answers the `.md` twins as
+  `text/markdown; charset=utf-8`. Checked on 2026-12-13 on a product served
+  this way, with no CDN: pages and `/assets/*` answer `content-encoding: br`,
+  or `gzip` when only gzip is accepted.
+- **Railway's CDN, the alternative. Not confirmed:** turned on per service
+  (`railway cdn enable --service web`; `cdn: { enabled: true }` in
+  `.railway/railway.ts` is written but not yet applied anywhere). Railway's
+  CDN page (checked 2026-12-13) says the edge compresses what the service
+  sends uncompressed, from 256 bytes, and forwards a response that already has
+  `Content-Encoding` as is. It caches static assets, but HTML only when it
+  carries a `max-age` or `s-maxage`, and the page doesn't say outright that it
+  compresses a response it doesn't cache (`x-cache: DYNAMIC`), such as
+  revalidated HTML. Keep srvx until the check below passes with the CDN alone.
+- **`dashboard`, `admin`, `api`:** no edge cache in front of a service with
+  user accounts without its own review. The CDN's cache key ignores cookies,
+  so a signed-in response carrying a `max-age` would be served to other
+  people. **Open:** nothing proven yet compresses their server-rendered
+  responses (HTML, server functions, API JSON); they go out uncompressed.
+  Their built client files can go through the same middleware as `web`. That's
+  **not confirmed** inside Nitro: one product's dashboard does it in its own
+  srvx server and still sends its HTML uncompressed. Check on the first deploy
+  that every page loads and `/assets/*` answers `br`.
 
 ## `.railway/railway.ts`
 
@@ -287,7 +323,10 @@ In this order; each step ends with a check.
 5. **Smoke:** each host on its domain; production sign-in; your data there and
    a second account sees none; the `*.up.railway.app` address gets 403; every
    `/health` 200; a keyed endpoint without a key 401; a webhook without a
-   signature 400.
+   signature 400; the site compressed: `curl -sI -H 'Accept-Encoding: br'`
+   on `https://<domain>/` and on an `/assets/*` file from that page answers
+   `content-encoding: br` and `vary: Accept-Encoding`, and with
+   `Accept-Encoding: gzip`, `content-encoding: gzip` ("Compression").
 
 ## When to leave Railway
 

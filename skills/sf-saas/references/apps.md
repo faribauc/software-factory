@@ -77,8 +77,8 @@ Same stack and plumbing, its own session cookie, every server function through
 
 ## Marketing site (`apps/web`, port 3000)
 
-**Prerendered entirely** at build; its own Railway service serves the files
-(`deploy-railway.md`).
+**Prerendered entirely** at build; its own Railway service serves the files,
+compressed (`deploy-railway.md`, "Compression").
 
 - Prerender from `/` following links; list unlinked pages (`/404`,
   `robots.txt`, `llms-full.txt`) in the config. Bundle server dependencies so
