@@ -148,5 +148,5 @@ General Translation (`gt-tanstack-start` and the `gt` CLI), pinned:
 Handlers with test deps; the security registry (`auth.md`); `Result` mapping
 with no leaked internals; bootstrap locally and in production; safe redirects.
 End to end per page with axe. Site: heading ids and anchors, SEO tags, robots,
-the 404, `llms.txt` and the twins when present. Docs: freshness, tokens, no
-internal links, search ranking.
+the 404, brotli on a page and a JS file, `llms.txt` and the twins when present.
+Docs: freshness, tokens, no internal links, search ranking.

@@ -53,7 +53,7 @@ the skill) is already on `main`, so the first issue builds on it.
 | 10 | Test environments: roles granted by plan, environment pages | API, environments | 9 | `api.md` |
 | 11 | Admin app: operator access, tenant list and detail, disable and enable, key revoke, audit timeline | admin | 2 (and 9 for keys) | `apps.md`, `auth.md` |
 | 12 | Marketing site and customer docs: prerendered site served compressed, docs package, SEO, 404, the consent banner gating PostHog | site | skeleton, 4 | `apps.md`, `ui.md`, `consent.md`, `observability.md`, `deploy-railway.md` |
-| 13 | `llms.txt`, `llms-full.txt` and Markdown twins | API, llms | 12 | `apps.md` |
+| 13 | `llms.txt`, `llms-full.txt` and Markdown twins | API, llms | 12 | `apps.md`, `deploy-railway.md` |
 | 14 | MCP server: docs tools and product tools through the pipeline | API, MCP | 9, 12 | `api.md` |
 | 15 | TypeScript SDK: its own public repository as a submodule, golden fixtures, contract test, trusted publishing | API, SDK | 9 | `api.md` |
 | 16 | Account ending, consumer: export and Delete my account | delete now | 2 (and 7) | `lifecycle.md` |

@@ -71,39 +71,45 @@ Turso's locations API. Railway also has Southeast Asia (Singapore,
 
 ## Compression
 
-Nitro sends every response uncompressed (`compressPublicAssets` is off by
-default), and Railway's edge passes it on as is unless its CDN is on. So each
-server compresses what it serves: brotli, else gzip, with
-`Vary: Accept-Encoding`.
+Nitro compresses nothing it serves (its build-time `compressPublicAssets` is
+off by default and untried here), and Railway's edge passes responses on as
+they are unless its CDN is on. `web` compresses its files itself: brotli, else
+gzip, with `Vary: Accept-Encoding`.
 
-- **`web`:** the files go through `staticMiddleware` from `srvx/static`
-  (srvx 1.x) as Nitro middleware in `apps/web/server/middleware/`, after the
-  host allow-list, with Nitro's own file handler off (`serveStatic: false` in
-  `nitro()`). It compresses text types from 1 KB to 10 MB, and a path with no
-  file goes on to the app. Cache headers stay in route rules: `/assets/**`
-  `public, max-age=31536000, immutable`, everything else revalidated. Its type
-  list has no `.md`, so a middleware before it answers the `.md` twins as
-  `text/markdown; charset=utf-8`. Checked on 2026-12-13 on a product served
-  this way, with no CDN: pages and `/assets/*` answer `content-encoding: br`,
-  or `gzip` when only gzip is accepted.
+- **`web`:** `staticMiddleware` from `srvx/static` (srvx 1.x) serves the files
+  from a Nitro middleware, with `serverDir: "./server"` and
+  `serveStatic: false` (Nitro's own file handler off) in `nitro()`, and `dir`
+  resolved from the module (`import.meta.url`), not the working directory.
+  Nitro runs `server/middleware/` files in name order, before TanStack Start,
+  so on `web` the host allow-list is itself the first one (`1.hosts.ts`,
+  `start-kit`'s check) and the files come second (`2.files.ts`). srvx
+  compresses text types from 1 KB to 10 MB; a path with no file goes on to the
+  app (the consent and `/ingest` routes, the 404). Cache headers stay in route
+  rules: `/assets/**` `public, max-age=31536000, immutable`, everything else
+  revalidated. srvx's type list has no `.md`, so `2.files.ts` answers the
+  `.md` twins itself as `text/markdown; charset=utf-8`, uncompressed (**open**).
+  Checked on 2026-12-13 on a product served this way, with no CDN: pages and
+  `/assets/*` JS answer `content-encoding: br`, or `gzip` when only gzip is
+  accepted.
 - **Railway's CDN, the alternative. Not confirmed:** turned on per service
-  (`railway cdn enable --service web`; `cdn: { enabled: true }` in
-  `.railway/railway.ts` is written but not yet applied anywhere). Railway's
-  CDN page (checked 2026-12-13) says the edge compresses what the service
-  sends uncompressed, from 256 bytes, and forwards a response that already has
-  `Content-Encoding` as is. It caches static assets, but HTML only when it
-  carries a `max-age` or `s-maxage`, and the page doesn't say outright that it
-  compresses a response it doesn't cache (`x-cache: DYNAMIC`), such as
-  revalidated HTML. Keep srvx until the check below passes with the CDN alone.
+  with `railway cdn enable --service web` (the IaC field,
+  `cdn: { enabled: true }`, isn't confirmed; check the reference before
+  writing it). Railway's CDN page (checked 2026-12-13) says the edge
+  compresses what the service sends uncompressed, from 256 bytes, and forwards
+  a response that already has `Content-Encoding` as is; it doesn't say
+  outright that it compresses a response it doesn't cache
+  (`x-cache: DYNAMIC`). Keep srvx until, with srvx off in a preview
+  environment, the compression check in "Going to production" passes and a
+  second request for an asset answers `x-cache: HIT`.
 - **`dashboard`, `admin`, `api`:** no edge cache in front of a service with
   user accounts without its own review. The CDN's cache key ignores cookies,
-  so a signed-in response carrying a `max-age` would be served to other
-  people. **Open:** nothing proven yet compresses their server-rendered
-  responses (HTML, server functions, API JSON); they go out uncompressed.
-  Their built client files can go through the same middleware as `web`. That's
-  **not confirmed** inside Nitro: one product's dashboard does it in its own
-  srvx server and still sends its HTML uncompressed. Check on the first deploy
-  that every page loads and `/assets/*` answers `br`.
+  and it caches images, fonts, CSV, PDF, zip and other static types by default
+  with no cache header, so a signed-in response is served to other people
+  unless it is `private` or `no-store`. **Open:** nothing proven yet
+  compresses their responses inside Nitro, files or server-rendered; they go
+  out uncompressed, and the product's `docs/roadmap.md` says so. One product's
+  dashboard compresses its `/assets/*` with srvx in its own server, outside
+  Nitro, and still sends its HTML uncompressed.
 
 ## `.railway/railway.ts`
 
@@ -324,8 +330,8 @@ In this order; each step ends with a check.
    a second account sees none; the `*.up.railway.app` address gets 403; every
    `/health` 200; a keyed endpoint without a key 401; a webhook without a
    signature 400; the site compressed: `curl -sI -H 'Accept-Encoding: br'`
-   on `https://<domain>/` and on an `/assets/*` file from that page answers
-   `content-encoding: br` and `vary: Accept-Encoding`, and with
+   on `https://<domain>/` and on a `.js` file over 1 KB from that page
+   answers `content-encoding: br` and `vary: Accept-Encoding`, and with
    `Accept-Encoding: gzip`, `content-encoding: gzip` ("Compression").
 
 ## When to leave Railway
