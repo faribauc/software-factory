@@ -25,22 +25,23 @@ the decisions doc's env line.
    - A secrets manager or password manager the user already has, through a
      Varlock plugin (1Password, Bitwarden, Infisical, Doppler, pass, a cloud
      secret store…). Ask which one.
-   - The host's development values ("By host" below), or another tool that
-     sets the environment, such as direnv. Varlock only checks them.
+   - The host's development values ("By host" below). Varlock only checks
+     them.
 2. **Does Varlock run in production?** Ask once the Hosting row is settled,
    with that host's two options from "By host". Recommend leaving production
    as its host reference already runs it.
 
 In "add a piece" mode, switching an existing product to Varlock starts from
 the variables its code reads today. The schema must list all of them before
-`.env.example` goes.
+`.env.example` goes. File it as one issue outside the catalogue (`issues.md`),
+risk `high`, surface `security`, listing this reference and `repo.md`.
 
 ## Build rules
 
 - **One list.** The committed `.env.schema` is the only list of variables. It
   replaces `.env.example` and the secret-keys list in `packages/env`; the
-  product's own leak checks and the test setup's blanking take their lists
-  from it. Every item has a type and a description or `@docs` link saying
+  product's own leak checks, the scrubber (`observability.md`) and the test
+  setup's blanking take their lists from it. Every item has a type and a description or `@docs` link saying
   where its value comes from. Git ignores `.env*` except `.env.schema`, and no
   key file lives in the repo.
 - **Command line only.** Varlock wraps commands (`varlock run --inject vars --
@@ -50,13 +51,17 @@ the variables its code reads today. The schema must list all of them before
   only Varlock reads a source. The apps read `process.env` and `VITE_*` values
   as in the default, `packages/env` and the bootstrap (`apps.md`) load no
   file, and no build output, source map or image holds a resolved secret.
-- **Development commands run under `varlock run`**, behind the host's own
-  command when the host supplies the values (`railway run -- varlock run …`).
-- **Development values never come from production:** a host's development
-  environment or path, or a development-only vault, read with access that
-  can't reach production values.
-- **Sensitive by default** (`@defaultSensitive`). Only the public `VITE_*`
-  identifiers are marked not sensitive, so the browser rule stays as it is.
+- **Development commands run under `varlock run --inject vars`**, behind the
+  host's own command when the host supplies the values (`railway run --
+  varlock run --inject vars …`). A fresh checkout whose source isn't set up
+  yet still starts the dev servers with empty values; prove it once.
+- **Development values never come from production.** They come from a local
+  file, a host's development environment or path, or a development-only
+  vault, read with access that can't reach production values.
+- **Sensitive by default** (`@defaultSensitive`). Only values that aren't
+  secret are marked not sensitive: the public `VITE_*` identifiers and plain
+  settings (`APP_ENV`, hosts, DSNs and project keys). Only `VITE_*` values
+  reach the browser, as in the default.
   Varlock's redaction and `varlock scan` match exact values only, so they add
   to the product's own leak checks, never replace them.
 - **`APP_ENV` is set explicitly** in every environment and in CI, and declared
@@ -64,11 +69,14 @@ the variables its code reads today. The schema must list all of them before
 - **Required only in production.** Nothing is required in development or
   test, so the dev servers start with empty values, as in the default. In
   production a missing required value fails at start: in Varlock's check when
-  it runs at start, otherwise in `packages/env`'s. One check proves a
-  production load fails when a required value is missing.
+  it runs at start, otherwise in `packages/env`'s, which takes the required
+  names from the schema. One check proves a production load fails when a
+  required value is missing. It and the boot checks below run on stand-in
+  values set in the environment, never resolving a real source.
 - **Builds keep their inputs.** A build step that needs a secret (translation
-  keys, the billing catalogue at prerender) gets it as in the default, from CI
-  or the host for that step only, and bakes in only public values.
+  keys, the billing catalogue at prerender) gets it for that step only: from
+  CI or the host as in the default, or from the development source for a
+  local build. It bakes in only public values.
 - **Types come from the schema** (`@generateTsTypes`), with icons turned off so
   generating them needs no network.
 - **Tests and CI load no secret source.** Test commands, the end-to-end build
@@ -90,7 +98,9 @@ the variables its code reads today. The schema must list all of them before
 
 Production values stay where the Hosting row's reference keeps them; Varlock
 never moves them. When Varlock runs at start, it reads only what the host
-gives that service, never a local or plugin source. Each service then checks
+gives that service, never a development source (a local file or a
+developer's manager); on AWS that is its plugin reading the service's named
+parameters. Each service then checks
 only the values it reads, with `varlock` pinned in its dependencies and the
 schema shipped with it, and one check proves it boots with only its own
 values.
