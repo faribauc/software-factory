@@ -33,17 +33,21 @@ the decisions doc's env line.
 
 In "add a piece" mode, switching an existing product to Varlock starts from
 the variables its code reads today. The schema must list all of them before
-`.env.example` goes. File it as one issue outside the catalogue (`issues.md`),
-risk `high`, surface `security`, listing this reference and `repo.md`.
+`.env.example` goes. Once the chosen source works, the old plaintext
+`.env.local` files are deleted and kept out of Varlock's load paths, and the
+setup checklist says so. File it as one issue outside the catalogue
+(`issues.md`), risk `high`, surface `security`, listing this reference and
+`repo.md`.
 
 ## Build rules
 
 - **One list.** The committed `.env.schema` is the only list of variables. It
-  replaces `.env.example` and the secret-keys list in `packages/env`; the
-  product's own leak checks, the scrubber (`observability.md`) and the test
-  setup's blanking take their lists from it. Every item has a type and a description or `@docs` link saying
-  where its value comes from. Git ignores `.env*` except `.env.schema`, and no
-  key file lives in the repo.
+  replaces `.env.example` and the secret-keys list in `packages/env`. The
+  product's own leak checks and the test setup's blanking take their lists
+  from it, and the scrubber (`observability.md`) adds its sensitive names to
+  its own patterns. Every item has a type and a description or `@docs` link
+  saying where its value comes from. Git ignores `.env*` except
+  `.env.schema`, and no key file lives in the repo.
 - **Command line only.** Varlock wraps commands (`varlock run --inject vars --
   …`, which leaves out the blob of every resolved value it otherwise injects)
   and checks the schema (`varlock load`). Don't add its framework integration
@@ -52,25 +56,28 @@ risk `high`, surface `security`, listing this reference and `repo.md`.
   as in the default, `packages/env` and the bootstrap (`apps.md`) load no
   file, and no build output, source map or image holds a resolved secret.
 - **Development commands run under `varlock run --inject vars`**, behind the
-  host's own command when the host supplies the values (`railway run --
-  varlock run --inject vars …`). A fresh checkout whose source isn't set up
-  yet still starts the dev servers with empty values; prove it once.
+  host's own command, naming its development environment, when the host
+  supplies the values ("By host"). They use the source only once it is set
+  up: until then a fresh checkout starts the dev servers with empty values.
+  Prove that once.
 - **Development values never come from production.** They come from a local
   file, a host's development environment or path, or a development-only
   vault, read with access that can't reach production values.
 - **Sensitive by default** (`@defaultSensitive`). Only values that aren't
-  secret are marked not sensitive: the public `VITE_*` identifiers and plain
-  settings (`APP_ENV`, hosts, DSNs and project keys). Only `VITE_*` values
-  reach the browser, as in the default.
-  Varlock's redaction and `varlock scan` match exact values only, so they add
-  to the product's own leak checks, never replace them.
+  secret are marked not sensitive: plain settings (`APP_ENV`, hosts), the
+  public identifiers in `observability.md` (Sentry DSNs, PostHog project
+  keys) and the auth provider's publishable key. Anything that embeds a
+  credential, such as a database URL, stays sensitive. Only `VITE_*` values
+  reach the browser, as in the default. Varlock's redaction and
+  `varlock scan` match exact values only, so they add to the product's own
+  leak checks, never replace them.
 - **`APP_ENV` is set explicitly** in every environment and in CI, and declared
   as an enum. Don't rely on Varlock's platform detection.
 - **Required only in production.** Nothing is required in development or
   test, so the dev servers start with empty values, as in the default. In
   production a missing required value fails at start: in Varlock's check when
   it runs at start, otherwise in `packages/env`'s, which takes the required
-  names from the schema. One check proves a production load fails when a
+  names from the schema at build. One check proves a production load fails when a
   required value is missing. It and the boot checks below run on stand-in
   values set in the environment, never resolving a real source.
 - **Builds keep their inputs.** A build step that needs a secret (translation
@@ -91,7 +98,8 @@ risk `high`, surface `security`, listing this reference and `repo.md`.
   says where each value goes for the chosen source instead of `.env.local`,
   how a plugin signs in, and what each OS needs for encrypted values.
   `AGENTS.md` says a dev start may ask the user to unlock the source, and that
-  an agent who can't get it reports the server as not started. Every issue
+  an agent who can't unlock a source that is set up reports the server as not
+  started. Every issue
   spec that touches env vars lists this reference.
 
 ## By host
@@ -100,10 +108,11 @@ Production values stay where the Hosting row's reference keeps them; Varlock
 never moves them. When Varlock runs at start, it reads only what the host
 gives that service, never a development source (a local file or a
 developer's manager); on AWS that is its plugin reading the service's named
-parameters. Each service then checks
-only the values it reads, with `varlock` pinned in its dependencies and the
-schema shipped with it, and one check proves it boots with only its own
-values.
+parameters. Each service loads a schema, or a filtered part of one, holding
+only the values it reads, so it neither needs nor gets another service's
+secrets. One root schema loaded whole is for development and CI only. Each
+service has `varlock` pinned in its dependencies and its schema shipped with
+it, and one check proves it boots with only its own values.
 
 - **Railway** (`deploy-railway.md`, "Variables"): production values stay
   sealed Railway variables.
@@ -114,7 +123,9 @@ values.
     that goes to a pipe or a file, as Railway's logs do, hides exact secret
     values.
   - Development values from Railway: a separate environment for development
-    holds them, unsealed (`railway run` can't read sealed values).
+    holds them, unsealed (`railway run` can't read sealed values). The dev
+    commands name it (`railway run --environment <development> --
+    varlock run --inject vars …`), never relying on the linked environment.
   - Each service's watch paths include the schema files it loads, so a schema
     change deploys it.
 - **AWS** (`deploy-aws.md`): secrets stay SSM SecureString parameters under
