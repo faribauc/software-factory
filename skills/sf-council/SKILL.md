@@ -53,11 +53,12 @@ seat runs at high reasoning effort, and the council has at least three.
   not the only thing it reports.
 - **Missing families.** When a family is unavailable, leave its seat out and
   say so in the report. Only when that leaves fewer than three seats, add
-  seats one at a time until there are three: first one more model from each
-  seated family, in seating order and at most one per family, then a model
-  from the builder's family. Never seat the builder's own model. If three
-  still can't be seated, run with the members you have. Name each added seat
-  and any shortfall in the report.
+  seats one at a time until there are three: first a second model from each
+  seated family, in seating order and at most one per family, then other
+  models from the builder's family. Never seat the same model twice, or the
+  builder's own model. If three still can't be seated, run with the members
+  you have; if none can be seated, stop and tell the user. Name each added
+  seat and any shortfall in the report.
 - **The user's choice wins.** If the user named members, use exactly those. If
   one is unavailable, say so and don't replace it silently.
 
@@ -73,9 +74,10 @@ To start them:
   fails on a rate or quota limit, `task_cancel` its task, or T3 resumes it at
   the reset with a stale brief. That member leaves the council; the others
   stay. Unless the user named the members, fill under **Missing families** if
-  fewer than three remain, without picking the failed member's family again.
-  The new member takes the next letter not yet used and the failed member's
-  lead lens; keep the failed member's ids and scores in the ledger.
+  fewer than three remain, without picking the failed member's model again,
+  or its family while another family can fill the seat. The new member takes
+  the next letter not yet used and the failed member's lead lens; keep the
+  failed member's ids and scores in the ledger.
 - **Elsewhere:** use the harness's subagents and report which families you
   couldn't reach.
 
@@ -168,9 +170,9 @@ change, cut it back before the next round. Don't agree just to end the loop.
 ## 6. Report
 
 Lead with the outcome: approved, or stuck and why. Then rounds, members with
-their family and lead lens (and any family left out or seat added), scores
-per round, what changed because of the council, the diff size before and
-after, and the declined findings with reasons.
+their model, family and lead lens (and any family left out or seat added),
+scores per round, what changed because of the council, the diff size before
+and after, and the declined findings with reasons.
 
 If a PR exists, put the table in its description (edit it; don't comment),
 just above the model credit line:
