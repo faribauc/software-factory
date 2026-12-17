@@ -56,10 +56,11 @@ an area and keeps it true in the same change.
   free port. Tests start their own servers on port 0.
 - Never edit generated files (route trees, generated docs content); regenerate
   and commit them.
-- Never deploy, apply `.railway/railway.ts`, run production migrations or
-  publish unless asked, and even then ask first with the exact command, the
-  environment it hits and how to undo it. A read-only key is a refusal: never
-  look for another one.
+- Never deploy, apply `.railway/railway.ts`, run production migrations,
+  publish or otherwise change a live environment unless asked. Even then,
+  confirm first with the question tool: the exact command (secrets masked), the
+  account, project and environment it hits, its effect, how to undo it, and
+  why. A read-only key is a refusal: never look for another one.
 - The verify command, and Conventional Commits or the repo's convention.
 
 ## `docs:check`
