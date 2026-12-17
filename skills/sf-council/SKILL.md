@@ -1,11 +1,11 @@
 ---
 name: sf-council
-description: Validate a change with a council of three strong models from different providers, reviewing in parallel in bounded rounds. Use when the user says "council", asks for a review, validation or second opinion on a change, or when the sf-ship skill reaches its review step.
+description: Validate a change with a council of at least three models from different model families, reviewing in parallel in bounded rounds. Use when the user says "council", asks for a review, validation or second opinion on a change, or when the sf-ship skill reaches its review step.
 ---
 
 # Council
 
-Three independent reviewers from different model families catch what one model
+Independent reviewers from different model families catch what one model
 misses about its own work. The council reviews; you decide. Keep the change
 small while you answer it.
 
@@ -28,46 +28,55 @@ small while you answer it.
 
 ## 2. Seat the council
 
-Three seats, one per provider, each at high reasoning effort:
+One seat for each model family the harness can reach, in this order: GPT
+(OpenAI), Muse (Meta), Claude (Anthropic), Gemini (Google), Grok (xAI), then
+open-weight models as one family (DeepSeek, Qwen, Kimi and the like). Every
+seat runs at high reasoning effort, and the council has at least three.
 
-| Seat | Default model | Leads on |
-| --- | --- | --- |
-| A | GPT-6.2 Sol (Codex) when the change is risky, otherwise GPT-6.1 Terra | correctness and scope, in depth |
-| B | Muse Spark 1.3, or Muse Wonder 1.0 when the change touches auth, permissions, payments or secrets | security when the change touches it, otherwise ux and ui |
-| C | Claude's flagship that isn't the builder's model: Claude Fable 5.2, or Claude Opus 5.5 when Fable built the change | ux and ui when the change touches `ui`, otherwise security |
-
-- **Lighter models save the user's limits.** A change touches security when
-  it touches anything the security lens below covers. It is risky when it
-  touches security, stored data (schema, migrations, deletes) or concurrency,
-  or changes more than about 300 lines, new files included. Judge from the
-  diff, not only the spec header. When unsure, take the stronger model, except
-  for seat B: Spark can lead the security lens, and Muse has the tightest
-  limit. Decide before round 1; if a later round shows a seat's condition
-  holds, move that seat up, never back.
-- **Never seat the builder's model.** A model reviewing its own work is not an
-  independent reviewer.
-- **One seat per provider.** If a provider is unavailable, fill its seat with a
-  second model from another provider, never the builder's, and name the
-  substitution in the report.
-- **Newer models replace the defaults.** When Claude ships a newer flagship,
-  or any provider a newer version of a model in this table, use it and update
-  the table.
+- **Leave out the builder's family.** A model family reviewing its own work
+  is not independent, so the family whose model built the change gets no
+  seat, whichever of its models built it, except as the last resort below.
+- **Size the model to the review.** Before round 1, list what each provider
+  offers (`orchestrator_capabilities` in T3 Code) and pick, in each family,
+  the smallest model that can review this change well. Reviewing is easier
+  than building: the members check work that exists, they don't write it. A
+  small, self-contained change can go to a family's smallest model; logic
+  that is subtle or spread across many files needs a stronger one. Judge from
+  the diff and the code it touches. If a round shows a member missed what the
+  change needed, give that seat a stronger model next round. Name the models
+  you picked in the report.
+- **Lead lenses.** The change needs correctness and scope, then security when
+  it touches anything the security lens below covers, then ux and ui when it
+  touches `ui`. Deal those lenses to the seats in seating order, starting
+  again from the first lens when there are more seats than lenses. Every seat
+  still reviews correctness and scope; the lead lens is where it goes deepest,
+  not the only thing it reports.
+- **Missing families.** When a family is unavailable, leave its seat out and
+  say so in the report. Only when that leaves fewer than three seats, add
+  seats one at a time until there are three: first one more model from each
+  seated family, in seating order and at most one per family, then a model
+  from the builder's family. Never seat the builder's own model. If three
+  still can't be seated, run with the members you have. Name each added seat
+  and any shortfall in the report.
 - **The user's choice wins.** If the user named members, use exactly those. If
   one is unavailable, say so and don't replace it silently.
-- **Every seat reviews correctness and scope.** The lead lens is where it goes
-  deepest, not the only thing it reports.
 
 To start them:
 
-- **In T3 Code:** call `orchestrator_capabilities` to resolve models, then
-  start one `delegate_task` per member in the same turn: `role: "review"`,
-  `mode: "async"`, a new `clientRequestId` each round. Set effort to high in
-  `target.options`: `effort` for Claude, `reasoningEffort` for Codex and Muse.
-  Provider defaults range from low to max. Keep each `taskId`. Wait for their
-  completion notices; don't poll, and don't edit the reviewed files while they
-  run. When you replace a member that failed on a rate or quota limit,
-  `task_cancel` its task, or T3 resumes it at the reset with a stale brief.
-- **Elsewhere:** use the harness's subagents and report which providers you
+- **In T3 Code:** start one `delegate_task` per member in the same turn:
+  `role: "review"`, `mode: "async"`, a new `clientRequestId` each round. Set
+  effort to high in `target.options`, under the option name
+  `orchestrator_capabilities` lists for that provider (`effort`,
+  `reasoningEffort`, `thought_level` and the like). Provider defaults range
+  from low to max. Keep each `taskId`. Wait for their completion notices;
+  don't poll, and don't edit the reviewed files while they run. When a member
+  fails on a rate or quota limit, `task_cancel` its task, or T3 resumes it at
+  the reset with a stale brief. That member leaves the council; the others
+  stay. Unless the user named the members, fill under **Missing families** if
+  fewer than three remain, without picking the failed member's family again.
+  The new member takes the next letter not yet used and the failed member's
+  lead lens; keep the failed member's ids and scores in the ledger.
+- **Elsewhere:** use the harness's subagents and report which families you
   couldn't reach.
 
 ## 3. The brief
@@ -97,13 +106,14 @@ VERDICT: APPROVE or CHANGES
 <id> [blocker|should|nit] <file>:<line> <the problem>. Fix: <the smallest fix>
 ```
 
-Give stable ids per member (`A1`, `B1`, `C1`) so later rounds can refer to them.
+Give each member a letter in seating order and stable ids (`A1`, `B1`, `C1`,
+`D1`) so later rounds can refer to them.
 
 ### Lenses
 
 Every member gets **correctness and scope**, plus the lenses the change's
 surfaces call for (the spec header has them; otherwise judge from the diff).
-Each seat's brief also names the lens it leads, from the seat table:
+Each seat's brief also names the lens it leads, from **Lead lenses** in step 2:
 
 - **security**: who can call each new or changed path, and whether they own
   what they touch; input reaching SQL, shells, file paths, templates or HTML
@@ -158,9 +168,9 @@ change, cut it back before the next round. Don't agree just to end the loop.
 ## 6. Report
 
 Lead with the outcome: approved, or stuck and why. Then rounds, members with
-their seat and lead lens (and any substitutions), scores per round, what changed
-because of the council, the diff size before and after, and the declined
-findings with reasons.
+their family and lead lens (and any family left out or seat added), scores
+per round, what changed because of the council, the diff size before and
+after, and the declined findings with reasons.
 
 If a PR exists, put the table in its description (edit it; don't comment),
 just above the model credit line:
