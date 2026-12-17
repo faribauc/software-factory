@@ -21,8 +21,9 @@ requests, not this workflow. When it's unclear which mode the user meant, use
   rebase it and force-push it with a lease, open and update its PR, and use the
   testing methods proof needs: run the app or dev server, drive a browser, take
   screenshots. That overrides project rules that say to ask before those. It
-  doesn't override rules about *how* to test, and doesn't cover production,
-  deleting data, other branches, or anything outside the repo.
+  doesn't override rules about *how* to test, and doesn't cover changing a
+  remote environment (PRINCIPLES.md), deleting data, other branches, or
+  anything outside the repo.
 - **Ship only:** merge the PR once the merge gate passes.
 - **Build:** never merge, enable auto-merge, join a merge queue, or push to
   the default branch. If auto-merge is on, turn it off and say so.

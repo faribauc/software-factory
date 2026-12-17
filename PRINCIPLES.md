@@ -61,6 +61,36 @@ Stop and ask before merging, even when every check passes, if the change:
 - adds a dependency;
 - rests on an assumption that is really a product or business decision.
 
+## Ask before changing a remote environment
+
+A remote environment is anything hosted rather than on this machine, at any
+stage: production, staging, a remote dev or preview environment, a hosted
+database, a payment, email or auth account, DNS, a package registry, any cloud
+resource. If you're not sure whether a change reaches one, treat it as if it
+does. Reading needs no question; only changes do. A working branch, its
+pushes, its pull request and that request's checks, issues and comments are
+not such changes, even when CI builds a preview from them, and merges follow
+"A human decides these" above. Any other push or tag that deploys or publishes
+is one, and so are repository settings, secrets, variables, environments,
+other workflow runs and releases.
+
+Before any change to a remote environment, ask with the question tool, even
+when the user asked for it, and whatever the token, the permission mode or the
+task's grants would allow. State, with secrets masked:
+
+- the exact command or tool call;
+- the account, project and environment it hits;
+- what it changes, and who or what that reaches;
+- whether it can be undone, and how;
+- why it's needed, and the safer option if there is one (a dry run, a local
+  copy).
+
+A yes covers exactly what you showed. You may ask for a numbered list of
+steps at once, but a retry, a step not on the list, or going on after a step
+failed needs a new question. With no answer, don't act: leave it as the next
+step. A read-only token, a denied permission or a failed write is an answer,
+not an obstacle: never look for another key or route around it.
+
 ## Ask the question itself
 
 When you're unsure about a choice that is the user's to make, and the answer
