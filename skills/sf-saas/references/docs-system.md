@@ -57,11 +57,12 @@ an area and keeps it true in the same change.
 - Never edit generated files (route trees, generated docs content); regenerate
   and commit them.
 - Never deploy, apply `.railway/railway.ts`, run production migrations,
-  publish or otherwise change a live environment unless asked. Even then,
-  confirm first with the question tool: the exact command or tool call
-  (secrets masked), the account, project and environment it hits, its effect,
-  how to undo it, and why. A read-only key or a refused call is a stop: never
-  look for another key or route around it.
+  publish or otherwise change a remote environment (production, staging, a
+  preview or a hosted dev database) unless asked. Even then, confirm first
+  with the question tool: the exact command or tool call (secrets masked), the
+  account, project and environment it hits, its effect, how to undo it, and
+  why. A read-only key or a refused call is a stop: never look for another key
+  or route around it.
 - The verify command, and Conventional Commits or the repo's convention.
 
 ## `docs:check`

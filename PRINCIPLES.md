@@ -61,26 +61,27 @@ Stop and ask before merging, even when every check passes, if the change:
 - adds a dependency;
 - rests on an assumption that is really a product or business decision.
 
-## Ask before changing a live system
+## Ask before changing a remote environment
 
-A live system is anything real users, customers or money depend on: a
-production environment, a live payment account, a production database, DNS,
-real email or notifications, a published package. If you're not sure whether a
-target is live, treat it as live. Reading needs no question; only changes do.
-Merging reviewed code follows "A human decides these" above; this section
-covers acting on the system directly: a CLI, API or MCP call, a manual deploy,
-a push or tag that deploys.
+A remote environment is anything hosted rather than on this machine, at any
+stage: production, staging, a remote dev or preview environment, a hosted
+database, a payment, email or auth account, DNS, a package registry, any cloud
+resource. If you're not sure whether a change reaches one, treat it as if it
+does. Reading needs no question; only changes do. Git and GitHub work
+(branches, pushes, pull requests, issues, comments) is not such a change, even
+when CI builds a preview from it, and merges follow "A human decides these"
+above; a push or tag made to deploy or publish is one.
 
-Before any action that changes one, ask with the question tool, even when the
-user asked for it, and whatever the token, the permission mode or the task's
-grants would allow. State:
+Before any change to a remote environment, ask with the question tool, even
+when the user asked for it, and whatever the token, the permission mode or the
+task's grants would allow. State:
 
 - the exact command or tool call, with secrets masked;
 - the account, project and environment it hits;
 - what it changes, and who or what that reaches;
 - whether it can be undone, and how;
-- why it's needed, and the safer option if there is one (a sandbox, a preview
-  environment, a dry run).
+- why it's needed, and the safer option if there is one (a dry run, a local
+  copy).
 
 A yes covers exactly what you showed. You may ask for a numbered list of
 steps at once, but a retry, a step not on the list, or going on after a step
