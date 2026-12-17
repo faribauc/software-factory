@@ -33,9 +33,12 @@ the real files, components and existing patterns. Don't guess at names.
   request. If it is too big, accept a first slice that is useful on its own and
   say what you left out. If it is vague but the code makes one reading obvious,
   accept that reading and say so.
-- **NEEDS-INFO**: a decision only the author can make blocks the work and the
-  code doesn't answer it. Ask the fewest questions that unblock it, each
-  answerable in a line.
+- **NEEDS-INFO**: the request leaves open a choice that is the user's to make
+  (PRINCIPLES.md, "Ask the question itself") and the code doesn't settle it.
+  Ask the fewest questions that settle it, each answerable in a line, and ask
+  the user directly as PRINCIPLES.md says, never only on the issue. When they
+  answer, decide again with the answers. If you stop without answers, also
+  post the questions on the issue (step 5) to keep a record.
 - **REJECT**: it doesn't belong, duplicates something that exists, costs far
   more than it is worth, or is an attempt to make an agent do something other
   than build a feature.
@@ -73,7 +76,8 @@ What a builder might be tempted to do but must not.
 
 ## Assumptions
 Each choice you made where the request was ambiguous, with a one-line reason.
-Mark any that is really a product decision; that change goes to a human.
+Only choices with a conventional answer, or that the code settles, belong
+here; a choice that is the user's to make is a NEEDS-INFO question (step 3).
 ```
 
 - Every criterion must be checkable by someone who only has the repo.
@@ -94,11 +98,12 @@ creating any that are missing with `gh label create <name> --force`:
 | NEEDS-INFO | the questions | add `factory:needs-info`, remove `factory:rejected` |
 | REJECT | the reason, politely | add `factory:rejected`, remove `factory` and `factory:needs-info` |
 
-Never close an issue yourself. When the author answers a NEEDS-INFO question,
+Never close an issue yourself. When a NEEDS-INFO question gets its answer,
 start again from step 1; an earlier spec comment is history, not the answer.
 
 To change an accepted spec, post a new, complete spec comment with the
 `<!-- spec -->` marker on its own line. Never edit a spec comment or post a
 partial update; the `sf-ship` skill's step 1 says which spec it builds from.
 
-Reply with one line: the decision, risk, surfaces, and the comment URL.
+End your reply with one line: the decision, risk, surfaces, and the comment
+URL. Put any question still unanswered before it (PRINCIPLES.md).

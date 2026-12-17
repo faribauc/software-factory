@@ -80,14 +80,14 @@ to read. Never merge with `--admin` or any other way around branch protection.
 
 ## Asking the user
 
-Ask as PRINCIPLES.md says, and put the PR link in the question. In T3 Code,
-unwatch the PR first.
+Ask as PRINCIPLES.md says. Once a PR exists, put its link in the question
+and, in T3 Code, unwatch it first.
 
 Ask only when you can't continue alone: you can't prove the change, the gate
-can't pass and you can't fix it, the next step is outside the grant, the goal
-is ambiguous in a way that changes the result, or another PR makes this one
-obsolete. Decide everything else with sensible defaults and list those
-decisions in the report.
+can't pass and you can't fix it, the next step is outside the grant, a choice
+that is the user's to make is open and the spec doesn't settle it
+(PRINCIPLES.md), or another PR makes this one obsolete. Decide everything
+else with sensible defaults and list those decisions in the report.
 
-If there is no question tool or no answer comes, take the safe path: leave the
+If there is no question tool or no answer comes, take the safe path: leave any
 PR open and unmerged, and start your final message with the question.

@@ -63,6 +63,12 @@ Stop and ask before merging, even when every check passes, if the change:
 
 ## Ask the question itself
 
+When you're unsure about a choice that is the user's to make, and the answer
+changes what gets built (a product, business or infrastructure choice, or two
+readings of the request), ask before building on it. Don't pick one and list
+it as an assumption. Decide alone what has a conventional answer, as most
+technical choices do, or what the code already settles.
+
 When you need something from the user, write out the exact question. Never
 stop at "I have a few questions" or "let me know what you think".
 
