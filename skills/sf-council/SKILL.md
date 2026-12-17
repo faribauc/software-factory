@@ -1,6 +1,6 @@
 ---
 name: sf-council
-description: Validate a change with a council of at least three models from different model families, reviewing in parallel in bounded rounds. Use when the user says "council", asks for a review, validation or second opinion on a change, or when the sf-ship skill reaches its review step.
+description: Validate a change with a council of at least three models, from families other than the builder's where it can, reviewing in parallel in bounded rounds. Use when the user says "council", asks for a review, validation or second opinion on a change, or when the sf-ship skill reaches its review step.
 ---
 
 # Council
@@ -74,10 +74,10 @@ To start them:
   fails on a rate or quota limit, `task_cancel` its task, or T3 resumes it at
   the reset with a stale brief. That member leaves the council; the others
   stay. Unless the user named the members, fill under **Missing families** if
-  fewer than three remain, without picking the failed member's model again,
-  or its family while another family can fill the seat. The new member takes
-  the next letter not yet used and the failed member's lead lens; keep the
-  failed member's ids and scores in the ledger.
+  fewer than three remain. Never pick the failed member's model again, and
+  pick another model from its family only when no other family can fill the
+  seat. The new member takes the next letter not yet used and the failed
+  member's lead lens; keep the failed member's ids and scores in the ledger.
 - **Elsewhere:** use the harness's subagents and report which families you
   couldn't reach.
 
