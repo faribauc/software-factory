@@ -67,10 +67,12 @@ A remote environment is anything hosted rather than on this machine, at any
 stage: production, staging, a remote dev or preview environment, a hosted
 database, a payment, email or auth account, DNS, a package registry, any cloud
 resource. If you're not sure whether a change reaches one, treat it as if it
-does. Reading needs no question; only changes do. Git and GitHub work
-(branches, pushes, pull requests, issues, comments) is not such a change, even
-when CI builds a preview from it, and merges follow "A human decides these"
-above; a push or tag made to deploy or publish is one.
+does. Reading needs no question; only changes do. A working branch, its
+pushes and pull request, issues and comments are not such changes, even when
+CI builds a preview from them, and merges follow "A human decides these"
+above. Any other push or tag that deploys or publishes is one, and so are
+repository settings, secrets, variables, environments, workflow runs and
+releases.
 
 Before any change to a remote environment, ask with the question tool, even
 when the user asked for it, and whatever the token, the permission mode or the

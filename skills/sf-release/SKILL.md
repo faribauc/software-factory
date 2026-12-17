@@ -89,7 +89,8 @@ If nothing is left worth releasing, say why and stop.
 ## 3. Confirm the plan
 
 Before editing anything, ask once with the question tool (see "Ask the
-question itself" in PRINCIPLES.md). Show:
+question itself" and "Ask before changing a remote environment" in
+PRINCIPLES.md). Show:
 
 - each package, its level, old → new version, and the change that sets the
   level;
@@ -97,7 +98,7 @@ question itself" in PRINCIPLES.md). Show:
   what the release tool's own scripts do, and what each triggers: for example
   "pushing tag `v2.3.0` runs `publish.yml`, which publishes `pkg@2.3.0` to npm",
   "`changeset publish` publishes `a@1.4.0` and `b@0.9.1`", or "opens a release
-  PR";
+  PR", and whether each can be undone;
 - whether you will merge a release PR, and anything on the "A human decides
   these" list in PRINCIPLES.md that the release touches;
 - anything you're unsure of, such as a borderline MAJOR.
