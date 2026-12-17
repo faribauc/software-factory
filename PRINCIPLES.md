@@ -68,17 +68,17 @@ stage: production, staging, a remote dev or preview environment, a hosted
 database, a payment, email or auth account, DNS, a package registry, any cloud
 resource. If you're not sure whether a change reaches one, treat it as if it
 does. Reading needs no question; only changes do. A working branch, its
-pushes and pull request, issues and comments are not such changes, even when
-CI builds a preview from them, and merges follow "A human decides these"
-above. Any other push or tag that deploys or publishes is one, and so are
-repository settings, secrets, variables, environments, workflow runs and
-releases.
+pushes, its pull request and that request's checks, issues and comments are
+not such changes, even when CI builds a preview from them, and merges follow
+"A human decides these" above. Any other push or tag that deploys or publishes
+is one, and so are repository settings, secrets, variables, environments,
+other workflow runs and releases.
 
 Before any change to a remote environment, ask with the question tool, even
 when the user asked for it, and whatever the token, the permission mode or the
-task's grants would allow. State:
+task's grants would allow. State, with secrets masked:
 
-- the exact command or tool call, with secrets masked;
+- the exact command or tool call;
 - the account, project and environment it hits;
 - what it changes, and who or what that reaches;
 - whether it can be undone, and how;
