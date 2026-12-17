@@ -57,7 +57,9 @@ an area and keeps it true in the same change.
 - Never edit generated files (route trees, generated docs content); regenerate
   and commit them.
 - Never deploy, apply `.railway/railway.ts`, run production migrations or
-  publish unless asked.
+  publish unless asked, and even then ask first with the exact command, the
+  environment it hits and how to undo it. A read-only key is a refusal: never
+  look for another one.
 - The verify command, and Conventional Commits or the repo's convention.
 
 ## `docs:check`
