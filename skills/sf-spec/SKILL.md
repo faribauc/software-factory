@@ -105,5 +105,5 @@ To change an accepted spec, post a new, complete spec comment with the
 `<!-- spec -->` marker on its own line. Never edit a spec comment or post a
 partial update; the `sf-ship` skill's step 1 says which spec it builds from.
 
-Reply with one line: the decision, risk, surfaces, and the comment URL. Put
-any question still unanswered before it (PRINCIPLES.md).
+End your reply with one line: the decision, risk, surfaces, and the comment
+URL. Put any question still unanswered before it (PRINCIPLES.md).
