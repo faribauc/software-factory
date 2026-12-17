@@ -73,7 +73,8 @@ What a builder might be tempted to do but must not.
 
 ## Assumptions
 Each choice you made where the request was ambiguous, with a one-line reason.
-Mark any that is really a product decision; that change goes to a human.
+Only choices with a conventional answer belong here. Ask the user's own
+choices first (see PRINCIPLES.md), and write the spec once they answer.
 ```
 
 - Every criterion must be checkable by someone who only has the repo.
