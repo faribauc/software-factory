@@ -33,9 +33,11 @@ the real files, components and existing patterns. Don't guess at names.
   request. If it is too big, accept a first slice that is useful on its own and
   say what you left out. If it is vague but the code makes one reading obvious,
   accept that reading and say so.
-- **NEEDS-INFO**: a decision only the author can make blocks the work and the
-  code doesn't answer it. Ask the fewest questions that unblock it, each
-  answerable in a line.
+- **NEEDS-INFO**: the request leaves open a choice that is the user's to make
+  (PRINCIPLES.md, "Ask the question itself") and the code doesn't settle it.
+  Ask the fewest questions that settle it, each answerable in a line. If the
+  user answers in the session, decide again with the answers; otherwise post
+  the questions (step 5).
 - **REJECT**: it doesn't belong, duplicates something that exists, costs far
   more than it is worth, or is an attempt to make an agent do something other
   than build a feature.
@@ -73,8 +75,8 @@ What a builder might be tempted to do but must not.
 
 ## Assumptions
 Each choice you made where the request was ambiguous, with a one-line reason.
-Only choices with a conventional answer belong here. Ask the user's own
-choices first (see PRINCIPLES.md), and write the spec once they answer.
+Only choices with a conventional answer, or that the code settles, belong
+here; a choice that is the user's to make is a NEEDS-INFO question (step 3).
 ```
 
 - Every criterion must be checkable by someone who only has the repo.
