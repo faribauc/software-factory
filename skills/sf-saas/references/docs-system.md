@@ -58,9 +58,10 @@ an area and keeps it true in the same change.
   and commit them.
 - Never deploy, apply `.railway/railway.ts`, run production migrations,
   publish or otherwise change a live environment unless asked. Even then,
-  confirm first with the question tool: the exact command (secrets masked), the
-  account, project and environment it hits, its effect, how to undo it, and
-  why. A read-only key is a refusal: never look for another one.
+  confirm first with the question tool: the exact command or tool call
+  (secrets masked), the account, project and environment it hits, its effect,
+  how to undo it, and why. A read-only key or a refused call is a stop: never
+  look for another key or route around it.
 - The verify command, and Conventional Commits or the repo's convention.
 
 ## `docs:check`

@@ -66,10 +66,10 @@ Stop and ask before merging, even when every check passes, if the change:
 A live system is anything real users, customers or money depend on: a
 production environment, a live payment account, a production database, DNS,
 real email or notifications, a published package. If you're not sure whether a
-target is live, or whether a call only reads, treat it as a live change.
-Reading is fine. Merging reviewed code follows "A human decides these" above;
-this section covers acting on the system directly: a CLI, API or MCP call, a
-manual deploy, a push or tag that deploys.
+target is live, treat it as live. Reading needs no question; only changes do.
+Merging reviewed code follows "A human decides these" above; this section
+covers acting on the system directly: a CLI, API or MCP call, a manual deploy,
+a push or tag that deploys.
 
 Before any action that changes one, ask with the question tool, even when the
 user asked for it, and whatever the token, the permission mode or the task's
@@ -83,11 +83,10 @@ grants would allow. State:
   environment, a dry run).
 
 A yes covers exactly what you showed. You may ask for a numbered list of
-steps at once, but a retry with other arguments, a step not on the list, or
-going on after a step failed needs a new question. With no answer, don't act:
-leave it as the next step. A read-only token, a denied permission or a failed
-write is an answer, not an obstacle: never look for another key or route
-around it.
+steps at once, but a retry, a step not on the list, or going on after a step
+failed needs a new question. With no answer, don't act: leave it as the next
+step. A read-only token, a denied permission or a failed write is an answer,
+not an obstacle: never look for another key or route around it.
 
 ## Ask the question itself
 
