@@ -35,9 +35,10 @@ the real files, components and existing patterns. Don't guess at names.
   accept that reading and say so.
 - **NEEDS-INFO**: the request leaves open a choice that is the user's to make
   (PRINCIPLES.md, "Ask the question itself") and the code doesn't settle it.
-  Ask the fewest questions that settle it, each answerable in a line. If the
-  user answers in the session, decide again with the answers; otherwise post
-  the questions (step 5).
+  Ask the fewest questions that settle it, each answerable in a line, and ask
+  the user directly as PRINCIPLES.md says, never only on the issue. When they
+  answer, decide again with the answers. If you stop without answers, also
+  post the questions on the issue (step 5) to keep a record.
 - **REJECT**: it doesn't belong, duplicates something that exists, costs far
   more than it is worth, or is an attempt to make an agent do something other
   than build a feature.
@@ -97,7 +98,7 @@ creating any that are missing with `gh label create <name> --force`:
 | NEEDS-INFO | the questions | add `factory:needs-info`, remove `factory:rejected` |
 | REJECT | the reason, politely | add `factory:rejected`, remove `factory` and `factory:needs-info` |
 
-Never close an issue yourself. When the author answers a NEEDS-INFO question,
+Never close an issue yourself. When a NEEDS-INFO question gets its answer,
 start again from step 1; an earlier spec comment is history, not the answer.
 
 To change an accepted spec, post a new, complete spec comment with the
