@@ -58,7 +58,7 @@ sequenceDiagram
     actor U as User
     participant O as Opener<br/>(any model)
     participant B as Build subagent<br/>(never flagship)
-    participant C as Council<br/>(3+ families)
+    participant C as Council
     participant G as GitHub
 
     U->>O: /sf-build or /sf-ship
