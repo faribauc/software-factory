@@ -43,11 +43,15 @@ meant, use **build**: merging needs an explicit ship command.
    acceptance criteria in your first note and go on.
 2. **Hand off from a frontier model.** Check the model this session runs on.
    If it isn't frontier, as the `sf-council` skill defines it, go on with
-   step 3. If it is, a cheaper model does the rest:
-   - Pick the non-frontier model best suited to building this change, from
-     any family the harness can start an agent on. Judge from the goal and
-     the code it touches, and weigh what each model can do and the tooling it
-     would have for this project. Tooling you can't confirm counts against it.
+   step 3. A session started by this step's hand-off message never hands off
+   again: it goes on with step 3 whatever its model, and its report names the
+   model if it is frontier. Otherwise, on a frontier model, a cheaper model
+   does the rest:
+   - Pick the non-frontier model best suited to building this change, from the
+     models of every family the harness can start an agent on. Judge from the
+     goal and the code it touches, and weigh what each model can do and the
+     tooling it would have for this project. Tooling you can't confirm counts
+     against it.
    - Start one agent on that model, by a means whose agent can do every step
      from here: branch, build, council, PR, watch, and merge in ship mode.
      Prefer an independent session to a subagent you have to wait for. Set

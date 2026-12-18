@@ -47,8 +47,8 @@ issue ─ spec ─ code ─ checks ─ council ─ pr ─ merge gate ─ merged 
 
 A frontier (flagship) model may write the spec, including one that
 `/sf-build` or `/sf-ship` writes itself. Building and shipping run on a
-cheaper model: a session on a frontier model hands them to one, and the
-council seats none.
+cheaper model: a session on a frontier model hands them to one when its
+harness can, and the council seats none.
 
 | Skill | Use it to |
 | --- | --- |
