@@ -45,6 +45,11 @@ issue ─ spec ─ code ─ checks ─ council ─ pr ─ merge gate ─ merged 
           └ needs-info / rejected └──┘ fix, re-prove      └ needs-human      (risky change)
 ```
 
+A frontier (flagship) model may write the spec, including one that
+`/sf-build` or `/sf-ship` writes itself. Building and shipping run on a
+cheaper model: a session on a frontier model hands them to one, and the
+council seats none.
+
 | Skill | Use it to |
 | --- | --- |
 | [`sf-spec`](skills/sf-spec/SKILL.md) | Accept, question or reject an issue, rate its risk, and post a spec with testable acceptance criteria. |
