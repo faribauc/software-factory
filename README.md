@@ -48,8 +48,8 @@ issue ─ spec ─ code ─ checks ─ council ─ pr ─ merge gate ─ merged 
 The thread where you run `/sf-build` or `/sf-ship` is the opener, on any
 model. It pins the goal, writing a missing spec itself, then coordinates: a
 subagent builds, fixes and files the PR, and the opener runs the council,
-watches the PR and merges. Neither the build subagent nor a council seat is
-ever a frontier (flagship) model.
+watches the PR and merges. The build subagent is never a frontier (flagship)
+model, and the council seats none unless you name one.
 
 Who does what, numbered as the steps in `sf-ship`:
 
@@ -82,14 +82,14 @@ sequenceDiagram
     loop 8. Watch
         G-->>O: Checks and reviews
         opt Real finding or failure
-            O->>B: Fix and push
+            O->>B: Fix, prove and push
             B->>G: Push
         end
     end
     Note over O: 9. Merge gate
-    alt /sf-ship
+    alt /sf-ship and the gate passes
         O->>G: 10. Merge
-    else /sf-build
+    else /sf-build, or a human must decide
         Note over O,G: 10. Leave the PR open and ready
     end
     O-->>U: 11. Report

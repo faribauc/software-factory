@@ -42,7 +42,8 @@ meant, use **build**: merging needs an explicit ship command.
    acceptance criteria in your first note and go on.
 2. **Coordinate.** You are the opener: the session the command was run in,
    on whatever model it has. Stay in this session and coordinate: a subagent
-   writes the code and files the PR, and you keep the decisions.
+   writes the code and files the PR, and you keep the decisions. The steps
+   below say what gets done; this one says who does it.
    - **Yours:** step 3, the council of step 6 (seat it, check each finding
      against the code, decide), the watch of step 8, the merge gate, the
      merge and the report. Write no code yourself.
@@ -72,23 +73,23 @@ meant, use **build**: merging needs an explicit ship command.
      so it keeps what it knows. Otherwise start a new one on the same model,
      with the brief again. Word each fix yourself, as the problem and the
      fix you agreed to; once the PR exists, ask it to push. For step 7, send
-     the council table and the models to credit, and have it file as the
-     `sf-pr` skill says. Read the diff it produced before you trust its
-     report.
+     the council table and the models to credit, and have it carry out that
+     step. Read the diff it produced before you trust its report.
    - For the council, the builder is the build subagent's model: its family
      gets no seat.
-   - When no such model can be started, or a start fails, do that work
-     yourself, and say so in the report, with the reason. The report also
-     names the build subagent's model, with a one-line reason.
+   - When no such subagent can be started, do that work yourself, and say so
+     in the report, with the reason. Otherwise the report names the build
+     subagent's model, with a one-line reason.
 
    In T3 Code: the subagent is a `delegate_task` child, not a new thread:
-   `role: "implementation"`, the default shared checkout, the model and its
-   effort option in `target`. `orchestrator_capabilities` lists the models
-   each provider can start; its short list can omit some, so search a
-   provider's name to see all of them. Wait for its completion notice; don't
-   poll. Send later work to its thread with `t3_thread_send`. A child can't
-   watch a PR: link the PR it reports, then watch it yourself. Elsewhere: use
-   the harness's subagents and their model setting.
+   `role: "implementation"`, the default shared checkout, the model in
+   `target` and its effort option in `target.options`.
+   `orchestrator_capabilities` lists the models each provider can start; its
+   short list can omit some, so search a provider's name to see all of them.
+   Wait for its completion notice; don't poll. Send later work to its thread
+   with `t3_thread_send`. A child can't watch a PR: link the PR it reports,
+   then watch it yourself. Elsewhere: use the harness's subagents and their
+   model setting.
 3. **Get off the default branch.** Work on a new branch. For an issue, add the
    `factory:building` label (create it with `gh label create <name> --force` if
    it's missing). In T3 Code, if this
