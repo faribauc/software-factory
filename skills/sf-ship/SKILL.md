@@ -10,10 +10,11 @@ is ready (**build**) or merged (**ship**). Messages you write along the way go
 unread until long after you stop.
 
 Each mode starts only from its command: `/sf-build` or `/sf-ship` in Claude
-Code, `$sf-build` or `$sf-ship` in Codex, followed by a request or an issue. The words
-used in passing ("build a settings page", "let's ship this") are ordinary
-requests, not this workflow. When it's unclear which mode the user meant, use
-**build**: merging needs an explicit ship command.
+Code, `$sf-build` or `$sf-ship` in Codex, followed by a request or an issue.
+The hand-off message of step 2 starts it the same way, with the same grant.
+The words used in passing ("build a settings page", "let's ship this") are
+ordinary requests, not this workflow. When it's unclear which mode the user
+meant, use **build**: merging needs an explicit ship command.
 
 ## What the user granted
 
@@ -40,25 +41,67 @@ requests, not this workflow. When it's unclear which mode the user meant, use
    permission you can't confirm, or you find none, run the `sf-spec` skill. For
    a plain request that fits in one sentence, write the goal and two or three
    acceptance criteria in your first note and go on.
-2. **Get off the default branch.** Work on a new branch. For an issue, add the
+2. **Hand off from a frontier model.** Check the model this session runs on.
+   If it isn't frontier, as the `sf-council` skill defines it, go on with
+   step 3. A session started by this step's hand-off message never hands off
+   again: it goes on with step 3 whatever its model, and its report names the
+   model if it is frontier. Otherwise, on a frontier model, a cheaper model
+   does the rest:
+   - Pick the non-frontier model best suited to building this change, from the
+     models of every family the harness can start an agent on. Judge from the
+     goal and the code it touches, and weigh what each model can do and the
+     tooling it would have for this project. Tooling you can't confirm counts
+     against it.
+   - Start one agent on that model, by a means whose agent can do every step
+     from here: branch, build, council, PR, watch, and merge in ship mode.
+     Prefer an independent session to a subagent you have to wait for. Set
+     its reasoning effort explicitly where the harness allows it, and give it
+     a checkout of its own where the harness can. Send this hand-off message:
+
+     ```text
+     Run the sf-ship skill's workflow in <build|ship> mode for <issue URL>.
+     This message starts it as the command would. <model> pinned the goal;
+     pin it again in step 1.
+     ```
+
+     For a plain request, put the goal and acceptance criteria from step 1
+     in place of the issue URL.
+   - Do none of the steps below yourself: no branch, label, PR or watch. When
+     the agent runs on its own, end with a message that points to it, names
+     its model with a one-line reason, and says the work goes on there. When
+     the harness makes you wait for it, wait, then pass on its report with
+     the same details.
+   - When no means fits, no non-frontier model can be started, or the start
+     fails, go on yourself, and say in the report that a frontier model built
+     the change, and why.
+
+   In T3 Code: start a new top-level thread with `t3_thread_launch`, not a
+   `delegate_task` child, which can't watch a PR. `orchestrator_capabilities`
+   lists the models each provider can start; its short list can omit some,
+   so search a provider's name to see all of them. Pass the model and its
+   effort option in `modelSelection`, a `worktree` `workspaceStrategy` from
+   the default branch with `startFromOrigin: true`, and the hand-off message
+   as `message`. Elsewhere: when the harness only has subagents, use one that
+   can do every step from here, or go on yourself.
+3. **Get off the default branch.** Work on a new branch. For an issue, add the
    `factory:building` label (create it with `gh label create <name> --force` if
    it's missing). In T3 Code, if this
    thread is in the project's main checkout, move into a worktree with
    `t3_worktree_handoff`, with a `continuationPrompt` that resumes these steps.
-3. **Build** the smallest change that meets the goal (PRINCIPLES.md).
-4. **Prove** every change in the diff (PRINCIPLES.md, "Prove it").
-5. **Validate** with the `sf-council` skill. Prove each fix it leads to.
-6. **File** with the `sf-pr` skill. Rebase onto the latest base first, and put
+4. **Build** the smallest change that meets the goal (PRINCIPLES.md).
+5. **Prove** every change in the diff (PRINCIPLES.md, "Prove it").
+6. **Validate** with the `sf-council` skill. Prove each fix it leads to.
+7. **File** with the `sf-pr` skill. Rebase onto the latest base first, and put
    the proof line and the council table in the description. For an issue,
    remove `factory:building` once the PR is open.
-7. **Watch** with the `sf-pr` skill. Fix real findings and failures, and prove each
+8. **Watch** with the `sf-pr` skill. Fix real findings and failures, and prove each
    fix before pushing it. Stay active: if you end your turn without a watch
    running, the work stops, because no one will prompt you again.
-8. **Check the merge gate**, below.
-9. **Finish.** Ship: merge with the repo's method (read the allowed
-   methods and recent merges). If it uses a merge queue or auto-merge, stay
-   until GitHub reports the PR merged. Build: leave it open and ready.
-10. **Report** in your final message: the PR link, merged commit or final head,
+9. **Check the merge gate**, below.
+10. **Finish.** Ship: merge with the repo's method (read the allowed
+    methods and recent merges). If it uses a merge queue or auto-merge, stay
+    until GitHub reports the PR merged. Build: leave it open and ready.
+11. **Report** in your final message: the PR link, merged commit or final head,
     the proof, the council outcome, every decision you made for the user, and
     what remains unverified.
 
