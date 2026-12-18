@@ -45,10 +45,55 @@ issue ─ spec ─ code ─ checks ─ council ─ pr ─ merge gate ─ merged 
           └ needs-info / rejected └──┘ fix, re-prove      └ needs-human      (risky change)
 ```
 
-A frontier (flagship) model may write the spec, including one that
-`/sf-build` or `/sf-ship` writes itself. Building and shipping run on a
-cheaper model: a session on a frontier model hands them to one when its
-harness can, and the council seats none.
+The thread where you run `/sf-build` or `/sf-ship` is the opener, on any
+model. It pins the goal, writing a missing spec itself, then coordinates: a
+subagent builds, fixes and files the PR, and the opener runs the council,
+watches the PR and merges. The build subagent is never a frontier (flagship)
+model, and the council seats none unless you name one.
+
+Who does what, numbered as the steps in `sf-ship`:
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant O as Opener<br/>(any model)
+    participant B as Build subagent<br/>(never flagship)
+    participant C as Council
+    participant G as GitHub
+
+    U->>O: /sf-build or /sf-ship
+    O->>G: 1. Pin the goal (read or write the spec)
+    Note over O: 2. Pick the builder's model<br/>3. New branch
+    O->>B: Brief: goal, branch
+    Note over B: 4. Build<br/>5. Prove, commit
+    B-->>O: Changes and proof
+    loop 6. Council rounds
+        O->>C: Brief and diff
+        C-->>O: Scores and findings
+        Note over O: Check each finding, decide
+        opt A fix is agreed
+            O->>B: Fix
+            B-->>O: Fixed and proved
+        end
+    end
+    O->>B: 7. File the PR
+    B->>G: Rebase, push, open the PR
+    B-->>O: PR link
+    loop 8. Watch
+        G-->>O: Checks and reviews
+        opt Real finding or failure
+            O->>B: Fix, prove and push
+            B->>G: Push
+        end
+    end
+    Note over O: 9. Merge gate
+    alt /sf-ship and the gate passes
+        O->>G: 10. Merge
+    else /sf-build, or a human must decide
+        Note over O,G: 10. Leave the PR open and ready
+    end
+    O-->>U: 11. Report
+```
 
 | Skill | Use it to |
 | --- | --- |

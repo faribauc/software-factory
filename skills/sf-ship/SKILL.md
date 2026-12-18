@@ -11,7 +11,6 @@ unread until long after you stop.
 
 Each mode starts only from its command: `/sf-build` or `/sf-ship` in Claude
 Code, `$sf-build` or `$sf-ship` in Codex, followed by a request or an issue.
-The hand-off message of step 2 starts it the same way, with the same grant.
 The words used in passing ("build a settings page", "let's ship this") are
 ordinary requests, not this workflow. When it's unclear which mode the user
 meant, use **build**: merging needs an explicit ship command.
@@ -41,48 +40,56 @@ meant, use **build**: merging needs an explicit ship command.
    permission you can't confirm, or you find none, run the `sf-spec` skill. For
    a plain request that fits in one sentence, write the goal and two or three
    acceptance criteria in your first note and go on.
-2. **Hand off from a frontier model.** Check the model this session runs on.
-   If it isn't frontier, as the `sf-council` skill defines it, go on with
-   step 3. A session started by this step's hand-off message never hands off
-   again: it goes on with step 3 whatever its model, and its report names the
-   model if it is frontier. Otherwise, on a frontier model, a cheaper model
-   does the rest:
-   - Pick the non-frontier model best suited to building this change, from the
-     models of every family the harness can start an agent on. Judge from the
-     goal and the code it touches, and weigh what each model can do and the
-     tooling it would have for this project. Tooling you can't confirm counts
-     against it.
-   - Start one agent on that model, by a means whose agent can do every step
-     from here: branch, build, council, PR, watch, and merge in ship mode.
-     Prefer an independent session to a subagent you have to wait for. Set
-     its reasoning effort explicitly where the harness allows it, and give it
-     a checkout of its own where the harness can. Send this hand-off message:
+2. **Coordinate.** You are the opener: the session the command was run in,
+   on whatever model it has. Stay in this session and coordinate: a subagent
+   writes the code and files the PR, and you keep the decisions. The steps
+   below say what gets done; this one says who does it.
+   - **Yours:** step 3, the council of step 6 (seat it, check each finding
+     against the code, decide), the watch of step 8, the merge gate, the
+     merge and the report. Write no code yourself.
+   - **The build subagent's:** steps 4 and 5, every fix you agree to from the
+     council or a PR review, each one proved, and the filing of step 7.
+   - Pick the model best suited to building this change, from the models of
+     every family the harness can start a subagent on, your own included.
+     Never a frontier model, as the `sf-council` skill defines it. Judge from
+     the goal and the code it touches, and weigh what each model can do and
+     the tooling it would have for this project. Tooling you can't confirm
+     counts against it.
+   - After step 3, start one subagent on that model, in your checkout, with
+     its reasoning effort set explicitly where the harness allows it. Send
+     this brief:
 
      ```text
-     Run the sf-ship skill's workflow in <build|ship> mode for <issue URL>.
-     This message starts it as the command would. <model> pinned the goal;
-     pin it again in step 1.
+     Build the change for <spec comment URL, or the goal and acceptance
+     criteria from step 1> in <absolute path>, on branch <branch>.
+     Follow PRINCIPLES.md: make the smallest change that meets the goal, and
+     prove every change in the diff. Commit to this branch. Push only when a
+     message asks you to. Never merge, and don't start other agents.
+     Reply with what changed, the proof (commands and their results,
+     screenshot paths), and what you couldn't verify.
      ```
 
-     For a plain request, put the goal and acceptance criteria from step 1
-     in place of the issue URL.
-   - Do none of the steps below yourself: no branch, label, PR or watch. When
-     the agent runs on its own, end with a message that points to it, names
-     its model with a one-line reason, and says the work goes on there. When
-     the harness makes you wait for it, wait, then pass on its report with
-     the same details.
-   - When no means fits, no non-frontier model can be started, or the start
-     fails, go on yourself, and say in the report that a frontier model built
-     the change, and why.
+   - Send later work to the same subagent where the harness can continue it,
+     so it keeps what it knows. Otherwise start a new one on the same model,
+     with the brief again. Word each fix yourself, as the problem and the
+     fix you agreed to; once the PR exists, ask it to push. For step 7, send
+     the council table and the models to credit, and have it carry out that
+     step. Read the diff it produced before you trust its report.
+   - For the council, the builder is the build subagent's model: its family
+     gets no seat.
+   - When no such subagent can be started, do that work yourself, and say so
+     in the report, with the reason. Otherwise the report names the build
+     subagent's model, with a one-line reason.
 
-   In T3 Code: start a new top-level thread with `t3_thread_launch`, not a
-   `delegate_task` child, which can't watch a PR. `orchestrator_capabilities`
-   lists the models each provider can start; its short list can omit some,
-   so search a provider's name to see all of them. Pass the model and its
-   effort option in `modelSelection`, a `worktree` `workspaceStrategy` from
-   the default branch with `startFromOrigin: true`, and the hand-off message
-   as `message`. Elsewhere: when the harness only has subagents, use one that
-   can do every step from here, or go on yourself.
+   In T3 Code: the subagent is a `delegate_task` child, not a new thread:
+   `role: "implementation"`, the default shared checkout, the model in
+   `target` and its effort option in `target.options`.
+   `orchestrator_capabilities` lists the models each provider can start; its
+   short list can omit some, so search a provider's name to see all of them.
+   Wait for its completion notice; don't poll. Send later work to its thread
+   with `t3_thread_send`. A child can't watch a PR: link the PR it reports,
+   then watch it yourself. Elsewhere: use the harness's subagents and their
+   model setting.
 3. **Get off the default branch.** Work on a new branch. For an issue, add the
    `factory:building` label (create it with `gh label create <name> --force` if
    it's missing). In T3 Code, if this
