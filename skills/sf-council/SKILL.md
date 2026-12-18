@@ -36,6 +36,13 @@ seat runs at high reasoning effort, and the council has at least three.
 - **Leave out the builder's family.** A model family reviewing its own work
   is not independent, so the family whose model built the change gets no
   seat, whichever of its models built it, except as the last resort below.
+- **No frontier models.** A frontier model is one of a family's flagship
+  class: the models its maker presents as its most capable. They cost the
+  most and dig deepest, which a review rarely needs. No seat takes one, at
+  any point: not the first pick, not a stronger model after a round, not a
+  seat added under **Missing families**, not a replacement after a rate or
+  quota failure. When you can't tell whether a model is frontier, treat it as
+  frontier.
 - **Size the model to the review.** Before round 1, list what each provider
   offers (`orchestrator_capabilities` in T3 Code) and pick, in each family,
   the smallest model that can review this change well. Reviewing is easier
@@ -43,24 +50,26 @@ seat runs at high reasoning effort, and the council has at least three.
   small, self-contained change can go to a family's smallest model; logic
   that is subtle or spread across many files needs a stronger one. Judge from
   the diff and the code it touches. If a round shows a member missed what the
-  change needed, give that seat a stronger model next round. Name the models
-  you picked in the report.
+  change needed, give that seat a stronger model next round. When the seat
+  already has its family's strongest model that isn't frontier, it keeps it,
+  and the report says so. Name the models you picked in the report.
 - **Lead lenses.** The change needs correctness and scope, then security when
   it touches anything the security lens below covers, then ux and ui when it
   touches `ui`. Deal those lenses to the seats in seating order, starting
   again from the first lens when there are more seats than lenses. Every seat
   still reviews correctness and scope; the lead lens is where it goes deepest,
   not the only thing it reports.
-- **Missing families.** When a family is unavailable, leave its seat out and
-  say so in the report. Only when that leaves fewer than three seats, add
-  seats one at a time until there are three: first a second model from each
-  seated family, in seating order and at most one per family, then other
-  models from the builder's family. Never seat the same model twice, or the
-  builder's own model. If three still can't be seated, run with the members
-  you have; if none can be seated, stop and tell the user. Name each added
-  seat and any shortfall in the report.
-- **The user's choice wins.** If the user named members, use exactly those. If
-  one is unavailable, say so and don't replace it silently.
+- **Missing families.** When a family is unavailable, or offers only frontier
+  models, leave its seat out and say so in the report. Only when that leaves
+  fewer than three seats, add seats one at a time until there are three: first
+  a second model from each seated family, in seating order and at most one per
+  family, then other models from the builder's family. Never seat the same
+  model twice, or the builder's own model. If three still can't be seated, run
+  with the members you have; if none can be seated, stop and tell the user.
+  Name each added seat and any shortfall in the report.
+- **The user's choice wins.** If the user named members, use exactly those,
+  frontier or not. If one is unavailable, say so and don't replace it
+  silently.
 
 To start them:
 
