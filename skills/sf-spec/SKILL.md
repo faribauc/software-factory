@@ -103,8 +103,9 @@ accepted `<!-- spec -->` comment or add `factory`.
 
 If no answer comes (unattended, or no question tool), post the proposed
 Definition of done on the issue, without the `<!-- spec -->` marker, add
-`factory:needs-info` (step 6), and stop. Once the user confirms it, post the
-full spec with that Definition of done unchanged (step 6).
+`factory:needs-info` (step 6), and stop. Once the user confirms it with the
+question tool, post the full spec with that Definition of done unchanged
+(step 6).
 
 A confirmed Definition of done is locked. Never add, remove, narrow, weaken or
 rewrite an item, its check or its test data unless the user explicitly

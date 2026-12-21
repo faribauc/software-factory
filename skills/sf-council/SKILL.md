@@ -98,7 +98,7 @@ Members start with no history, so the brief carries everything:
 Review only. Do not edit files, commit, push, comment on GitHub, or start other agents.
 Repo: <absolute path>. Base: <sha>. Diff: git diff <base> [-- <paths>]; read untracked files from git status --short.
 Intent: <two sentences>. Out of scope: <list>. Checks run: <commands and results>.
-Spec: <issue URL; with no issue, the goal and Definition of done; or "none">. Visual check: <notes or screenshot paths, or "no UI change">.
+Spec: <issue URL; with no issue, the goal and Definition of done; or "none">. DoD changes the user approved through the question tool: <list, or "none">. Visual check: <notes or screenshot paths, or "no UI change">.
 
 Read the surrounding code, not just the diff. Look for bugs, broken callers, and
 mismatches with the intent and the spec's Definition of done, including each
