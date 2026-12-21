@@ -1,14 +1,15 @@
 ---
 name: sf-spec
-description: Turn a GitHub issue or a feature request into an accepted, scoped spec with a user-confirmed, locked Definition of done and a test for each item. Use when the user asks to spec, triage, scope or plan an issue or feature, or says "intake".
+description: Turn a GitHub issue or a feature request into an accepted, scoped spec with testable acceptance criteria and a user-confirmed, locked Definition of done with a test for each item. Use when the user asks to spec, triage, scope or plan an issue or feature, or says "intake".
 ---
 
 # Spec
 
 Decide whether the work is worth doing and at what size, then write down what
-"done" means and how to test it, and have the user confirm it. GitHub holds the
-result: the decision and the spec live on the issue, so the dashboard, the
-builder and the reviewers all read the same thing.
+it must do, as testable acceptance criteria, and what "done" means, as a
+Definition of done with a test for each item that the user confirms. GitHub
+holds the result: the decision and the spec live on the issue, so the
+dashboard, the builder and the reviewers all read the same thing.
 
 ## 1. Get an issue
 
@@ -67,8 +68,12 @@ Where this lives today: files, components, data. Cite paths.
 ## Requirements
 1. What must be true when the work is done.
 
+## Acceptance criteria
+1. One observable behaviour, plus how to check it: a command and its expected
+   result, a page and what it shows, or a file and what it contains.
+
 ## Definition of done
-1. **Done:** one observable thing that must be true.
+1. **Done:** one quality or completion gate the work must pass to ship.
    **Check:** the test or check that proves it, and its expected result.
    **Test data:** what the check needs, or "none".
 
@@ -81,7 +86,14 @@ Only choices with a conventional answer, or that the code settles, belong
 here; a choice that is the user's to make is a NEEDS-INFO question (step 3).
 ```
 
-- Every item must be checkable by someone who only has the repo.
+- Acceptance criteria say whether the feature does what the user expects: its
+  behaviours, scenarios, rules and edge cases. The Definition of done is the
+  bar to ship, such as every acceptance criterion met, unit, integration or
+  end-to-end tests passing, lint, types and build clean, security,
+  accessibility and performance checked where the change calls for it, docs
+  updated and UI looked at.
+- Every acceptance criterion and Definition of done item must be checkable by
+  someone who only has the repo.
 - Where the repo has a test runner, a check names the tests to add or run and
   the command from `AGENTS.md`. Where it has none, and for visual or doc items,
   it names a command and its expected result, a page and what it shows, or a

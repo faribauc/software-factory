@@ -4,8 +4,8 @@ File them as the sf-saas `issues.md` says: a title that says what the user gets,
 a short body with `Depends on #<n>` lines, a spec comment in the `sf-spec`
 skill's format, and the `factory` label. Each Definition of done is confirmed
 and locked as `sf-spec` says. Context names this skill's references and the
-sf-saas ones the builder must read, by absolute path. A `ui` issue's Definition
-of done includes its screens' stories and a simulator screenshot in light and
+sf-saas ones the builder must read, by absolute path. A `ui` issue's acceptance
+criteria include its screens' stories and a simulator screenshot in light and
 dark.
 
 ## One order
@@ -43,7 +43,7 @@ Include an issue only when its module is in the plan. The skeleton is on
 | M1 | App shell: Expo Router layout and tabs, the home screen, not found and error screens, the theme pick, the `ui-native` package wired in | core | skeleton | `app.md`, sf-saas `ui.md` |
 | M2 | Local data: `expo-sqlite` with Drizzle, migrations at start, the in-memory test database | offline or no backend | M1 | `app.md`, sf-saas `data.md` |
 | M3 | Sign-in in the app: the provider's flow, tokens in secure storage, refresh, sign out that clears the device, completing first-run setup when the session route asks for it, deep-link checks, Sign in with Apple when social sign-in is on, the typed client with TanStack Query | backend | M1, sf-saas 22 | `app.md`, sf-saas `auth.md`, `native-clients.md` |
-| M4 | Account in the app: profile, sign out, delete my account as the rule in `SKILL.md` says (with the user's answer for close-then-purge products in its Definition of done), the public deletion-request page Google Play needs, the terms gate on the web | backend | M3, sf-saas 6 and the account-ending rows | `SKILL.md`, `app.md`, sf-saas `lifecycle.md` |
+| M4 | Account in the app: profile, sign out, delete my account as the rule in `SKILL.md` says (with the user's answer for close-then-purge products in its criteria), the public deletion-request page Google Play needs, the terms gate on the web | backend | M3, sf-saas 6 and the account-ending rows | `SKILL.md`, `app.md`, sf-saas `lifecycle.md` |
 | M5 | Entitlements in the app: plan limits read from the backend, and the store decision from `SKILL.md`: the neutral "not in your plan" message with no prices or links, or the in-app purchase the user chose for that store | billing | M3, sf-saas 7 | `SKILL.md`, `app.md`, sf-saas `billing.md` |
 | M6 | Offline queue: persisted query cache, queued writes with idempotency keys, kept per user and tenant | offline with a backend | M2, M3 | `app.md`, sf-saas `native-clients.md` |
 | M7 | Observability: Sentry and PostHog in the app through the `packages/observability` scrubber (sf-saas 4, or created here with no backend), consent | core | M1 (and sf-saas 4 with a backend) | `app.md`, sf-saas `observability.md` |

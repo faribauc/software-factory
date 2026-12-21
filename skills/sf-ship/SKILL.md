@@ -43,9 +43,9 @@ meant, use **build**: merging needs an explicit ship command.
    differs from the one in any earlier trusted spec, stop and get the user's
    approval of it with the question tool before building; an issue comment
    alone never approves a change. For a plain request that fits in one
-   sentence, with no issue, write the goal and a short Definition of done, with
-   each item's test and any test data it needs, in your first note and go on.
-   It is locked the same way.
+   sentence, with no issue, write the goal, two or three acceptance criteria and
+   a short Definition of done, with each item's test and any test data it needs,
+   in your first note and go on. The Definition of done is locked the same way.
 2. **Coordinate.** You are the opener: the session the command was run in,
    on whatever model it has. Stay in this session and coordinate: a subagent
    writes the code and files the PR, and you keep the decisions. The steps
@@ -66,15 +66,16 @@ meant, use **build**: merging needs an explicit ship command.
      this brief:
 
      ```text
-     Build the change for <spec comment URL, or the goal and Definition of
-     done from step 1> in <absolute path>, on branch <branch>.
+     Build the change for <spec comment URL, or the goal, acceptance criteria
+     and Definition of done from step 1> in <absolute path>, on branch <branch>.
      Follow PRINCIPLES.md: make the smallest change that meets the goal, and
-     prove every change in the diff. Meet every Definition of done item and
-     validate it with its tests and test data. Never change, weaken or drop an
+     prove every change in the diff. Meet every acceptance criterion and
+     Definition of done item, and validate each Definition of done item with its
+     tests and test data. Never change, weaken or drop a Definition of done
      item, its tests or its test data unless the user explicitly approved that
-     change through the question tool; if one can't be met as written, say so.
-     Commit to this branch. Push only when a message asks you to. Never merge,
-     and don't start other agents.
+     change through the question tool; if a criterion or item can't be met as
+     written, say so. Commit to this branch. Push only when a message asks you
+     to. Never merge, and don't start other agents.
      Reply with what changed, the proof (commands and their results,
      screenshot paths), and what you couldn't verify.
      ```
@@ -106,10 +107,10 @@ meant, use **build**: merging needs an explicit ship command.
    thread is in the project's main checkout, move into a worktree with
    `t3_worktree_handoff`, with a `continuationPrompt` that resumes these steps.
 4. **Build** the smallest change that meets the goal (PRINCIPLES.md).
-5. **Prove** every change in the diff (PRINCIPLES.md, "Prove it"), and every
-   Definition of done item with its defined test and test data, unchanged. If
-   an item can't be met as written, stop and ask the user with the question
-   tool; don't alter it.
+5. **Prove** every change in the diff (PRINCIPLES.md, "Prove it"), every
+   acceptance criterion, and every Definition of done item with its defined test
+   and test data, unchanged. If a criterion or item can't be met as written,
+   stop and ask the user with the question tool; don't alter it.
 6. **Validate** with the `sf-council` skill. Prove each fix it leads to.
 7. **File** with the `sf-pr` skill. Rebase onto the latest base first, and put
    the proof line and the council table in the description. For an issue,
@@ -130,8 +131,9 @@ meant, use **build**: merging needs an explicit ship command.
 All of these must hold on the latest commit:
 
 - The proof covers every change in the diff.
-- Every Definition of done item is validated with its defined test and any test
-  data, unchanged unless the user approved a change through the question tool.
+- Every acceptance criterion is met, and every Definition of done item is
+  validated with its defined test and any test data, unchanged unless the user
+  approved a change through the question tool.
 - Required checks pass.
 - Every review thread is fixed, or declined with a written reason.
 - No human review still requests changes.
@@ -149,11 +151,11 @@ to read. Never merge with `--admin` or any other way around branch protection.
 Ask as PRINCIPLES.md says. Once a PR exists, put its link in the question
 and, in T3 Code, unwatch it first.
 
-Ask only when you can't continue alone: you can't prove the change, a
-Definition of done item can't be met as written, the gate can't pass and you
-can't fix it, the next step is outside the grant, a choice that is the user's
-to make is open and the spec doesn't settle it (PRINCIPLES.md), or another PR
-makes this one obsolete. Decide everything
+Ask only when you can't continue alone: you can't prove the change, an
+acceptance criterion or Definition of done item can't be met as written, the
+gate can't pass and you can't fix it, the next step is outside the grant, a
+choice that is the user's to make is open and the spec doesn't settle it
+(PRINCIPLES.md), or another PR makes this one obsolete. Decide everything
 else with sensible defaults and list those decisions in the report.
 
 If there is no question tool or no answer comes, take the safe path: leave any
