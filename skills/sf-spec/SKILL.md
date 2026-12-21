@@ -97,10 +97,9 @@ here; a choice that is the user's to make is a NEEDS-INFO question (step 3).
 
 Before you post an accepted spec, propose to the user the Definition of done
 items you think are right, each with its check and test data, and ask them to
-confirm it (PRINCIPLES.md, "Ask the question itself"). Apply their changes and
-ask again until they confirm. Until then, don't post an accepted `<!-- spec -->`
-comment or add `factory`. Only the user can confirm: another person's comment on
-the issue doesn't.
+confirm it with the question tool (PRINCIPLES.md, "Ask the question itself").
+Apply their changes and ask again until they confirm. Until then, don't post an
+accepted `<!-- spec -->` comment or add `factory`.
 
 If no answer comes (unattended, or no question tool), post the proposed
 Definition of done on the issue, without the `<!-- spec -->` marker, add
@@ -109,9 +108,12 @@ full spec with that Definition of done unchanged (step 6).
 
 A confirmed Definition of done is locked. Never add, remove, narrow, weaken or
 rewrite an item, its check or its test data unless the user explicitly
-instructs that change. When the user does instruct a change, confirm the new
-wording if they didn't give it, then post a new, complete spec comment
-(step 6).
+instructs that change. Even then, show them the exact updated Definition of done
+and get their approval with the question tool before you post a new, complete
+spec comment (step 6).
+
+The first confirmation and every later change are approved only through the
+question tool: an issue comment alone, even the user's, never approves one.
 
 ## 6. Post it
 
@@ -128,10 +130,10 @@ Never close an issue yourself. When a NEEDS-INFO question gets its answer,
 start again from step 1; an earlier spec comment is history, not the answer.
 
 To change an accepted spec, post a new, complete spec comment with the
-`<!-- spec -->` marker on its own line. Under step 5's lock, carry the
-Definition of done over word for word unless the user explicitly instructed a
-change. Never edit a spec comment or post a partial update; the `sf-ship`
-skill's step 1 says which spec it builds from.
+`<!-- spec -->` marker on its own line. Carry the Definition of done over word
+for word unless the user explicitly instructed and approved a change through the
+question tool (step 5). Never edit a spec comment or post a partial update; the
+`sf-ship` skill's step 1 says which spec it builds from.
 
 End your reply with one line: the decision, risk, surfaces, and the comment
 URL. Put any question still unanswered before it (PRINCIPLES.md).

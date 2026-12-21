@@ -40,13 +40,12 @@ meant, use **build**: merging needs an explicit ship command.
    permission you can't confirm, or you find none, or it has no
    `## Definition of done` section (an older spec), run the `sf-spec` skill. A
    trusted spec's Definition of done is locked (`sf-spec`, step 5): if it
-   changed the one in an earlier trusted spec, go on only if the current
-   request, or a comment from the user posted after that earlier spec,
-   explicitly instructs that change (another commenter's doesn't count);
-   otherwise stop and ask the user before building. For a plain request that
-   fits in one sentence, with no issue, write the goal and a short Definition
-   of done, with each item's test and any test data it needs, in your first
-   note and go on. It is locked the same way.
+   differs from the one in any earlier trusted spec, stop and get the user's
+   approval of it with the question tool before building; an issue comment
+   alone never approves a change. For a plain request that fits in one
+   sentence, with no issue, write the goal and a short Definition of done, with
+   each item's test and any test data it needs, in your first note and go on.
+   It is locked the same way.
 2. **Coordinate.** You are the opener: the session the command was run in,
    on whatever model it has. Stay in this session and coordinate: a subagent
    writes the code and files the PR, and you keep the decisions. The steps
@@ -72,9 +71,10 @@ meant, use **build**: merging needs an explicit ship command.
      Follow PRINCIPLES.md: make the smallest change that meets the goal, and
      prove every change in the diff. Meet every Definition of done item and
      validate it with its tests and test data. Never change, weaken or drop an
-     item, its tests or its test data unless the user explicitly instructed it;
-     if one can't be met as written, say so. Commit to this branch. Push only
-     when a message asks you to. Never merge, and don't start other agents.
+     item, its tests or its test data unless the user explicitly approved that
+     change through the question tool; if one can't be met as written, say so.
+     Commit to this branch. Push only when a message asks you to. Never merge,
+     and don't start other agents.
      Reply with what changed, the proof (commands and their results,
      screenshot paths), and what you couldn't verify.
      ```
@@ -108,7 +108,8 @@ meant, use **build**: merging needs an explicit ship command.
 4. **Build** the smallest change that meets the goal (PRINCIPLES.md).
 5. **Prove** every change in the diff (PRINCIPLES.md, "Prove it"), and every
    Definition of done item with its defined test and test data, unchanged. If
-   an item can't be met as written, stop and ask the user; don't alter it.
+   an item can't be met as written, stop and ask the user with the question
+   tool; don't alter it.
 6. **Validate** with the `sf-council` skill. Prove each fix it leads to.
 7. **File** with the `sf-pr` skill. Rebase onto the latest base first, and put
    the proof line and the council table in the description. For an issue,
@@ -130,7 +131,7 @@ All of these must hold on the latest commit:
 
 - The proof covers every change in the diff.
 - Every Definition of done item is validated with its defined test and any test
-  data, unchanged.
+  data, unchanged unless the user approved a change through the question tool.
 - Required checks pass.
 - Every review thread is fixed, or declined with a written reason.
 - No human review still requests changes.
