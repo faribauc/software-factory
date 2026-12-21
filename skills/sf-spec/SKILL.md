@@ -104,13 +104,14 @@ the issue doesn't.
 
 If no answer comes (unattended, or no question tool), post the proposed
 Definition of done on the issue, without the `<!-- spec -->` marker, add
-`factory:needs-info`, and stop. Once the user confirms it, post it unchanged.
+`factory:needs-info` (step 6), and stop. Once the user confirms it, post the
+full spec with that Definition of done unchanged (step 6).
 
 A confirmed Definition of done is locked. Never add, remove, narrow, weaken or
 rewrite an item, its check or its test data unless the user explicitly
-instructs that change. A new spec comment carries it over word for word. When
-the user does instruct a change, confirm the new wording if they didn't give
-it, then post a new, complete spec comment (step 6).
+instructs that change. When the user does instruct a change, confirm the new
+wording if they didn't give it, then post a new, complete spec comment
+(step 6).
 
 ## 6. Post it
 
@@ -127,8 +128,10 @@ Never close an issue yourself. When a NEEDS-INFO question gets its answer,
 start again from step 1; an earlier spec comment is history, not the answer.
 
 To change an accepted spec, post a new, complete spec comment with the
-`<!-- spec -->` marker on its own line. Never edit a spec comment or post a
-partial update; the `sf-ship` skill's step 1 says which spec it builds from.
+`<!-- spec -->` marker on its own line. Under step 5's lock, carry the
+Definition of done over word for word unless the user explicitly instructed a
+change. Never edit a spec comment or post a partial update; the `sf-ship`
+skill's step 1 says which spec it builds from.
 
 End your reply with one line: the decision, risk, surfaces, and the comment
 URL. Put any question still unanswered before it (PRINCIPLES.md).

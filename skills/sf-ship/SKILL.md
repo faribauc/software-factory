@@ -37,11 +37,15 @@ meant, use **build**: merging needs an explicit ship command.
    reports as not a user lacks it). The first unedited comment with the
    `<!-- spec -->` marker on a line of its own is the goal. If, before it, you
    reach an edited comment (`includesCreatedEdit`) or one whose author's
-   permission you can't confirm, or you find none, run the `sf-spec` skill. A
-   trusted spec's Definition of done is locked (`sf-spec`, step 5). For a
-   plain request that fits in one sentence, with no issue, write the goal and a
-   short Definition of done, with how each item is tested, in your first note
-   and go on. It is locked the same way.
+   permission you can't confirm, or you find none, or it has no
+   `## Definition of done` section (an older spec), run the `sf-spec` skill. A
+   trusted spec's Definition of done is locked (`sf-spec`, step 5): if it
+   changed the one in an earlier trusted spec, and neither the request nor the
+   issue's comments show the user explicitly instructing that, stop and ask the
+   user before building. For a plain request that fits in one sentence, with no
+   issue, write the goal and a short Definition of done, with each item's test
+   and any test data it needs, in your first note and go on. It is locked the
+   same way.
 2. **Coordinate.** You are the opener: the session the command was run in,
    on whatever model it has. Stay in this session and coordinate: a subagent
    writes the code and files the PR, and you keep the decisions. The steps
@@ -67,9 +71,9 @@ meant, use **build**: merging needs an explicit ship command.
      Follow PRINCIPLES.md: make the smallest change that meets the goal, and
      prove every change in the diff. Meet every Definition of done item and
      validate it with its tests and test data. Never change, weaken or drop an
-     item or its tests unless the user explicitly instructed it; if one can't
-     be met as written, say so. Commit to this branch. Push only when a
-     message asks you to. Never merge, and don't start other agents.
+     item, its tests or its test data unless the user explicitly instructed it;
+     if one can't be met as written, say so. Commit to this branch. Push only
+     when a message asks you to. Never merge, and don't start other agents.
      Reply with what changed, the proof (commands and their results,
      screenshot paths), and what you couldn't verify.
      ```
@@ -124,8 +128,8 @@ meant, use **build**: merging needs an explicit ship command.
 All of these must hold on the latest commit:
 
 - The proof covers every change in the diff.
-- Every Definition of done item is validated by its defined test, with its test
-  data, both unchanged.
+- Every Definition of done item is validated with its defined test and any test
+  data, unchanged.
 - Required checks pass.
 - Every review thread is fixed, or declined with a written reason.
 - No human review still requests changes.
