@@ -43,9 +43,12 @@ meant, use **build**: merging needs an explicit ship command.
    differs from the one in any earlier trusted spec, stop and get the user's
    approval of it with the question tool before building; an issue comment
    alone never approves a change. For a plain request that fits in one
-   sentence, with no issue, write the goal, two or three acceptance criteria and
-   a short Definition of done, with each item's test and any test data it needs,
-   in your first note and go on. The Definition of done is locked the same way.
+   sentence, with no issue, write the goal and two or three acceptance criteria
+   in your first note. Then propose a short Definition of done, with each item's
+   test and any test data it needs, and confirm it with the question tool
+   (`sf-spec`, step 5) before building. If no answer comes, or there's no
+   question tool, stop and start your final message with the question. Once
+   confirmed, it is locked the same way.
 2. **Coordinate.** You are the opener: the session the command was run in,
    on whatever model it has. Stay in this session and coordinate: a subagent
    writes the code and files the PR, and you keep the decisions. The steps
