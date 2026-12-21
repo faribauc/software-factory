@@ -97,7 +97,7 @@ sequenceDiagram
 
 | Skill | Use it to |
 | --- | --- |
-| [`sf-spec`](skills/sf-spec/SKILL.md) | Accept, question or reject an issue, rate its risk, and post a spec with testable acceptance criteria. |
+| [`sf-spec`](skills/sf-spec/SKILL.md) | Accept, question or reject an issue, rate its risk, and post a spec with a Definition of done you confirm, a test for each item, locked from then on. |
 | [`sf-council`](skills/sf-council/SKILL.md) | Validate a change with at least three models, from families other than the builder's where it can and never a frontier (flagship) model, in bounded rounds, after the checks pass. |
 | [`sf-build`](skills/sf-build/SKILL.md) | `/sf-build <request or issue>`: run the whole flow unattended and stop at a ready PR. |
 | [`sf-ship`](skills/sf-ship/SKILL.md) | `/sf-ship <request or issue>`: the same flow, then merge once the merge gate passes. |

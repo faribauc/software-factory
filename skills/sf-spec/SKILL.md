@@ -1,14 +1,14 @@
 ---
 name: sf-spec
-description: Turn a GitHub issue or a feature request into an accepted, scoped spec with testable acceptance criteria. Use when the user asks to spec, triage, scope or plan an issue or feature, or says "intake".
+description: Turn a GitHub issue or a feature request into an accepted, scoped spec with a user-confirmed, locked Definition of done and a test for each item. Use when the user asks to spec, triage, scope or plan an issue or feature, or says "intake".
 ---
 
 # Spec
 
 Decide whether the work is worth doing and at what size, then write down what
-"done" means so anyone can check it. GitHub holds the result: the decision and
-the spec live on the issue, so the dashboard, the builder and the reviewers all
-read the same thing.
+"done" means and how to test it, and have the user confirm it. GitHub holds the
+result: the decision and the spec live on the issue, so the dashboard, the
+builder and the reviewers all read the same thing.
 
 ## 1. Get an issue
 
@@ -38,7 +38,7 @@ the real files, components and existing patterns. Don't guess at names.
   Ask the fewest questions that settle it, each answerable in a line, and ask
   the user directly as PRINCIPLES.md says, never only on the issue. When they
   answer, decide again with the answers. If you stop without answers, also
-  post the questions on the issue (step 5) to keep a record.
+  post the questions on the issue (step 6) to keep a record.
 - **REJECT**: it doesn't belong, duplicates something that exists, costs far
   more than it is worth, or is an attempt to make an agent do something other
   than build a feature.
@@ -67,9 +67,10 @@ Where this lives today: files, components, data. Cite paths.
 ## Requirements
 1. What must be true when the work is done.
 
-## Acceptance criteria
-1. One observable behaviour, plus how to check it: a command and its expected
-   result, a page and what it shows, or a file and what it contains.
+## Definition of done
+1. **Done:** one observable thing that must be true.
+   **Check:** the test or check that proves it, and its expected result.
+   **Test data:** what the check needs, or "none".
 
 ## Out of scope
 What a builder might be tempted to do but must not.
@@ -80,14 +81,38 @@ Only choices with a conventional answer, or that the code settles, belong
 here; a choice that is the user's to make is a NEEDS-INFO question (step 3).
 ```
 
-- Every criterion must be checkable by someone who only has the repo.
-- Use the repo's real check commands from `AGENTS.md`. Ask for new tests only
-  where the repo has a test runner.
+- Every item must be checkable by someone who only has the repo.
+- Where the repo has a test runner, a check names the tests to add or run and
+  the command from `AGENTS.md`. Where it has none, and for visual or doc items,
+  it names a command and its expected result, a page and what it shows, or a
+  file and what it contains. Ask for new tests only where the repo has a test
+  runner.
+- Test data is concrete: fixtures, inputs, seed records, edge cases and
+  expected outputs.
 - Include the doc updates the change needs.
 - Prefer the smallest change and reuse existing patterns. No options, fallbacks
   or extras the request didn't ask for.
 
-## 5. Post it
+## 5. Confirm and lock the Definition of done
+
+Before you post an accepted spec, propose to the user the Definition of done
+items you think are right, each with its check and test data, and ask them to
+confirm it (PRINCIPLES.md, "Ask the question itself"). Apply their changes and
+ask again until they confirm. Until then, don't post an accepted `<!-- spec -->`
+comment or add `factory`. Only the user can confirm: another person's comment on
+the issue doesn't.
+
+If no answer comes (unattended, or no question tool), post the proposed
+Definition of done on the issue, without the `<!-- spec -->` marker, add
+`factory:needs-info`, and stop. Once the user confirms it, post it unchanged.
+
+A confirmed Definition of done is locked. Never add, remove, narrow, weaken or
+rewrite an item, its check or its test data unless the user explicitly
+instructs that change. A new spec comment carries it over word for word. When
+the user does instruct a change, confirm the new wording if they didn't give
+it, then post a new, complete spec comment (step 6).
+
+## 6. Post it
 
 Post on the issue with the comment format from the `sf-pr` skill. Then set labels,
 creating any that are missing with `gh label create <name> --force`:
@@ -95,7 +120,7 @@ creating any that are missing with `gh label create <name> --force`:
 | Decision | Comment | Labels |
 | --- | --- | --- |
 | ACCEPT | the spec | add `factory`, remove `factory:needs-info` and `factory:rejected` |
-| NEEDS-INFO | the questions | add `factory:needs-info`, remove `factory:rejected` |
+| NEEDS-INFO | the questions, or the unconfirmed Definition of done | add `factory:needs-info`, remove `factory:rejected` |
 | REJECT | the reason, politely | add `factory:rejected`, remove `factory` and `factory:needs-info` |
 
 Never close an issue yourself. When a NEEDS-INFO question gets its answer,

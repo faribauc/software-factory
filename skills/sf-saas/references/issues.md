@@ -6,6 +6,10 @@ them in order.
 
 ## Filing
 
+Before filing, propose each issue's Definition of done, with its checks and test
+data, as part of the issue plan, and get the user's confirmation. The `sf-spec`
+skill's confirmation and lock rules apply to every issue.
+
 For each issue in the product's plan:
 
 1. `gh issue create` with a title that says what the user gets ("Sign in with
@@ -13,7 +17,7 @@ For each issue in the product's plan:
    sentences: the request, and `Depends on #<n>` lines.
 2. Post the spec as a comment, in the `sf-spec` skill's format (the
    `<!-- spec -->` marker, decision ACCEPT, risk, surfaces, then Scope,
-   Context, Requirements, Acceptance criteria, Out of scope, Assumptions),
+   Context, Requirements, Definition of done, Out of scope, Assumptions),
    starting with the `sf-pr` skill's agent comment line. Context names this
    skill's references the builder must read, by absolute path (`realpath` of
    this skill's directory, then `references/<file>`), since the builder works in
@@ -21,16 +25,17 @@ For each issue in the product's plan:
    accepted without, so it still reads correctly if the skill changes later.
 3. Add the `factory` label (create it with `gh label create factory --force`).
 
-Acceptance criteria are checkable from the repo alone: `bun run verify` passes,
-a named test proves a named behaviour, a page shows a named thing, a doc
-section exists. Every issue's criteria include the area doc and the
-`CONTEXT.md` terms it introduces. Risk is `high` for auth, billing, data,
-migrations and deletion; surfaces are `security` for those and `ui` for pages.
+Each Definition of done item has its check and test data (`sf-spec`), and is
+checkable from the repo alone: `bun run verify` passes, a named test proves a
+named behaviour, a page shows a named thing, a doc section exists. Every issue's
+Definition of done includes the area doc and the `CONTEXT.md` terms it
+introduces. Risk is `high` for auth, billing, data, migrations and deletion;
+surfaces are `security` for those and `ui` for pages.
 
 A `ui` issue lists `ui.md` among its references. Its Context names
 `Design/Brand` and, for each page with its own UI, the screen it reuses
 (`Screens/<Name>`) or the new screen it adds. A new screen's stories, one per
-state, are in its acceptance criteria.
+state, are in its Definition of done.
 
 File in dependency order, so each `Depends on` points at an issue that exists.
 

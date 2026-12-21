@@ -2,10 +2,10 @@
 
 File them as the sf-saas `issues.md` says: a title that says what the user gets,
 a short body with `Depends on #<n>` lines, a spec comment in the `sf-spec`
-skill's format, and the `factory` label. Context names this skill's references
-and the sf-saas ones the builder must read, by absolute path. A `ui` issue's
-acceptance criteria include a screenshot of the running window in light and
-dark.
+skill's format, and the `factory` label. Each Definition of done is confirmed
+and locked as `sf-spec` says. Context names this skill's references and the
+sf-saas ones the builder must read, by absolute path. A `ui` issue's Definition
+of done includes a screenshot of the running window in light and dark.
 
 ## One order
 
