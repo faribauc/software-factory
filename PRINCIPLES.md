@@ -109,6 +109,13 @@ stop at "I have a few questions" or "let me know what you think".
 - Make each question stand on its own: what is being decided, why it blocks
   you, and the options, your recommendation first.
 
+## MCP servers may be in one agent only
+
+- If a step needs a tool your session lacks, don't add an MCP server to get
+  it. Say which tool, and leave that step to a session that has it.
+- When you delegate to another agent, keep the steps that need your MCP
+  servers, or run them and tell the agent where to read the result.
+
 ## Report plainly
 
 Lead with the outcome. Separate what you verified from what you judged, and

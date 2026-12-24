@@ -33,7 +33,8 @@ To work on the skills, install from a checkout instead:
 
 It links each skill into `~/.claude/skills` and `~/.agents/skills`, so an edit
 here applies in the next session, and loads `PRINCIPLES.md`: imported from
-`~/.claude/CLAUDE.md`, and `~/.codex/AGENTS.md` links to it. Anything a link
+`~/.claude/CLAUDE.md`, and `~/.codex/AGENTS.md` links to it, as do the global
+rules files of OpenCode, Antigravity and Muse where installed. Anything a link
 replaces moves to `~/.agents/skills-backup/<timestamp>/`. Run it again after
 adding or renaming a skill. Use one way or the other, not both.
 
