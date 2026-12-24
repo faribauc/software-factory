@@ -28,16 +28,16 @@ Merging belongs to the `sf-ship` skill or an explicit request from the user.
 6. Open it ready for review, not as a draft, so review bots run.
 
    In T3 Code: `pull_request_create` pushes the branch, opens the PR and links
-   it to the calling thread; never pass `draft: true`. If it returns a PR that
-   was already open, bring the title and description up to date with
-   `pull_request_update`. If you opened the PR with `gh`, link it with
-   `link_pull_request`. Later pushes stay `git push`, with a lease after a
-   rebase, as **Keep it current** says.
+   it to the calling thread; never pass `draft: true`. If a PR was already open
+   (found in step 1 or returned by `pull_request_create`), bring the title and
+   description up to date with `pull_request_update`. If you opened the PR with
+   `gh`, link it with `link_pull_request`. Later pushes stay `git push`, with a
+   lease after a rebase, as **Keep it current** says.
 
 ## Watch
 
-- **In T3 Code:** handle what is already there (failed checks, open comments;
-  `pull_request_read` shows both), then call `watch_pull_request` and end your
+- **In T3 Code:** handle what is already there (failed checks, open comments),
+  read as in **Respond to reviews**, then call `watch_pull_request` and end your
   turn. T3 wakes you on failed or passing checks, new comments and reviews, and
   conflicts. A wake is news, not permission to merge. The watch lasts across
   pushes: don't start it again after a wake or a push, only after an unwatch.
@@ -51,7 +51,8 @@ Merging belongs to the `sf-ship` skill or an explicit request from the user.
 ## Respond to reviews
 
 - Act only on checks and comments newer than the latest push. In T3 Code,
-  `pull_request_read` gives the checks, unresolved threads and comments.
+  `pull_request_read`, asked for its checks, threads and comments, gives the
+  details; a bare call gives only counts.
 - Verify every finding, human or bot, against the code before changing
   anything. Fix real bugs in the intended case. Tell real failures from
   infrastructure flakes, and rerun a flake once before investigating it. In T3

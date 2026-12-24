@@ -172,9 +172,10 @@ it moved, merge nothing until every item has been checked again on the new
 head. If it moves while a merge queue or auto-merge is waiting, cancel that
 first.
 
-In T3 Code, `pull_request_read` gives the head as `headSha`, with the checks,
-which of them are required, `mergeability` and `behindBy`. Its comments include
-the reviews, each with its `reviewState`.
+In T3 Code, `pull_request_read`, asked for its checks, threads and comments,
+gives the head as `headSha`, the checks and which are required, the unresolved
+threads, `mergeability` and `behindBy`. The reviews come with the comments, each
+with its `reviewState`.
 
 ## Asking the user
 
