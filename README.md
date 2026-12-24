@@ -57,7 +57,7 @@ Start from the empty template:
 
 ```bash
 mkdir -p ~/.config/software-factory
-cp -n ~/.claude/skills/sf-council/references/models-template.md ~/.config/software-factory/models.md
+cp -i ~/.claude/skills/sf-council/references/models-template.md ~/.config/software-factory/models.md
 ```
 
 If you installed the skills for Codex only, copy from `~/.agents/skills/`
