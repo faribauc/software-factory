@@ -183,7 +183,10 @@ added while it was paused: start those issues by hand.
 
 ## Remove it
 
-Ask first for both. Find the ids with `list_scheduled_tasks` and:
+Ask first for both. Find the task's id with `list_scheduled_tasks`. The webhook
+to delete is the one whose id was noted in step 5 above; use this lookup only to
+confirm it. If that id is lost and more than one webhook matches, stop and ask
+the user which one.
 
 ```bash
 gh api repos/<owner>/<repo>/hooks --jq '.[] | {id, events, host: (.config.url | split("/")[2])}'
@@ -200,7 +203,9 @@ Leave T3 Connect linked if anything else uses it.
 ## Retry an issue whose build stopped
 
 1. Read the thread's final message and settle what stopped it: accept a spec
-   with `sf-spec`, or finish or close the open PR.
+   with `sf-spec`, or finish or close the open PR. If accepting the spec added
+   the `factory` label and the issue had no `factory:building` label, that event
+   is the retry: stop here, and don't re-add the label or run the build by hand.
 2. Check that no thread is still building the issue, then remove
    `factory:building` if the stopped build left it.
 3. Run `/sf-build <issue>` by hand (`$sf-build` in Codex), or remove the
