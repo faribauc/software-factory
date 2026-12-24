@@ -88,9 +88,9 @@ changes:
 
 ## Rules every mobile app keeps
 
-- **A paid app bills on the web, not in the app.** Billing is Polar, on a
-  minimal web dashboard: sign-in, `/billing` and `/account` (sf-saas
-  `apps.md`). No in-app purchase unless the user chooses it for this product
+- **A paid app bills on the web, not in the app.** Billing is the backend's
+  (sf-saas `billing.md`), on a minimal web dashboard: sign-in, `/billing` and
+  `/account` (sf-saas `apps.md`). No in-app purchase unless the user chooses it for this product
   (next rule).
 - **The app never shows prices, plans, upgrade prompts or links to buy**, on
   any storefront. When a plan limit is reached, it says only that the feature

@@ -84,11 +84,11 @@ Create only what the product's modules use.
 
 | Entity | Id | Key fields |
 | --- | --- | --- |
-| Organization (tenant) | provider org id, or the user id (Clerk, solo) | `name`, `ownerUserId`, `ownerEmail`, `status` and who disabled it and why, `closedAt`, retention fields, `termsAcceptedVersion`, `firstApiCallAt`, `emailOptOut`, `polarCustomerId` |
+| Organization (tenant) | provider org id, or the user id (Clerk, solo) | `name`, `ownerUserId`, `ownerEmail`, `status` and who disabled it and why, `closedAt`, retention fields, `termsAcceptedVersion`, `firstApiCallAt`, `emailOptOut`, `stripeCustomerId` |
 | Membership (teams) | derived from org and user | `orgId`, `userId`, `role` |
 | Environment (API) | derived from org and role | `orgId`, `role` |
 | ApiKey (API) | random | `orgId`, `environmentId`, `environmentRole`, `prefix`, `keyHash` (unique index), `hint`, `name`, `isActive`, `revokedAt`, `revokedBy`, `lastUsedAt` |
-| Subscription (billing) | derived from org | Polar subscription, product and customer ids, `productName`, `isDefaultProduct`, `usageQuota`, `environmentRoles`, status, period, `pendingProductId`, `polarModifiedAt`, `polarCreatedAt` |
+| Subscription (billing) | derived from org | Stripe subscription (none on the default plan), product and customer ids, `productName`, `isDefaultProduct`, `usageQuota`, `environmentRoles`, status, period, `pendingProductId`. `billing-polar.md` names the fields Polar changes |
 | Usage (API) | `<orgId>#<periodStart>` | `count`, `periodEnd`, `notified80`, `notified100` |
 | AuditEvent | random | `orgId`, `actorType`, `actorId`, `action`, `details`, `createdAt` (index on `orgId, createdAt`) |
 | UserSettings (consumer) | user id | settings chosen once, settings that follow the account (locale) |

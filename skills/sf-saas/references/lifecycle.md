@@ -75,10 +75,12 @@ policy holds up even where the check missed something.
    Recipients that act as their own controller get a separate list, each with
    what it receives, why, its country, a link to its own privacy policy, and
    its retention link as above when that is a different page.
-   Polar, as merchant of record, goes there: billing details, payment, country
-   and tax details; a US-based company. Whether it is its own controller or a
-   processor is for the user or counsel to confirm, and the list says so until
-   then.
+   The billing provider, as merchant of record, goes there: billing details,
+   payment, country and tax details. With Stripe Managed Payments name the
+   entity its service terms give on the day (Stripe's affiliate Sold through
+   Link, LLC in December 2026); Polar is a US-based company. Whether it is its
+   own controller or a processor is for the user or counsel to confirm, and
+   the list says so until then.
 7. **Where data is stored.** The countries and regions, stated plainly. If none
    of them is in the operator's own jurisdiction, say that plainly too.
 8. **Who has access.** The categories of staff with access, as a placeholder:
@@ -90,13 +92,13 @@ policy holds up even where the check missed something.
    - for retention products, the win-back and final-notice days after
      closing, from `RETENTION`.
 
-   What a provider keeps (backups, logs, error and analytics data, Polar's
-   billing records) is never quoted as a figure, nor given a placeholder for
+   What a provider keeps (backups, logs, error and analytics data, the billing
+   provider's records) is never quoted as a figure, nor given a placeholder for
    one, since it follows the provider's terms and plan and can change without
    the policy changing. One entry gives every retention link from item 6
    (both lists), along the lines of: "What our providers keep, including
    backups, logs, error and analytics data, and billing records: each deletes
-   it under its own retention policy (Turso, Sentry, PostHog, Polar, …)".
+   it under its own retention policy (Turso, Sentry, PostHog, Stripe, …)".
 10. **Rights.** Access, correction, deletion, restriction, objection (including
     to marketing) and portability, plus any right the check adds. How to use
     them: the export on `/account` (the copy in a structured, commonly used
@@ -136,7 +138,7 @@ The policy rests on each of these. They go in `docs/roadmap.md` as a
 pre-launch list:
 
 - the work the privacy law check found (`interview.md`);
-- whether Polar is a processor or its own controller, confirmed;
+- whether the billing provider is a processor or its own controller, confirmed;
 - for consumer products, how the notice of policy changes goes out;
 - for business products, how the subprocessor notice goes out.
 
@@ -157,7 +159,8 @@ trail. It records a `data.exported` audit event.
 **Delete my account** on `/data-deletion`, signed in, says which account it
 deletes and asks for confirmation. It then:
 
-1. revokes the Polar subscription and deletes the Polar customer, if any;
+1. cancels the billing provider's subscription and deletes its customer, if
+   any;
 2. deletes every row for the tenant in one batch;
 3. deletes the auth provider's user.
 
@@ -169,8 +172,9 @@ and never leaves data nobody can reach.
 **Close** is refused (`409`) while a non-default plan runs, even with a switch
 back scheduled: no refunds or proration. Otherwise:
 
-1. Revoke the Polar subscription and **store the revoked state at once**, so
-   reopening before the webhook arrives still seeds a new plan.
+1. With Polar, revoke the default subscription and **store the revoked state
+   at once**, so reopening before the webhook arrives still seeds a new plan.
+   With Stripe the default plan has no subscription to cancel.
 2. Revoke every key (`system:account-closed`).
 3. Set `closedAt` and enter the retention queue (step 0, due date from
    `RETENTION`).
@@ -211,7 +215,8 @@ closing, a final notice on day 76 stating the deletion date, the purge on day
 **Purge** (`purgeOrganization`), used by the job and by WorkOS's
 `organization.deleted` webhook:
 
-1. Revoke the Polar subscription if active, then delete the Polar customer.
+1. Cancel the billing provider's subscription if active, then delete its
+   customer.
 2. Delete the auth provider's organization, then the user **unless they still
    belong to another organization** (an operator keeps admin access).
 3. Delete every row for the tenant (`data.md`).
@@ -230,8 +235,9 @@ to a closed account would reopen it.
 
 ## Email (`packages/email`, Resend)
 
-We send account emails. The auth provider sends auth emails, and Polar sends
-receipts, invoices and failed-payment emails; never duplicate theirs.
+We send account emails. The auth provider sends auth emails, and the billing
+provider sends receipts, invoices and failed-payment emails; never duplicate
+theirs.
 
 - `sendEmail(transport, to, template, data, { unsubscribeUrl })` renders,
   escapes every dynamic value and adds headers.

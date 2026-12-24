@@ -45,12 +45,17 @@ a recommendation wherever the answer isn't free text.
 
 **Round 4: money**
 
-1. Does it charge, now or soon? Billing is always Polar (`billing.md`).
-2. The plans: names, prices, currencies, and what each allows (limits become
-   Polar metadata, never code). Which plan every new account starts on.
+1. Does it charge, now or soon? Billing is Stripe Managed Payments
+   (`billing.md`). Say so with both providers' fees from their pricing pages
+   on the day, since what a sale costs is the user's call, and offer Polar
+   (`billing-polar.md`) when they prefer its fee or an answer gives another of
+   the table's reasons.
+2. The plans: names, prices, currencies, whether prices include tax, and what
+   each allows (limits become product metadata, never code). Which plan every
+   new account starts on; with Stripe it must be free.
 3. The tax note in the decisions doc comes from round 1's answer on where
-   users are (Polar is the merchant of record, so it collects tax). Ask for
-   the main countries only when that answer was "elsewhere".
+   users are (the billing provider is the merchant of record, so it collects
+   tax). Ask for the main countries only when that answer was "elsewhere".
 
 **Round 5: accounts and legal**
 
@@ -98,7 +103,7 @@ otherwise state the default in the decisions doc and move on.
 | Auth | WorkOS with a public API, Clerk without | Better Auth; WorkOS everywhere | Derived, not asked |
 | Tenancy | Asked: solo or teams | Always one per user; always teams | Asked |
 | Operator access | WorkOS: operator organization with an `admin` role. Clerk: a Clerk operators organization with an `admin` role | Allow-list variable; no admin app | Asked through the admin-app question |
-| Billing | Polar | Clerk Billing; Stripe direct | Never by default: Clerk Billing has no tax handling, USD only, on/off features, no 3D Secure |
+| Billing | Stripe Managed Payments | Polar; Clerk Billing; Stripe without Managed Payments | Polar when Stripe's eligibility review refuses the business or the product, when new accounts start on a plan that charges (pay-as-you-go), or when the user picks its lower fee: Stripe adds 3.5% to its processing and Billing fees, about 7% plus 30¢ in all, against Polar's single rate of about 4% to 5% plus 40¢ to 50¢ (December 2026). The other two never by default: Clerk Billing has no tax handling, USD only, on/off features, no 3D Secure, and Stripe alone leaves the tax registrations to us |
 | Email | Resend | Postmark; SES | Deliverability problems (Postmark), or already on AWS (SES) |
 | Observability | Sentry for errors, traces and cron monitors; PostHog for analytics and replay; one scrubber | PostHog only; Sentry only | Never by default |
 | Design system | `packages/ui`, Storybook-first, a story per component and per unique screen, light and dark | `packages/ui` without Storybook; shadcn per app | Never by default |

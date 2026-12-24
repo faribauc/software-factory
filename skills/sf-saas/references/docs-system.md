@@ -96,7 +96,7 @@ proves it worked:
 **Check:** `bun run db:migrate` applies every migration and exits 0.
 ```
 
-Phases: local tools · Turso (development) · auth provider (development) · Polar
+Phases: local tools · Turso (development) · auth provider (development) · Stripe
 (sandbox) · email (Resend) · observability · ready for local development ·
 Railway · domain · production auth · production database and webhooks · smoke.
 A product keeps only the phases its pieces need. A mobile or desktop app adds
@@ -120,7 +120,7 @@ the root `docs/` folder deploys nothing,
 and one touching only `packages/env` deploys every service.
 
 Each provider step says which of its environments to use (Clerk development
-instance, WorkOS staging, Polar sandbox, a dev Turso database) and repeats in
+instance, WorkOS staging, a Stripe sandbox, a dev Turso database) and repeats in
 the production phases with production values.
 
 Before release, list the selected environment's prerequisites in dependency

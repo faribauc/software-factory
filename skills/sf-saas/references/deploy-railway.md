@@ -144,8 +144,8 @@ export default defineRailway((ctx) => {
       APP_DOMAINS: prod ? "api.<domain>" : "",
       TURSO_DATABASE_URL: preserve(),
       TURSO_AUTH_TOKEN: preserve(),
-      POLAR_ACCESS_TOKEN: preserve(),
-      POLAR_WEBHOOK_SECRET: preserve(),
+      STRIPE_SECRET_KEY: preserve(),
+      STRIPE_WEBHOOK_SECRET: preserve(),
       // …each secret as preserve(); public values as plain strings
     },
   });
@@ -325,7 +325,7 @@ In this order; each step ends with a check.
    mistaken first-run save for the new id only when the old id has settings,
    `UPDATE` the owner column of each owned table from old to new, then
    `SELECT`s showing the new id has the rows and the old id none.
-4. **Webhooks.** Register `https://api.<domain>/webhooks/polar` and
+4. **Webhooks.** Register `https://api.<domain>/webhooks/stripe` and
    `/webhooks/workos` (or the dashboard's) with the production providers, and
    set their signing secrets.
 5. **Smoke:** each host on its domain; production sign-in; your data there and

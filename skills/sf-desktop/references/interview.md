@@ -66,7 +66,7 @@ web exactly.
 1. **Direct download** from the product's site, with its own updates
    (recommended: no store fee, no review), or the Mac App Store or Microsoft
    Store as well.
-2. Does it charge? Billing is Polar on the web dashboard. For a directly
+2. Does it charge? Billing runs on the web dashboard (sf-saas `billing.md`). For a directly
    distributed app, may it show an upgrade button that opens `/billing` in the
    browser? Recommend yes; no store rule forbids it. An app in the Mac App
    Store follows the `sf-mobile` billing rules instead.

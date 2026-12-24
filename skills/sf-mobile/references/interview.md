@@ -67,7 +67,7 @@ already decided (name, brand, auth provider, plans).
 | Secrets on device | `expo-secure-store` (Keychain, Keystore) | — | Never |
 | Auth | The backend's provider: Clerk's Expo SDK, or WorkOS AuthKit through the system browser with PKCE | — | Derived from the backend |
 | Backend calls | `apps/api` routes for native clients with a bearer session token (`app.md`) | Calling the dashboard's server functions | Never: a native client can't call them |
-| Billing | Polar on the web dashboard; nothing in the app | In-app purchase through RevenueCat, synced into the same entitlements | Only when the user chooses it for a store under the store rule in `SKILL.md` |
+| Billing | The backend's provider on the web dashboard (sf-saas `billing.md`); nothing in the app | In-app purchase through RevenueCat, synced into the same entitlements | Only when the user chooses it for a store under the store rule in `SKILL.md` |
 | Push | `expo-notifications` through Expo's push service | APNs and FCM directly | Volume or a feature Expo's service lacks |
 | Builds and updates | EAS Build, Submit and Update; `runtimeVersion` policy `fingerprint` | Local Xcode and Gradle builds; fastlane | EAS cost outweighs the setup it saves |
 | Errors and analytics | Sentry (`@sentry/react-native`) and PostHog, through the same scrubber as the backend | One of them | Never by default |

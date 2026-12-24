@@ -18,7 +18,7 @@ packages/
   config/         product identity and settings
   env/            env loading and the list of secrets
   db/             Drizzle schema, migrations, data access
-  billing/        Polar client, sync, entitlements (if it charges)
+  billing/        Stripe client, sync, entitlements (if it charges)
   email/          templates and the Resend transport
   observability/  Sentry, PostHog, scrubbing
   docs/           customer docs as Markdown (with web)

@@ -89,7 +89,7 @@ compressed (`deploy-railway.md`, "Compression").
   out.
 - `/404` prerenders to `404.html` with `noindex`; the server answers it with
   status 404.
-- Home page, pricing (from the Polar catalogue at build) and legal pages are
+- Home page, pricing (from the billing catalogue at build) and legal pages are
   the product's copy.
 - Analytics stay light: Sentry errors, and PostHog only after Accept on the
   consent banner, never session replay or `identify()` (`observability.md`).
