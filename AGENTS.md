@@ -12,15 +12,16 @@ saved.
 - `PRINCIPLES.md`: imported into every Claude Code and Codex session.
 - `skills/sf-<name>/SKILL.md`: one folder per skill (`sf-spec`, `sf-council`,
   `sf-build`, `sf-ship`, `sf-pr`, `sf-release`, `sf-analyze`,
-  `sf-saas`, `sf-mobile`, `sf-desktop`), each its own command: `/sf-<name>` in
-  Claude Code, `$sf-<name>` in Codex. They install with
+  `sf-usage`, `sf-saas`, `sf-mobile`, `sf-desktop`), each its own command:
+  `/sf-<name>` in Claude Code, `$sf-<name>` in Codex. They install with
   `npx skills add <repo URL>`, or from a checkout with `./install` (links in
   `~/.claude/skills` and `~/.agents/skills`). Each folder must work on its own,
   except that `sf-build` reads `sf-ship`, `sf-mobile` and `sf-desktop` read
   `sf-saas` (its steps and its shared references), and `sf-desktop` also reads
   `sf-mobile` (its billing and account-deletion rules and minimal dashboard
   list). A skill may keep detail in
-  `skills/sf-<name>/references/`, linked from its `SKILL.md`.
+  `skills/sf-<name>/references/`, linked from its `SKILL.md`, and scripts in
+  `skills/sf-<name>/scripts/`.
 - `install`: links skills and principles; backs up whatever it replaces.
 
 ## Conventions
@@ -35,10 +36,11 @@ saved.
 
 ## Setup and validation
 
-Skills need nothing installed.
+Skills need no packages. Only the `sf-usage` script needs Node, 22.13 or later.
 
 ```bash
 bash -n install
+node --test skills/sf-usage/   # after changing sf-usage
 ```
 
 After adding or renaming a skill folder, run `./install` again; an edit applies
