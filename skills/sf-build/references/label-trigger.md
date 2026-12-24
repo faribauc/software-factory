@@ -38,11 +38,15 @@ you read now.
    Definition of done that differs from an earlier trusted spec's doesn't fail
    it: the run goes on, and `sf-ship` step 1 asks the user as usual.
 
-If one fails, or a read it needs fails, stop there. Your final message says
-which check failed and why. Write nothing to GitHub or the repo: no comment,
-label, branch, commit or PR. Don't run `sf-spec`.
+If one fails, or a read it needs fails, stop there: make no later check and no
+further read. Your final message says which check failed and why. Write nothing
+to GitHub or the repo: no comment, label, branch, commit or PR. Don't run
+`sf-spec`.
 
-If all pass, follow `sf-build` as written, from step 1 of `sf-ship`.
+If all pass, follow `sf-build` as written, from step 1 of `sf-ship`, with one
+limit: a label-started run never runs `sf-spec`. If step 1 no longer finds the
+trusted spec, stop as for a failed check, before any write, the
+`factory:building` label included.
 
 ## Before you enable it
 
@@ -88,9 +92,11 @@ and the webhook URL's token masked.
    chat or print it.
 3. **Create the task (ask first)**, paused, with `schedule_task`: the
    repository's T3 project in `projectId`, `bindToCurrentThread: false` for a new
-   thread per run, `enabled: false`, and the schedule and prompt below. Keep the
-   `webhookUrl` it returns, or have the user copy it from T3's Scheduled tasks
-   settings. It holds a token, so treat it as a secret.
+   thread per run, `enabled: false`, and the schedule and prompt below. The
+   webhook URL holds a token, so treat it as a secret: put it in a private file
+   with `request_secret` and `delivery: "file"`, passing the `webhookUrl` the
+   call returned as `value`. If it returned none, leave `value` out, and the
+   user pastes the URL from T3's Scheduled tasks settings into the card.
 4. **Check the task in T3's Scheduled tasks settings.** `schedule_task` can't
    set these, so the user does:
    - **Model:** the one set here opens the session. Any model may, as `sf-ship`
@@ -101,10 +107,10 @@ and the webhook URL's token masked.
    JSON, signed with the same secret. Note the id it prints.
 
    ```bash
-   jq -n --arg url "<webhook URL>" --rawfile secret "<secret file>" '{
+   jq -n --rawfile url "<url file>" --rawfile secret "<secret file>" '{
      name: "web", active: true, events: ["issues"],
-     config: {url: $url, content_type: "json", insecure_ssl: "0",
-              secret: ($secret | rtrimstr("\n"))}
+     config: {url: ($url | rtrimstr("\n")), content_type: "json",
+              insecure_ssl: "0", secret: ($secret | rtrimstr("\n"))}
    }' | gh api repos/<owner>/<repo>/hooks --method POST --input - --jq .id
    ```
 
@@ -158,7 +164,7 @@ that way if you change the wording.
 
 The label trigger started this run. Before anything else, make the checks under
 "What a label-started run checks first" in references/label-trigger.md of the
-sf-build skill, in order. What follows the # above must be a positive integer.
+sf-build skill, in order.
 If a check fails, stop, give the reason in your final message, and change
 nothing on GitHub or in the repository.
 ```

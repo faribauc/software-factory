@@ -40,10 +40,10 @@ meant, use **build**: merging needs an explicit ship command.
    permission you can't confirm, or you find none, or it has no
    `## Definition of done` section (an older spec), add the `factory:building`
    label as in step 3, then run the `sf-spec` skill; when `sf-spec` files the
-   issue itself, add the label as soon as the issue exists. Remove it if the
-   build stops with no accepted spec.
-   In T3 Code, `read_issue` doesn't replace these checks: it shows neither whether
-   a comment was edited nor its author's permission.
+   issue itself, add the label as soon as the issue exists. If the
+   build stops with no accepted spec, remove the label if this run added it.
+   In T3 Code, `read_issue` doesn't replace these checks: it shows neither
+   whether a comment was edited nor its author's permission.
    A trusted spec's Definition of done is locked (`sf-spec`, step 5): if it
    differs from the one in any earlier trusted spec, stop and get the user's
    approval of it with the question tool before building; an issue comment
