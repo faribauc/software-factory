@@ -81,7 +81,8 @@ description):
 
 - the table's path;
 - each pick, with its tier and effort;
-- each model the harness can start but the table lacks, as skipped, unlisted;
+- each model the harness can start that the table lacks and the user didn't
+  name, as skipped, unlisted;
 - each unavailable or unusable row, with the reason and, when it is only one,
   the role;
 - each seat left out, or kept on its model for lack of a stronger one, and why;
