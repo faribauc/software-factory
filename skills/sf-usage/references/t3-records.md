@@ -20,6 +20,9 @@ What `scripts/usage-report.mjs` relies on, checked on one machine's records on
 
 - A run that never started, such as one cancelled in the queue, has no
   `startedAt` and isn't in the report.
+- A continuation started in the range counts even when the run it continues
+  started before it. It shows as one run with one retry, with only the time and
+  tokens from inside the range.
 - `inputTokens` includes `cachedInputTokens` and `cacheCreationTokens`, and
   `outputTokens` includes `reasoningTokens`, so the script subtracts the first
   two and never adds the last.

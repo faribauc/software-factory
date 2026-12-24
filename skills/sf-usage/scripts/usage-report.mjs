@@ -124,12 +124,13 @@ const turnModel = (named, run) => named === `${run.model}-${run.effort}` ? run.m
 
 const rateOf = (rates, provider, model) => rates?.[model] ?? rates?.[`${MAKERS[provider]}/${model}`]
 
-/** Dollars, or null when a class that was used has no rate. */
+/** Dollars, or null when the model, or a class that was used, has no rate. */
 function price(tokens, rate) {
+  if (!rate) return null
   let cost = 0
   for (const [i, [, field]] of CLASSES.entries()) {
     if (tokens[i] === 0) continue
-    if (!Number.isFinite(rate?.[field])) return null
+    if (!Number.isFinite(rate[field])) return null
     cost += tokens[i] * rate[field]
   }
   return cost

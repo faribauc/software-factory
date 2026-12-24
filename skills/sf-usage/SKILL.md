@@ -43,10 +43,11 @@ messages, thread titles, task content or results, even to explain a number.
 ## In T3 Code
 
 Needs Node 22.13 or later, and no packages. Run the script in this skill's
-folder, with the project's id or exact title, if any, as one quoted argument:
+folder. For one project, add `--` and then its id or exact title, quoted so the
+shell passes it as one literal argument, whatever characters it holds:
 
 ```bash
-node <this skill's folder>/scripts/usage-report.mjs '<project>'
+node <this skill's folder>/scripts/usage-report.mjs -- <quoted project>
 ```
 
 Relay its whole output, notes included, then answer the user's question from it

@@ -22,7 +22,8 @@ installs only skills: add `PRINCIPLES.md` to your agent's global instructions
 yourself. `npx skills update -g` pulls new versions.
 
 In T3 Code, `sf-usage` runs a script that needs Node 22.13 or later, and no
-packages. Its tests: `node --test skills/sf-usage/`.
+packages. Its tests: `node --test skills/sf-usage/`. A skill may keep scripts in
+`skills/sf-<name>/scripts/`.
 
 To work on the skills, install from a checkout instead:
 

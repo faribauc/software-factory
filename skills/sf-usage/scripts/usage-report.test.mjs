@@ -141,6 +141,7 @@ test('all projects', () => {
     ...ALPHA.slice(1),
   ])
   assert.match(stdout, /^Total: 7 runs, at least \$16\.53, covering 4 of 7 runs\.$/m)
+  assert.match(stdout, /no rate in the local price list: model-c\.$/m)
   assert.doesNotMatch(stdout, /\$0\.00|50,000,000|7,000,000/)
   assert.ok(!stdout.includes(TEXT))
 })
@@ -163,6 +164,11 @@ test('a run with no known usage shows unknown, never zero', () => {
     ['unknown', 'unknown', 'unknown', 'unknown', 'unknown, 0 of 1 run'],
     ['unverified', 'unverified', 'unverified', 'unverified', 'unknown, 0 of 1 run']])
   assert.match(stdout, /^Total: 2 runs, unknown, covering 0 of 2 runs\.$/m)
+})
+
+test('zero tokens on a model with no rate are not priced', () => {
+  const { rows } = report(build('zero.sqlite', [{ id: 'z', project: 'alpha', runs: [{ id: 'run-z', model: 'model-c', min: 1, turns: [usage(0, 0, 0, 0)] }] }]))
+  assert.equal(rows[0][11], 'unknown, 0 of 1 run')
 })
 
 test("a model with no bare rate is priced under its provider's maker prefix only", () => {
@@ -188,8 +194,8 @@ test("a turn's model with the run's effort appended is the selected model, and n
 
 test('a project that matches nothing fails, and its text never runs as SQL', () => {
   const before = sha256(FIXTURE)
-  for (const project of ['gamma', "alpha'; drop table projection_projects; --"]) {
-    const { status, stdout, stderr } = report(FIXTURE, project)
+  for (const project of ['gamma', '--gamma', "alpha'; drop table projection_projects; --"]) {
+    const { status, stdout, stderr } = report(FIXTURE, '--', project)
     assert.notEqual(status, 0)
     assert.equal(stdout, '')
     assert.match(stderr, /no project has that id or exact title/)
