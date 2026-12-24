@@ -16,10 +16,11 @@ saved.
   `/sf-<name>` in Claude Code, `$sf-<name>` in Codex. They install with
   `npx skills add <repo URL>`, or from a checkout with `./install` (links in
   `~/.claude/skills` and `~/.agents/skills`). Each folder must work on its own,
-  except that `sf-build` reads `sf-ship`, `sf-mobile` and `sf-desktop` read
-  `sf-saas` (its steps and its shared references), and `sf-desktop` also reads
-  `sf-mobile` (its billing and account-deletion rules and minimal dashboard
-  list). A skill may keep detail in
+  except that `sf-build` reads `sf-ship`, `sf-ship` reads `sf-council`'s model
+  table reference (`references/model-table.md`), `sf-mobile` and `sf-desktop`
+  read `sf-saas` (its steps and its shared references), and `sf-desktop` also
+  reads `sf-mobile` (its billing and account-deletion rules and minimal
+  dashboard list). A skill may keep detail in
   `skills/sf-<name>/references/`, linked from its `SKILL.md`, and scripts in
   `skills/sf-<name>/scripts/`.
 - `install`: links skills and principles; backs up whatever it replaces.

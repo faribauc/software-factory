@@ -67,6 +67,9 @@ seat runs at high reasoning effort, and the council has at least three.
   model twice, or the builder's own model. If three still can't be seated, run
   with the members you have; if none can be seated, stop and tell the user.
   Name each added seat and any shortfall in the report.
+- **The user's model table.** When `~/.config/software-factory/models.md`
+  exists, follow [the model table rules](references/model-table.md) for every
+  pick and effort in this step, replacements included, and for what to report.
 - **The user's choice wins.** If the user named members, use exactly those,
   frontier or not. If one is unavailable, say so and don't replace it
   silently.

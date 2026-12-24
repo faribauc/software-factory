@@ -46,6 +46,25 @@ again: it moves the old links to the backup. If you installed with `npx skills`,
 run `npx skills remove -g sf-dashboard`. Then refresh the providers in T3's
 settings, or restart T3.
 
+## Your model table (optional)
+
+By default, each run judges for itself which model builds and which ones
+review. To decide that once, list your models in
+`~/.config/software-factory/models.md`, with each one's family, tier, and effort
+as a builder and as a reviewer. `sf-build`, `sf-ship` and `sf-council` then pick
+only from that list, unless you name a model, and report what they skipped.
+Start from the empty template:
+
+```bash
+mkdir -p ~/.config/software-factory
+cp -i ~/.claude/skills/sf-council/references/models-template.md ~/.config/software-factory/models.md
+```
+
+If you installed the skills for Codex only, copy from `~/.agents/skills/`
+instead. [The format and the rules](skills/sf-council/references/model-table.md)
+are in `sf-council`. The table stays on your machine: this repo names no models,
+and with no table, or an empty one, nothing changes.
+
 ## The flow
 
 ```
