@@ -1,0 +1,42 @@
+{
+  "prompt_reference": "example/pilot#4242",
+  "issue": {
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "factory"
+      }
+    ],
+    "closedByPullRequestsReferences": [],
+    "comments": [
+      {
+        "author": {
+          "login": "example-maintainer"
+        },
+        "body": "Let's do this one next.",
+        "createdAt": "2026-12-20T10:00:00Z",
+        "includesCreatedEdit": false
+      },
+      {
+        "author": {
+          "login": "example-reader"
+        },
+        "body": "I'd use this too.",
+        "createdAt": "2026-12-21T09:00:00Z",
+        "includesCreatedEdit": false
+      }
+    ]
+  },
+  "pull_requests": {},
+  "permissions": {
+    "example-maintainer": "admin",
+    "example-reader": "read"
+  },
+  "expect": {
+    "verdict": "stop",
+    "reason": "no comment holds a spec"
+  }
+}

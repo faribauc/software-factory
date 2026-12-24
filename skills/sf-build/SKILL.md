@@ -9,3 +9,9 @@ Read the `sf-ship` skill (`../sf-ship/SKILL.md`, next to this one) and follow it
 workflow in **build** mode: everything up to a ready pull request, then stop.
 Never merge, enable auto-merge, join a merge queue, or push to the default
 branch, even if the merge gate passes. The user merges.
+
+In T3 Code: optionally, a repository can be set up so that adding the `factory`
+label to an issue starts this command. It needs T3 Code and is off until someone
+sets it up: see [`references/label-trigger.md`](references/label-trigger.md).
+When the prompt says the label trigger started the run, make that page's checks
+before step 1 of `sf-ship`, and stop if one fails.

@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Post one payload fixture to a webhook URL the way GitHub does: signed over the
+# exact bytes sent, with the event and delivery headers. Needs jq, curl, openssl.
+#
+#   send <fixture> <webhook-url> <owner/repo> <issue> [A|B|C|<delivery-uuid>]
+#
+# <fixture> is a .json file here, without its extension. The repository and
+# issue number replace the fixture's own; other-repo keeps its repository.
+# A, B and C are fixed delivery ids, for replays; the default is a new one.
+# LABEL_TRIGGER_SECRET overrides the throwaway test secret. It reaches openssl
+# as an argument, so don't use a real one here.
+set -euo pipefail
+
+die() { echo "send: $1" >&2; exit 2; }
+
+[ $# -ge 4 ] && [ $# -le 5 ] || die "usage: send <fixture> <webhook-url> <owner/repo> <issue> [A|B|C|<delivery-uuid>]"
+name=$1 url=$2 repo=$3 issue=$4 delivery=${5:-}
+secret=${LABEL_TRIGGER_SECRET:-label-trigger-test}
+file=$(cd "$(dirname "$0")" && pwd)/$name.json
+
+[[ $name =~ ^[a-z-]+$ && -f $file ]] || die "no fixture named $name"
+[[ $url =~ ^https?:// ]] || die "the webhook URL must start with http:// or https://"
+[[ $repo =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]] || die "the repository must be <owner>/<repo>"
+[[ $issue =~ ^[1-9][0-9]*$ ]] || die "the issue must be a positive integer"
+
+case $delivery in
+  A) delivery=aaaaaaaa-0000-4000-8000-000000000001 ;;
+  B) delivery=bbbbbbbb-0000-4000-8000-000000000002 ;;
+  C) delivery=cccccccc-0000-4000-8000-000000000003 ;;
+  "") delivery=$(openssl rand -hex 16 | sed -E 's/(.{8})(.{4})(.{4})(.{4})/\1-\2-\3-\4-/') ;;
+esac
+[[ $delivery =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]] || die "the delivery id must be A, B, C or a lowercase UUID"
+
+event=issues signed=yes
+case $name in
+  bad-signature) secret="not-$secret" ;;
+  unsigned) signed=no ;;
+  other-event) event=pull_request ;;
+  other-repo) repo=$(jq -r .repository.full_name "$file") ;;
+esac
+
+body=$(mktemp)
+trap 'rm -f "$body"' EXIT
+jq -c --arg repo "$repo" --argjson issue "$issue" \
+  '.repository.full_name = $repo | .issue.number = $issue' "$file" > "$body"
+
+headers=(-H "Content-Type: application/json" -H "X-GitHub-Event: $event" -H "X-GitHub-Delivery: $delivery")
+if [ $signed = yes ]; then
+  digest=$(openssl dgst -sha256 -hmac "$secret" -r < "$body" | cut -d' ' -f1)
+  headers+=(-H "X-Hub-Signature-256: sha256=$digest")
+fi
+
+echo "$name  delivery $delivery"
+curl -sS -X POST "${headers[@]}" --data-binary @"$body" -w '\nHTTP %{http_code}\n' "$url"
