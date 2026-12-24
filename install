@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Install this repo into Claude Code and Codex from a checkout: link each skill
 # (/sf-build, $sf-build...), so edits apply in the next session, and load
-# PRINCIPLES.md in both. Without a checkout, use `npx skills add <repo URL>`.
+# PRINCIPLES.md in both, and in OpenCode, Antigravity and Muse where they are
+# installed. Without a checkout, use `npx skills add <repo URL>`.
 # Whatever a link replaces moves to a timestamped backup; nothing is deleted.
 # Safe to run again.
 set -euo pipefail
@@ -61,6 +62,14 @@ fi
 
 # Codex has no imports: its global AGENTS.md is the principles file itself.
 link "$REPO/PRINCIPLES.md" "$HOME/.codex/AGENTS.md" codex
+
+# OpenCode, Antigravity and Muse, where installed: the same link as their
+# global rules file.
+for dir in .config/opencode .gemini .config/muse; do
+  if [ -d "$HOME/$dir" ]; then
+    link "$REPO/PRINCIPLES.md" "$HOME/$dir/AGENTS.md" "$(basename "$dir")"
+  fi
+done
 
 [ -d "$BACKUP" ] && echo "backup in  $BACKUP (move entries back to restore them)"
 echo "done. Start a new session to load the skills."

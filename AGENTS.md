@@ -9,7 +9,8 @@ saved.
 
 ## Important paths
 
-- `PRINCIPLES.md`: imported into every Claude Code and Codex session.
+- `PRINCIPLES.md`: loaded into every Claude Code, Codex, OpenCode, Antigravity
+  and Muse session.
 - `skills/sf-<name>/SKILL.md`: one folder per skill (`sf-spec`, `sf-council`,
   `sf-build`, `sf-ship`, `sf-pr`, `sf-release`, `sf-analyze`,
   `sf-usage`, `sf-saas`, `sf-mobile`, `sf-desktop`), each its own command:
