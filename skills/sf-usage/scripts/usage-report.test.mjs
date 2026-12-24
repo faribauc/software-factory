@@ -22,7 +22,15 @@ const perMillion = (input, cacheRead, cacheWrite, output) => ({
   output_cost_per_token: output / 1e6,
 })
 const RATES = join(dir, 'rates.json')
-writeFileSync(RATES, JSON.stringify({ fetchedAtMs: NOW, document: { 'model-a': perMillion(1, 0.1, 1.25, 5), 'model-b': perMillion(2, 0.2, 0, 10) } }))
+writeFileSync(RATES, JSON.stringify({ fetchedAtMs: NOW, document: {
+  'model-a': perMillion(1, 0.1, 1.25, 5),
+  'model-b': perMillion(2, 0.2, 0, 10),
+  // Listed only under a prefix: the makers' own, and a reseller's.
+  'meta/model-d': perMillion(3, 0.3, 0, 15),
+  'gemini/model-d': perMillion(4, 0.4, 0, 20),
+  'reseller/model-d': perMillion(9, 0.9, 0, 45),
+  'reseller/model-e': perMillion(9, 0.9, 0, 45),
+} }))
 
 // Recorded the way T3 Code does: input includes both cache classes.
 const usage = (uncached, cached, cacheWrite, output, status = 'complete') => ({
@@ -155,6 +163,27 @@ test('a run with no known usage shows unknown, never zero', () => {
     ['unknown', 'unknown', 'unknown', 'unknown', 'unknown, 0 of 1 run'],
     ['unverified', 'unverified', 'unverified', 'unverified', 'unknown, 0 of 1 run']])
   assert.match(stdout, /^Total: 2 runs, unknown, covering 0 of 2 runs\.$/m)
+})
+
+test("a model with no bare rate is priced under its provider's maker prefix only", () => {
+  const run = (id, provider, model) => ({ id, project: 'alpha', runs: [{ id: `run-${id}`, provider, model, min: 1, turns: [usage(1_000_000, 0, 0, 0)] }] })
+  const estimates = (name, ...threads) => report(build(name, threads))
+  assert.equal(estimates('muse.sqlite', run('m', 'muse', 'model-d')).rows[0][11], '$3.00, 1 of 1 run')
+  assert.equal(estimates('antigravity.sqlite', run('g', 'antigravity', 'model-d')).rows[0][11], '$4.00, 1 of 1 run')
+  const { stdout, rows } = estimates('reseller.sqlite', run('r', 'muse', 'model-e'), run('o', 'opencode', 'model-d'))
+  assert.deepEqual(rows.map(r => [r[0], r[11]]), [['model-d', 'unknown, 0 of 1 run'], ['model-e', 'unknown, 0 of 1 run']])
+  assert.match(stdout, /no rate in the local price list: model-d, model-e\.$/m)
+})
+
+test("a turn's model with the run's effort appended is the selected model, and no other suffix is", () => {
+  const thread = (id, effort, named) => ({ id, project: 'alpha', runs: [{ id: `run-${id}`, provider: 'antigravity', model: 'model-d', effort, min: 1,
+    turns: [{ ...usage(1_000_000, 0, 0, 0), ...named && { models: [named] } }] }] })
+  const { rows } = report(build('suffix.sqlite', [
+    thread('s1', 'high', 'model-d-high'), thread('s2', 'high'), thread('s3', 'high', 'model-d-low'), thread('s4', undefined, 'model-d-high')]))
+  assert.deepEqual(rows.map(r => [r[0], r[2], r[11]]), [
+    ['model-d', '2', '$8.00, 2 of 2 runs'],
+    ['model-d-high', '1', 'unknown, 0 of 1 run'],
+    ['model-d-low', '1', 'unknown, 0 of 1 run']])
 })
 
 test('a project that matches nothing fails, and its text never runs as SQL', () => {

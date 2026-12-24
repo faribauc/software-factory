@@ -9,6 +9,9 @@ import { parseArgs } from 'node:util'
 const DAYS = 30
 // Providers whose usage was checked: ../references/t3-records.md says how.
 const VERIFIED = new Set(['antigravity', 'claudeAgent', 'codex', 'muse', 'opencode'])
+// The price list has these providers' models only under their maker's prefix.
+// The same model under another prefix is a reseller's, at its own price.
+const MAKERS = { antigravity: 'gemini', muse: 'meta' }
 const ROLES = { implementation: 'builder', review: 'reviewer' }
 const EFFORT_OPTIONS = ['effort', 'reasoningEffort', 'thought_level', 'variant']
 // Token classes, in table order, and each one's rate in the price list.
@@ -116,6 +119,11 @@ function tokensOf(usage) {
   return [Math.max(0, inputTokens - cachedInputTokens - cacheCreationTokens), cachedInputTokens, cacheCreationTokens, outputTokens]
 }
 
+/** The model a turn names. Some providers append the run's effort to the selected model: that is still the selection. */
+const turnModel = (named, run) => named === `${run.model}-${run.effort}` ? run.model : named
+
+const rateOf = (rates, provider, model) => rates?.[model] ?? rates?.[`${MAKERS[provider]}/${model}`]
+
 /** Dollars, or null when a class that was used has no rate. */
 function price(tokens, rate) {
   let cost = 0
@@ -133,7 +141,7 @@ function summarize(runs, rates) {
   const chains = new Map()
   const unpriced = new Set()
   for (const r of runs) {
-    const named = [...new Set(r.usage.flatMap(u => u?.models ?? []))]
+    const named = [...new Set(r.usage.flatMap(u => u?.models ?? []).map(m => turnModel(m, r)))]
     const model = named.join(' + ') || r.model || 'unknown' // several models: no split is recorded, so no rate
     const key = JSON.stringify([model, r.role])
     if (!rows.has(key)) rows.set(key, { model, role: r.role, chains: [], retries: 0, ms: 0, open: false, tokens: null, cost: null })
@@ -148,7 +156,8 @@ function summarize(runs, rates) {
     row.retries += r.retries
     row.ms += r.ms ?? 0
     row.open ||= r.ms === null
-    if (!rates?.[model]) unpriced.add(model)
+    const rate = rateOf(rates, r.provider, model)
+    if (!rate) unpriced.add(model)
 
     const counted = r.usage.map(tokensOf)
     const known = counted.filter(t => t !== null)
@@ -161,7 +170,7 @@ function summarize(runs, rates) {
     chain.usage = true
     const tokens = CLASSES.map((_, i) => known.reduce((n, t) => n + t[i], 0))
     row.tokens = tokens.map((n, i) => n + (row.tokens?.[i] ?? 0))
-    const cost = price(tokens, rates?.[model])
+    const cost = price(tokens, rate)
     if (cost === null) {
       unpriced.add(model)
       chain.unpriced = true

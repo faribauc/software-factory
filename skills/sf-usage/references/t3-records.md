@@ -72,5 +72,15 @@ script.
 
 It uses each model's four base rates. Higher rates for long contexts, one-hour
 cache writes and priority tiers, also in the price list, aren't applied, and
-neither are batch discounts. A model id must match the list exactly: a routed
-or effort-suffixed id often has no entry.
+neither are batch discounts. A model id must match an entry exactly, so a
+routed id often has none. Two cases are handled in the script:
+
+- **Maker prefix.** The list has the models of `muse` only as `meta/<model id>`
+  and those of `antigravity` only as `gemini/<model id>`. When there is no bare
+  entry, the script tries that one prefix (`MAKERS`). The same model under any
+  other prefix is a reseller's, sometimes at another price, and is never used.
+- **Effort suffix.** `antigravity` turns name the model as
+  `<selected model>-<effort>`. When that is exactly the run's selection and
+  recorded effort, the run counts under the selected model. Any other
+  difference stays as recorded, so a suffixed turn whose run recorded no effort
+  keeps its own row, with no rate.
