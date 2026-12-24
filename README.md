@@ -163,5 +163,5 @@ from:
   build the least that works, and leave a note where you cut a corner.
 
 Built on [T3 Code](https://github.com/pingdotgg/t3code), which runs the agents
-and provides the delegation, worktree and PR-watching tools the skills use.
+and provides the delegation, worktree, PR and CI tools the skills use.
 The skills install with [`npx skills`](https://github.com/vercel-labs/skills).

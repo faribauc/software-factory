@@ -12,7 +12,8 @@ Merging belongs to the `sf-ship` skill or an explicit request from the user.
 ## File
 
 1. Check whether the branch already has a PR (`gh pr view`). Update it rather
-   than opening a second one.
+   than opening a second one. In T3 Code, `pull_request_read` without a number
+   shows the branch's PR.
 2. Read the full diff against the base (`git diff origin/<base>...HEAD`) and
    make sure it holds only what the goal needs.
 3. **Title:** follow the repo's convention (read recent merged PRs). Say what
@@ -26,24 +27,36 @@ Merging belongs to the `sf-ship` skill or an explicit request from the user.
 5. Check the title and description for secrets and private details.
 6. Open it ready for review, not as a draft, so review bots run.
 
+   In T3 Code: `pull_request_create` pushes the branch, opens the PR and links
+   it to the calling thread; never pass `draft: true`. If a PR was already open
+   (found in step 1 or returned by `pull_request_create`), bring the title and
+   description up to date with `pull_request_update`. If you opened the PR with
+   `gh`, link it with `link_pull_request`. Later pushes stay `git push`, with a
+   lease after a rebase, as **Keep it current** says.
+
 ## Watch
 
 - **In T3 Code:** handle what is already there (failed checks, open comments),
-  then call `watch_pull_request` and end your turn. T3 wakes you on failed or
-  passing checks, new comments and reviews, and conflicts. A wake is news, not
-  permission to merge. Only the thread that owns the PR watches it: a delegated
-  child never does. Call `unwatch_pull_request` before you hand off, stop, or
-  ask the user something.
+  read as in **Respond to reviews**, then call `watch_pull_request` and end your
+  turn. T3 wakes you on failed or passing checks, new comments and reviews, and
+  conflicts. A wake is news, not permission to merge. The watch lasts across
+  pushes: don't start it again after a wake or a push, only after an unwatch.
+  Only the thread that owns the PR watches it: a delegated child never does.
+  Call `unwatch_pull_request` before you hand off, stop, or ask the user
+  something.
 - **Elsewhere:** `gh pr checks <n> --watch --required`, then re-read comments
   with `gh pr view <n> --comments`. Never write a polling loop.
 - If nothing needs action, end your turn silently. Never post "still waiting".
 
 ## Respond to reviews
 
-- Act only on checks and comments newer than the latest push.
+- Act only on checks and comments newer than the latest push. In T3 Code,
+  `pull_request_read`, asked for its checks, threads and comments, gives the
+  details; a bare call leaves them out.
 - Verify every finding, human or bot, against the code before changing
   anything. Fix real bugs in the intended case. Tell real failures from
-  infrastructure flakes, and rerun a flake once before investigating it.
+  infrastructure flakes, and rerun a flake once before investigating it. In T3
+  Code, `ci_logs` reads a failed check's log and `ci_rerun` does that one rerun.
 - Decline the rest with a written reason and resolve the thread: tests the
   change doesn't need, guards for cases that don't matter, extra compatibility,
   small performance costs. List them as follow-ups. Prefer the fix that deletes
@@ -67,12 +80,19 @@ check or reproduction behind it, and keep facts apart from judgment. Check it
 for secrets before posting, and confirm GitHub returned its URL before you
 resolve a thread.
 
+In T3 Code, `pull_request_respond` replies to a review thread, comments on the
+PR and resolves a thread. Reply first, confirm the reply was posted, then
+resolve in a second call.
+
 ## Keep it current
 
 Before calling a PR ready, `git fetch` and check `mergeStateStatus`. When it is
 `BEHIND` or `DIRTY`, rebase onto the latest base, rerun the checks, and push
 with `git push --force-with-lease=<branch>:<sha you last saw>`. Never force-push
 without a lease, and never force-push a branch that isn't this task's.
+
+In T3 Code, `pull_request_read` gives `mergeability` and `behindBy`, the number
+of commits the branch is behind its base, for this check.
 
 If another PR makes this one obsolete, stop and tell the user. Don't close it
 without permission.
