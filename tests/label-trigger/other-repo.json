@@ -1,0 +1,30 @@
+{
+  "action": "labeled",
+  "issue": {
+    "number": 4242,
+    "title": "Add CSV export",
+    "body": "Export the table as CSV.",
+    "state": "open",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "factory"
+      }
+    ],
+    "user": {
+      "login": "example-user"
+    }
+  },
+  "label": {
+    "name": "factory",
+    "description": ""
+  },
+  "repository": {
+    "full_name": "example/other"
+  },
+  "sender": {
+    "login": "example-user"
+  }
+}

@@ -144,6 +144,17 @@ approve.
 Issue labels: `factory` (accepted), `factory:needs-info`, `factory:needs-human`.
 The skills create them in a repo when missing.
 
+## Start builds from the label
+
+Optional, and T3 Code only. In a repository you set up for it, adding the
+`factory` label to an issue starts `/sf-build` for it, through a signed webhook
+that T3 Code receives. Off by default: everywhere else you start builds
+yourself. The label approves nothing: the run stops unless the issue is open,
+isn't already being built and has a trusted spec with a Definition of done, and
+it never merges.
+[`label-trigger.md`](skills/sf-build/references/label-trigger.md) says how to
+enable, pause and remove it.
+
 ## Credits
 
 The skills and principles are written from scratch. The ideas behind them come

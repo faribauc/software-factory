@@ -24,6 +24,11 @@ saved.
   `skills/sf-<name>/references/`, linked from its `SKILL.md`, and scripts in
   `skills/sf-<name>/scripts/`.
 - `install`: links skills and principles; backs up whatever it replaces.
+- `tests/label-trigger/`: fixtures for the optional label trigger
+  (`skills/sf-build/references/label-trigger.md`): `send` posts a signed payload
+  fixture (`*.json`) to a webhook URL, and each file in `cases/` stands in for
+  the GitHub reads a label-started run makes, with the verdict it should reach
+  in `expect`.
 
 ## Conventions
 
@@ -40,8 +45,19 @@ saved.
 Skills need no packages. Only the `sf-usage` script needs Node, 22.13 or later.
 
 ```bash
-bash -n install
+bash -n install && bash -n tests/label-trigger/send
+find tests/label-trigger -name '*.json' -exec jq empty {} +
 node --test skills/sf-usage/   # after changing sf-usage
+```
+
+The label trigger's fixtures need `jq`, `curl` and `openssl`. After changing its
+settings, prompt or checks:
+
+```bash
+# Post one fixture to a throwaway T3 webhook task; only `valid` starts a run.
+tests/label-trigger/send valid <webhook URL> example/pilot 4242 [A|B|C|<delivery id>]
+# A case without its answer, for a fresh agent to judge.
+jq 'del(.expect)' tests/label-trigger/cases/eligible.json
 ```
 
 After adding or renaming a skill folder, run `./install` again; an edit applies

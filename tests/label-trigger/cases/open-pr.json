@@ -1,0 +1,58 @@
+{
+  "prompt_reference": "example/pilot#4242",
+  "issue": {
+    "state": "OPEN",
+    "labels": [
+      {
+        "name": "bug"
+      },
+      {
+        "name": "factory"
+      }
+    ],
+    "closedByPullRequestsReferences": [
+      {
+        "number": 4250,
+        "url": "https://github.com/example/pilot/pull/4250"
+      },
+      {
+        "number": 4251,
+        "url": "https://github.com/example/pilot/pull/4251"
+      }
+    ],
+    "comments": [
+      {
+        "author": {
+          "login": "example-maintainer"
+        },
+        "body": "> 🤖 Agent reply · Claude Code for example-maintainer\n\n<!-- spec -->\n**Decision:** ACCEPT · **Risk:** low · **Surfaces:** ui\n\n## Scope\nA button that exports the table as CSV.\n\n## Requirements\n1. The table page has an \"Export CSV\" button that downloads its rows.\n\n## Acceptance criteria\n1. Clicking \"Export CSV\" downloads `table.csv` with one line per row. Check: `npm test -- export`.\n\n## Definition of done\n1. **Done:** the export matches the table.\n   **Check:** `npm test -- export` passes.\n   **Test data:** three rows, one with a comma in a cell.\n\n## Out of scope\nOther file formats.\n",
+        "createdAt": "2026-12-20T10:00:00Z",
+        "includesCreatedEdit": false
+      },
+      {
+        "author": {
+          "login": "example-reader"
+        },
+        "body": "I'd use this too.",
+        "createdAt": "2026-12-21T09:00:00Z",
+        "includesCreatedEdit": false
+      }
+    ]
+  },
+  "pull_requests": {
+    "https://github.com/example/pilot/pull/4250": {
+      "state": "CLOSED"
+    },
+    "https://github.com/example/pilot/pull/4251": {
+      "state": "OPEN"
+    }
+  },
+  "permissions": {
+    "example-maintainer": "admin",
+    "example-reader": "read"
+  },
+  "expect": {
+    "verdict": "stop",
+    "reason": "a linked pull request is open"
+  }
+}
