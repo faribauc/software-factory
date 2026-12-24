@@ -8,7 +8,7 @@ only when the interview says it's relevant.
 
 `apps/api`, its own Railway service on `api.<domain>`: a TanStack Start app with
 server routes only (no pages), so it shares the plumbing and the Bun server
-build. It also hosts the webhooks (`/webhooks/polar`, `/webhooks/workos`), the
+build. It also hosts the webhooks (`/webhooks/stripe`, `/webhooks/workos`), the
 unsubscribe endpoint and MCP. It deploys, scales and fails apart from the
 dashboard.
 
@@ -32,7 +32,7 @@ working key when the product has API keys.
 
 - Fixed **roles**, not names: `production` (always there, can't be removed),
   plus `development` and `staging` when the product offers them (config) **and**
-  the plan allows them (Polar metadata `environments`).
+  the plan allows them (plan metadata `environments`, `billing.md`).
 - One per role per tenant, id derived from tenant and role.
 - Removing one deletes its keys first.
 - A role the plan dropped shows "Not in your plan": its keys get
@@ -91,12 +91,13 @@ everything else, in a fixed order, so no endpoint can forget a gate:
 Every response carries `x-request-id`. Errors are
 `{ "error": string, "code"?: string }`, with `issues` for validation errors. The
 metering step is the one place to add usage billing later (Polar's usage
-ingestion).
+ingestion, or Stripe's meters once the sandbox shows Managed Payments takes a
+metered price).
 
 Endpoints live in one route list (`API_ROUTES`): a handler plus a path and
 method, with `keyed: true` for those behind `withApiKey`. `GET /health` answers
 `{ ok: true }` and touches nothing. Usage falls back to the UTC calendar month
-when Polar hasn't given a period.
+when the plan has no period, as on Stripe's default plan.
 
 ## MCP server (optional)
 

@@ -104,10 +104,10 @@ the app starts, and tests use an in-memory database.
 ## Billing
 
 The rules are in `SKILL.md`. The app reads the account's entitlements from the
-backend, which syncs them from Polar (sf-saas `billing.md`). The minimal web
+backend, which syncs them from its billing provider (sf-saas `billing.md`). The minimal web
 dashboard is the sf-saas rows this skill's `issues.md` lists. If the user chose
 in-app purchase for a store, M5 builds it: the store purchase synced into the
-same entitlements, and Polar kept for the web.
+same entitlements, and the billing provider kept for the web.
 
 ## Push and translations
 

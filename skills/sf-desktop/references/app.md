@@ -176,7 +176,7 @@ registered in the Rust core.
 
 ## Billing
 
-Polar on the web dashboard. An in-app purchase the user chose for the Mac App
+The backend's provider on the web dashboard. An in-app purchase the user chose for the Mac App
 Store is built in D2 or D4 and synced into the same entitlements (sf-saas
 `billing.md`), as `sf-mobile`'s M5 does. In a directly distributed app, the
 upgrade button the user approved opens the web dashboard's `/billing` in the

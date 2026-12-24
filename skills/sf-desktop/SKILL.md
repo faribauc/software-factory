@@ -99,7 +99,7 @@ changes:
 - **Secrets never ship in the app.** Everything in it is public. The user's
   tokens are stored in the OS keychain, never in plain files or
   `localStorage`.
-- **Billing is Polar on the web.** A directly distributed app may open the web
+- **Billing runs on the web** (sf-saas `billing.md`). A directly distributed app may open the web
   dashboard's `/billing` page in the browser. A build for the Mac App Store
   follows the `sf-mobile` skill's billing rules, since Apple's rules apply there
   too: no prices or upgrade controls in it, including in a hosted window,

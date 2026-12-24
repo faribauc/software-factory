@@ -51,7 +51,7 @@ structural, not a convention. The kit is built before the first feature.
 | `mockHttp(...handlers)` | An MSW server for the file; unhandled requests fail |
 | `seedAccount(db, options)` | A tenant with its subscription, and for API products environments and a working key (plaintext returned) |
 | `recordingAnalytics()` | Records captures for assertions |
-| `createFakePolar()` | A stateful fake of Polar: products, customers, subscriptions, checkouts, sessions, orders; signed webhook payloads; forced failures |
+| `createFakeStripe()` | A stateful fake of Stripe: products and prices, customers, Checkout Sessions, subscriptions, Customer Portal sessions, invoices; signed webhook events; forced failures. `createFakePolar()` in its place with Polar |
 | `createFakeWorkOS()` | A stateful fake: AuthKit (authorize, code and refresh exchange, RS256 JWKS, logout), organizations, users, memberships; `loginAs(email)` |
 | `createFakeResend()` | Records sent emails |
 | `serveHandlers(handlers, port)` | Serves MSW handlers over real HTTP, for apps running in another process |
@@ -64,7 +64,7 @@ tests.
 
 `e2e/playwright.config.ts` starts its own processes on ports from 4300:
 
-1. A mock server for the providers (auth and Polar on their own ports),
+1. A mock server for the providers (auth and billing on their own ports),
    steered by `/__test/reset`, `/__test/login`, `/__test/make-admin` and
    `/__test/state`.
 2. A fresh libSQL file database, migrated.

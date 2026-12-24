@@ -36,7 +36,8 @@ Read the one you need when you need it.
 | [docs-system.md](references/docs-system.md) | `AGENTS.md`, `PRODUCT.md`, `CONTEXT.md`, area docs, `docs:check`, the setup checklist |
 | [auth.md](references/auth.md) | WorkOS or Clerk, tenancy, the tenant boundary, operator access, terms gate |
 | [data.md](references/data.md) | Turso with Drizzle, migrations, entities, concurrency, purge |
-| [billing.md](references/billing.md) | Polar: plans in metadata, provisioning, webhook sync, entitlements |
+| [billing.md](references/billing.md) | Stripe Managed Payments: plans in metadata, provisioning, webhook sync, entitlements |
+| [billing-polar.md](references/billing-polar.md) | What changes when the interview picked Polar for billing |
 | [api.md](references/api.md) | API keys, the request pipeline, metering, environments, MCP, SDK |
 | [apps.md](references/apps.md) | Dashboard, admin, marketing site, customer docs, translations |
 | [native-clients.md](references/native-clients.md) | The routes the product's own mobile and desktop apps call, with session tokens |
@@ -80,8 +81,8 @@ first.
 - **The user's stack is the default.** Don't ask about a default the answers so
   far don't put in doubt. Do challenge it, out loud, when they do.
 - **Derived decisions aren't questions.** A public API with API keys means
-  WorkOS; otherwise Clerk. Billing is always Polar. Say what was derived and
-  why.
+  WorkOS; otherwise Clerk. Billing is Stripe Managed Payments unless a reason
+  in `interview.md` picks Polar. Say what was derived and why.
 - **Product and business decisions are always asked**, never defaulted:
   pricing and plan limits, who the users are, legal copy, which paid providers
   to sign up for, the GitHub owner, the domain.
@@ -99,8 +100,9 @@ uncommitted until the user approves:
   one line each: *chose X over Y because Z*, covering every row of the
   interview table, including the defaults kept. The Region line also says
   where data lives: the apps and the database in that region, PostHog and
-  Sentry in the EU (`observability.md`), and the auth provider, Polar and
-  Resend, which are US-based companies whatever the region, so nobody reads
+  Sentry in the EU (`observability.md`), and the auth provider, the billing
+  provider and Resend, which are US-based companies whatever the region, so
+  nobody reads
   "EU hosting" as all data staying in the EU.
 - `docs/roadmap.md`: what was left out on purpose and where it would go.
 - The issue plan: the issues from `issues.md` this product gets, in order.
@@ -169,7 +171,8 @@ Each reference has its own area's rules. These hold everywhere:
   every call. Another tenant's id answers 404, not 403.
 - **Our database is the source of truth.** Providers are synced into it; gates
   on the hot path read only it.
-- **No plan or tier names in code.** Limits come from Polar metadata.
+- **No plan or tier names in code.** Limits come from the billing provider's
+  product metadata.
 - **Secrets never live in code, client bundles or committed files.** Only public
   identifiers reach the browser (`VITE_*`).
 - **Every browser input is validated on the server**, where it's received.
