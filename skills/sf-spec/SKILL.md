@@ -8,8 +8,8 @@ description: Turn a GitHub issue or a feature request into an accepted, scoped s
 Decide whether the work is worth doing and at what size, then write down what
 it must do, as testable acceptance criteria, and what "done" means, as a
 Definition of done with a test for each item that the user confirms. GitHub
-holds the result: the decision and the spec live on the issue, so the
-dashboard, the builder and the reviewers all read the same thing.
+holds the result: the decision and the spec live on the issue, so the builder
+and the reviewers read the same thing.
 
 ## 1. Get an issue
 

@@ -3,8 +3,8 @@
 # software-factory
 
 My agent workflow for Claude Code and Codex, run from T3 Code: a few skills
-that take work from a GitHub issue to a reviewed, merged pull request, a set of
-always-on principles, and a local dashboard of every T3 project.
+that take work from a GitHub issue to a reviewed, merged pull request, and a set
+of always-on principles.
 
 ## Install
 
@@ -36,6 +36,11 @@ adding or renaming a skill. Use one way or the other, not both.
 T3 Code caches each provider's commands. After installing, or adding or
 renaming a skill, refresh the providers in T3's settings (or restart T3) before
 the new commands show up in its `/` menu.
+
+The `sf-dashboard` skill has been retired. From a checkout, run `./install`
+again: it moves the old links to the backup. If you installed with `npx skills`,
+run `npx skills remove -g sf-dashboard`. Then refresh the providers in T3's
+settings, or restart T3.
 
 ## The flow
 
@@ -104,7 +109,6 @@ sequenceDiagram
 | [`sf-pr`](skills/sf-pr/SKILL.md) | File, watch and update PRs, post comments, revive old PRs, take over unfinished work. |
 | [`sf-release`](skills/sf-release/SKILL.md) | `/sf-release`: pick each package's SemVer bump from its changes, confirm the plan, then version, tag, publish and check it the way the repo already does. |
 | [`sf-analyze`](skills/sf-analyze/SKILL.md) | `/sf-analyze [path or question]`: a read-only look for duplication, dead code, structure, performance, and gaps in tests and types, checked against the code and ranked, with the first PRs to make. |
-| [`sf-dashboard`](skills/sf-dashboard/SKILL.md) | Start the local dashboard. |
 | [`sf-saas`](skills/sf-saas/SKILL.md) | `/sf-saas`: interview you about a SaaS product, then create its repository and file its foundation issues. |
 | [`sf-mobile`](skills/sf-mobile/SKILL.md) | `/sf-mobile`: the same for an Expo mobile app, on its own or added to a product. Paid apps bill on the web. |
 | [`sf-desktop`](skills/sf-desktop/SKILL.md) | `/sf-desktop`: the same for an Electron or Tauri desktop app, on its own or added to a product. |
@@ -116,16 +120,6 @@ approve.
 Issue labels: `factory` (accepted), `factory:needs-info`, `factory:needs-human`.
 The skills create them in a repo when missing.
 
-## Dashboard
-
-```bash
-cd dashboard && bun install && bun run start   # needs bun and Node 22.13+; http://127.0.0.1:7420
-```
-
-Every T3 Code project on one page: threads that need you, are running or
-finished, open PRs with their checks, issues, and recent merges. It reads T3's
-database read-only and GitHub through `gh`.
-
 ## Credits
 
 The skills and principles are written from scratch. The ideas behind them come
@@ -136,8 +130,8 @@ from:
   and its source, versions [one](https://github.com/zazencodes/zazencodes-season-3/tree/main/src/software-factory-claude-code)
   and [two](https://github.com/zazencodes/zazencodes-season-3/tree/main/src/software-factory-claude-code-v2):
   the factory itself, issue intake, specs with acceptance criteria, review
-  lenses for security, UX and UI, a quality gate before review, the list of
-  changes a human must approve, and a local dashboard.
+  lenses for security, UX and UI, a quality gate before review, and the list of
+  changes a human must approve.
 - **Theo Browne's [tstack](https://github.com/t3dotgg/tstack)**: a council of
   models from different providers, bounded review rounds, proof before merging,
   watching PRs from T3 Code, and reviving or taking over stale work.
@@ -147,6 +141,3 @@ from:
 Built on [T3 Code](https://github.com/pingdotgg/t3code), which runs the agents
 and provides the delegation, worktree and PR-watching tools the skills use.
 The skills install with [`npx skills`](https://github.com/vercel-labs/skills).
-The dashboard uses [TanStack Start](https://tanstack.com/start),
-[Bun](https://bun.sh), [Tailwind CSS](https://tailwindcss.com) and
-[shadcn/ui](https://ui.shadcn.com).
