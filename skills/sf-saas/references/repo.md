@@ -2,8 +2,8 @@
 
 ## Layout
 
-Always a monorepo on Bun workspaces, even with one app, so a second app needs
-no restructure. Create only the folders the product's modules need.
+Always a monorepo on Bun workspaces, even with one app. Create only the folders
+the product's modules need.
 
 ```
 apps/
@@ -41,13 +41,11 @@ AGENTS.md  CLAUDE.md (links to AGENTS.md)  PRODUCT.md  CONTEXT.md  README.md  .e
 - Package scope `@<slug>/*`. Packages are TypeScript sources, not built or
   published: `bunfig.toml` sets `linker = "hoisted"` and
   `linkWorkspacePackages = false`. The SDK is never a workspace.
-- Tasks run across workspaces with `vp run` (`-r` for every package in
-  dependency order, `--filter` for some), cached locally. No Turborepo.
-- Apps import workspace packages, so each app is built and deployed from the
-  repo root with one `bun.lock`, never as its own folder with its own install.
-  An app's own scripts (its Railway build, a job run by hand) run with
-  `bun run --filter` (`deploy-railway.md`); `vp run` stays the runner for
-  workspace tasks.
+- Workspace tasks run with `vp run` (`-r` for every package in dependency
+  order, `--filter` for some), cached locally. No Turborepo.
+- Each app is built and deployed from the repo root with one `bun.lock`, never
+  as its own folder with its own install. An app's own scripts (its Railway
+  build, a job run by hand) run with `bun run --filter` (`deploy-railway.md`).
 
 ## Tooling
 
@@ -58,15 +56,21 @@ AGENTS.md  CLAUDE.md (links to AGENTS.md)  PRODUCT.md  CONTEXT.md  README.md  .e
 | TanStack Start | Every web app: Vite, file routes, server functions; Nitro's `bun` preset for servers |
 | Tailwind v4, shadcn/ui | Styling and primitives, added with the shadcn CLI into `packages/ui` |
 | TypeScript | `strict`, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, bundler resolution; shared configs in `typescript-config`. Type checks run through Vite+'s TypeScript Go toolchain |
+| Drizzle | Schema, queries and migrations (`data.md`) |
+| Playwright + axe | End to end and accessibility (`testing.md`) |
+| Storybook | The design system's catalogue (`ui.md`) |
+
+Hold back a major version when the tooling isn't ready, with a Dependabot
+ignore and a line in `docs/testing.md` saying why.
 
 ### Vite+ setup
 
 - `bun add -D vite-plus oxlint-tsgolint` at the root. Each app's
   `vite.config.ts` imports `defineConfig` from `vite-plus`; never a separate
   `vitest.config.ts`.
-- **TanStack Start needs one copy of Vite.** Two copies break an `instanceof`
-  check and the app answers 404 (TanStack Start issue #1391). Alias Vite to Vite+'s core and pin
-  Vitest in the root `package.json`:
+- **TanStack Start needs one copy of Vite.** Two break an `instanceof` check
+  and the app answers 404 (TanStack Start issue #1391). Alias Vite to Vite+'s
+  core and pin Vitest in the root `package.json`:
 
   ```json
   "overrides": {
@@ -82,7 +86,7 @@ AGENTS.md  CLAUDE.md (links to AGENTS.md)  PRODUCT.md  CONTEXT.md  README.md  .e
   `lint.overrides` with globs relative to the root (the design-system rule in
   `ui.md`). Apps' own `vite.config.ts` hold only Vite, framework and `test`
   settings.
-- `lint`: the `typescript`, `react`, `jsx-a11y` and `import` plugins,
+- `lint`: the `typescript`, `react`, `jsx-a11y` and `import` plugins, and
   `options: { typeAware: true, typeCheck: true }` (type-aware rules such as
   `typescript/no-floating-promises`, and the type check itself, need both).
   ESLint plugins through `jsPlugins` (`react-hooks`, `playwright`,
@@ -91,12 +95,6 @@ AGENTS.md  CLAUDE.md (links to AGENTS.md)  PRODUCT.md  CONTEXT.md  README.md  .e
 - `fmt`: `sortImports` and `sortTailwindcss` on; ignore generated files (route
   trees, generated docs content, translations).
 - `staged: { "*": "vp check --fix" }`, run by the pre-commit hook.
-| Drizzle | Schema, queries and migrations (`data.md`) |
-| Playwright + axe | End to end and accessibility (`testing.md`) |
-| Storybook | The design system's catalogue (`ui.md`) |
-
-Hold back a major version when the tooling isn't ready, with a Dependabot
-ignore and a line in `docs/testing.md` saying why.
 
 ## Scripts
 
@@ -112,16 +110,16 @@ ignore and a line in `docs/testing.md` saying why.
 | `storybook` | Storybook on 6006 |
 
 `prepare` runs `vp hooks enable`: the pre-commit hook runs `vp staged`, the
-pre-push hook runs `verify`. The end-to-end suite
-uses ports from 4300 so it never collides with the dev servers.
+pre-push hook runs `verify`. The end-to-end suite uses ports from 4300, clear
+of the dev servers.
 
 ## CI
 
 `.github/workflows/ci.yml`, on `pull_request` and on `push` to `main`:
 
 - `permissions: contents: read`; actions on current majors; Bun pinned to the
-  `packageManager` version and Node for Vite+; checkout with `submodules: true` once the SDK is a
-  submodule; `bun install --frozen-lockfile`; `verify`.
+  `packageManager` version and Node for Vite+; checkout with `submodules: true`
+  once the SDK is a submodule; `bun install --frozen-lockfile`; `verify`.
 - Separate jobs for the Storybook build, end to end (upload the Playwright
   report on failure) and actionlint.
 - Concurrency: a newer push to a PR cancels its older run, but **every push to
@@ -141,9 +139,9 @@ uses ports from 4300 so it never collides with the dev servers.
 
 ## Product config (`packages/config`)
 
-One module with the product's identity and product-level settings. Everything
-that would otherwise repeat is derived from it. It ships to browsers, so it
-holds no secrets.
+One module with the product's identity and product-level settings; everything
+that would otherwise repeat is derived from it. It ships to browsers: no
+secrets, and no tier names.
 
 | Export | Holds |
 | --- | --- |
@@ -156,26 +154,24 @@ holds no secrets.
 | `LEGAL` | Terms and privacy versions; each page's effective and last-updated dates |
 | Limits | API rate limits, body cap, analytics host |
 
-Rules: derive, don't repeat; no secrets; no tier names. Test the derivations:
-key prefixes per role, hosts, retention days ascending with the purge last.
+Test the derivations: key prefixes per role, hosts, retention days ascending
+with the purge last.
 
 ## Env files and secrets
 
-This is the default. When the user picked Varlock in the interview,
-`env-varlock.md` replaces the `.env.example` and `.env.local` bullets, and
-`packages/env` reads only the environment and keeps no list of its own. The
-rest still holds.
+The default. With Varlock, `env-varlock.md` replaces the `.env.example` and
+`.env.local` bullets, and `packages/env` reads only the environment and keeps
+no list of its own. The rest still holds.
 
 - `.env.example`, committed: every variable, grouped by setup step, with where
   to get it and how to generate it (`openssl rand -base64 32`).
 - `.env.local` at the root for development, never committed (`.env*` ignored
-  except the example). Apps may have their own `.env.local`, which wins for the
-  keys it sets.
+  except the example). An app's own `.env.local` wins for the keys it sets.
 - `packages/env` reads and merges them (the shell wins), and lists the secret
   keys in one array, so adding a secret is one line. In production the values
   are Railway variables.
 - Only `VITE_*` values reach browsers, and only public identifiers go there
   (Sentry DSN, PostHog key, Clerk publishable key).
 - Builds fail closed when a value they bake into production is blank.
-- Tests pin the database and blank every provider key in the shared test setup file, so
-  a developer's `.env.local` can never reach a real service.
+- The shared test setup file pins the database and blanks every provider key,
+  so a developer's `.env.local` can never reach a real service.

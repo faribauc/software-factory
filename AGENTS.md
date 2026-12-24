@@ -26,7 +26,8 @@ saved.
   `skills/sf-<name>/scripts/`.
 - `install`: links skills and principles; backs up whatever it replaces.
 - `tests/label-trigger/`: fixtures for the optional label trigger
-  (`skills/sf-build/references/label-trigger.md`): `send` posts a signed payload
+  (`skills/sf-build/references/label-trigger.md`, set up as
+  `label-trigger-setup.md` beside it says): `send` posts a signed payload
   fixture (`*.json`) to a webhook URL, and each file in `cases/` stands in for
   the GitHub reads a label-started run makes, with the verdict it should reach
   in `expect`.

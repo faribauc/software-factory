@@ -12,6 +12,8 @@ branch, even if the merge gate passes. The user merges.
 
 In T3 Code: optionally, a repository can be set up so that adding the `factory`
 label to an issue starts this command. It needs T3 Code and is off until someone
-sets it up: see [`references/label-trigger.md`](references/label-trigger.md).
-When the prompt says the label trigger started the run, make that page's checks
-before step 1 of `sf-ship`, and stop if one fails.
+sets it up: see
+[`references/label-trigger-setup.md`](references/label-trigger-setup.md). When
+the prompt says the label trigger started the run, make the checks in
+[`references/label-trigger.md`](references/label-trigger.md) before step 1 of
+`sf-ship`, and stop if one fails.

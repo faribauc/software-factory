@@ -115,9 +115,9 @@ same entitlements, and the billing provider kept for the web.
   them, never at launch. The device's push token is registered with the backend
   for the signed-in user, and removed on sign-out.
 - **Translations:** the app follows the device language, with a setting to
-  override it. With a backend that already translates (sf-saas `apps.md`), the
-  app uses the same language codes and the account's language; the library for
-  React Native is chosen in the issue.
+  override it. With a backend that already translates (sf-saas
+  `translations.md`), the app uses the same language codes and the account's
+  language; the library for React Native is chosen in the issue.
 
 ## Store rules the app is built for
 

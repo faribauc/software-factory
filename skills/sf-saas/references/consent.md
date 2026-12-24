@@ -5,7 +5,7 @@ tools it adds later. Everything a browser app stores or loads gets a category.
 Whatever needs consent waits behind one banner, and a test keeps it that way.
 This covers browser apps. Native apps aren't covered yet; that's a follow-up
 for `sf-mobile` and `sf-desktop`. It is an engineering baseline, not legal
-advice, and the legal copy is the user's (`lifecycle.md`).
+advice, and the legal copy is the user's (`legal.md`).
 
 ## Categories
 
@@ -41,7 +41,7 @@ by exact name or prefix. Each entry has:
 
 A tool's entries land in the same commit as the tool. The privacy page renders
 its cookie table from this list, so the code and the policy can't drift apart.
-The table never shows the raw key name; its columns are in `lifecycle.md`
+The table never shows the raw key name; its columns are in `legal.md`
 ("The privacy policy"). The names stay here for the gate, the cleanup and the
 storage test.
 
@@ -95,7 +95,7 @@ change it learns of this way as on its own: `granted` starts the tools, while
 - It is the `ConsentBanner` pattern from `packages/ui` (`ui.md`). Its one
   sentence says what is measured and recorded, and links to `/privacy`.
 - It follows the product's design language and the direction picked in the
-  design phase (`ui.md`, "Design phase"), like any other part of the app. It's
+  design phase (`design-phase.md`), like any other part of the app. It's
   built from the design system's own components and tokens (`Button`; the
   surface, type and spacing tokens) in light and dark, and its sentence takes
   its voice from the brand personality in `PRODUCT.md`. No stock

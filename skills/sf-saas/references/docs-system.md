@@ -100,7 +100,8 @@ Phases: local tools · Turso (development) · auth provider (development) · Str
 (sandbox) · email (Resend) · observability · ready for local development ·
 Railway · domain · production auth · production database and webhooks · smoke.
 A product keeps only the phases its pieces need. A mobile or desktop app adds
-its own phases after these (the `app.md` of `sf-mobile` or `sf-desktop`).
+its own phases after these (`app.md` in `sf-mobile`, `packaging.md` in
+`sf-desktop`).
 
 The observability phase creates the PostHog project on EU Cloud and the Sentry
 organization with EU data storage (`observability.md`). It also signs each

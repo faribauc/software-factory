@@ -61,7 +61,7 @@ and pushing its release tag is what deploys it.
   production, and image tags can't hold a `+`. Apps stay `private` like
   every workspace package. Internal packages (`ui`, `db`, `env`, `config`, …)
   stay at `0.0.0` and are never tagged. The SDK releases from its own repo
-  (`api.md`).
+  (`sdk.md`).
 - **The first version:**
   - **On AWS from the start:** each app or stack keeps the skeleton's `0.0.0`,
     and its first release bumps from there by its level (`sf-release`).
