@@ -220,7 +220,7 @@ function render({ title, runs }, rates, from, to) {
   table.push(table[0].map(() => '---'))
   for (const row of rows) {
     const { chains } = row
-    const efforts = Object.entries(Object.groupBy(chains, c => c.effort)).map(([effort, c]) => `${effort} ${c.length}`)
+    const efforts = Object.entries(Object.groupBy(chains, c => c.effort)).map(([effort, c]) => `${effort} ${count(c.length)}`)
     const missing = chains.filter(c => !c.usage && !c.unverified).length
     const unverified = chains.filter(c => c.unverified).length
     const lower = lowerBound(chains)
