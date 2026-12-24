@@ -64,6 +64,9 @@ meant, use **build**: merging needs an explicit ship command.
      the goal and the code it touches, and weigh what each model can do and
      the tooling it would have for this project. Tooling you can't confirm
      counts against it.
+   - When `~/.config/software-factory/models.md` exists, pick the model and its
+     effort by the `sf-council` skill's model table rules
+     (`../sf-council/references/model-table.md`), and report what they ask for.
    - After step 3, start one subagent on that model, in your checkout, with
      its reasoning effort set explicitly where the harness allows it. Send
      this brief:
