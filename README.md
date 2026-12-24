@@ -21,6 +21,10 @@ references it uses, and `sf-desktop` together with both `sf-saas` and
 installs only skills: add `PRINCIPLES.md` to your agent's global instructions
 yourself. `npx skills update -g` pulls new versions.
 
+In T3 Code, `sf-usage` runs a script that needs Node 22.13 or later, and no
+packages. Its tests: `node --test skills/sf-usage/`. A skill may keep scripts in
+`skills/sf-<name>/scripts/`.
+
 To work on the skills, install from a checkout instead:
 
 ```bash
@@ -109,6 +113,7 @@ sequenceDiagram
 | [`sf-pr`](skills/sf-pr/SKILL.md) | File, watch and update PRs, post comments, revive old PRs, take over unfinished work. |
 | [`sf-release`](skills/sf-release/SKILL.md) | `/sf-release`: pick each package's SemVer bump from its changes, confirm the plan, then version, tag, publish and check it the way the repo already does. |
 | [`sf-analyze`](skills/sf-analyze/SKILL.md) | `/sf-analyze [path or question]`: a read-only look for duplication, dead code, structure, performance, and gaps in tests and types, checked against the code and ranked, with the first PRs to make. |
+| [`sf-usage`](skills/sf-usage/SKILL.md) | `/sf-usage [project]`: the last 30 days of runs, failures, retries, time, tokens and estimated cost, by model and role, read from T3 Code's local records. |
 | [`sf-saas`](skills/sf-saas/SKILL.md) | `/sf-saas`: interview you about a SaaS product, then create its repository and file its foundation issues. |
 | [`sf-mobile`](skills/sf-mobile/SKILL.md) | `/sf-mobile`: the same for an Expo mobile app, on its own or added to a product. Paid apps bill on the web. |
 | [`sf-desktop`](skills/sf-desktop/SKILL.md) | `/sf-desktop`: the same for an Electron or Tauri desktop app, on its own or added to a product. |
