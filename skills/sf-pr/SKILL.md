@@ -52,7 +52,7 @@ Merging belongs to the `sf-ship` skill or an explicit request from the user.
 
 - Act only on checks and comments newer than the latest push. In T3 Code,
   `pull_request_read`, asked for its checks, threads and comments, gives the
-  details; a bare call gives only counts.
+  details; a bare call leaves them out.
 - Verify every finding, human or bot, against the code before changing
   anything. Fix real bugs in the intended case. Tell real failures from
   infrastructure flakes, and rerun a flake once before investigating it. In T3
