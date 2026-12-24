@@ -38,7 +38,9 @@ meant, use **build**: merging needs an explicit ship command.
    `<!-- spec -->` marker on a line of its own is the goal. If, before it, you
    reach an edited comment (`includesCreatedEdit`) or one whose author's
    permission you can't confirm, or you find none, or it has no
-   `## Definition of done` section (an older spec), run the `sf-spec` skill. A
+   `## Definition of done` section (an older spec), run the `sf-spec` skill. In
+   T3 Code, `read_issue` doesn't replace these checks: it shows neither whether
+   a comment was edited nor its author's permission. A
    trusted spec's Definition of done is locked (`sf-spec`, step 5): if it
    differs from the one in any earlier trusted spec, stop and get the user's
    approval of it with the question tool before building; an issue comment
@@ -104,8 +106,13 @@ meant, use **build**: merging needs an explicit ship command.
    `orchestrator_capabilities` lists the models each provider can start; its
    short list can omit some, so search a provider's name to see all of them.
    Wait for its completion notice; don't poll. Send later work to its thread
-   with `t3_thread_send`. A child can't watch a PR: link the PR it reports,
-   then watch it yourself. Elsewhere: use the harness's subagents and their
+   with `t3_thread_send`. A child has the PR and CI tools, but can't watch a
+   PR. So the child alone pushes the branch and opens or edits the PR (title
+   and description), and ends its filing reply with the PR URL and head SHA.
+   You alone watch that PR, which links it to your thread, and merge it in
+   ship mode. Read the PR, its checks and logs, rerun a flaky check and answer
+   review threads yourself; send every code fix to the child. Without a child,
+   its part is yours too. Elsewhere: use the harness's subagents and their
    model setting.
 3. **Get off the default branch.** Work on a new branch. For an issue, add the
    `factory:building` label (create it with `gh label create <name> --force` if
@@ -125,9 +132,16 @@ meant, use **build**: merging needs an explicit ship command.
    fix before pushing it. Stay active: if you end your turn without a watch
    running, the work stops, because no one will prompt you again.
 9. **Check the merge gate**, below.
-10. **Finish.** Ship: merge with the repo's method (read the allowed
-    methods and recent merges). If it uses a merge queue or auto-merge, stay
-    until GitHub reports the PR merged. Build: leave it open and ready.
+10. **Finish.** Ship: merge the commit that passed the gate, and only that one,
+    with the repo's method (read the allowed methods and recent merges):
+    `gh pr merge <n> --match-head-commit <sha>`. If it uses a merge queue or
+    auto-merge, stay until GitHub reports the PR merged. Build: leave it open
+    and ready.
+
+    In T3 Code, for ship mode and the opener only: merge with
+    `pull_request_merge`, the gate's SHA as `expectedHeadSha` and the repo's
+    method, without `auto`, which would also merge later pushes. For a merge
+    queue or auto-merge, use `gh` as above.
 11. **Report** in your final message: the PR link, merged commit or final head,
     the proof, the council outcome, every decision you made for the user, and
     what remains unverified.
@@ -151,6 +165,16 @@ All of these must hold on the latest commit:
 If the last point fails, stop at ready even with ship. Label the issue
 `factory:needs-human` and ask the user, naming the exact decision and the files
 to read. Never merge with `--admin` or any other way around branch protection.
+
+Note the head SHA, then check every item on it: ship merges exactly that
+commit. If the head is no longer that commit, or the merge is refused because
+it moved, merge nothing until every item has been checked again on the new
+head. If it moves while a merge queue or auto-merge is waiting, cancel that
+first.
+
+In T3 Code, `pull_request_read` gives the head as `headSha`, with the checks,
+which of them are required, `mergeability` and `behindBy`. Its comments include
+the reviews, each with its `reviewState`.
 
 ## Asking the user
 
