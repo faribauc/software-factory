@@ -111,54 +111,8 @@ for Tauri).
 
 ## The two shapes
 
-**Hosted.** The window loads `https://app.<domain>` (the dev server locally).
-
-- The web app detects the desktop bridge and turns on what only the desktop
-  can do, and it works the same without it.
-- When the host can't be reached, the app shows its own offline screen with a
-  retry, never the browser's error page.
-- **Sign-in:** the provider's hosted sign-in loads in the window, and the
-  session cookie stays in the window's persistent storage. With social sign-in
-  (refused in embedded windows), sign in through the system browser, then carry
-  the session into the window with a single-use, short-lived code bound to a
-  verifier the core made. The code returns on `<slug>://`. The core sends code
-  and verifier to a dashboard exchange route in a request body, never a URL,
-  log or the UI, and the route answers with the `HttpOnly; Secure` session
-  cookie, set in the window's session (Electron: the window loads the route
-  with `postData`; Tauri: check the webview's cookie API in the issue, and ask
-  if it can't). Never put a session token in a URL.
-- A Mac App Store build hides prices and upgrade controls in the hosted app
-  (the billing rule in `SKILL.md`).
-
-**Bundled.** The UI ships in the app, built from `packages/ui` screens like the
-web apps (`ui.md`).
-
-- With a backend, the core (Electron's main process, Tauri's Rust command)
-  calls `apps/api`'s native client routes (sf-saas `native-clients.md`) and
-  holds the token. The UI asks the core and never sees the token.
-- **Sign-in** opens the provider's hosted sign-in in the system browser with
-  PKCE and a `state` value. The return link carries a one-time code that the
-  core exchanges for tokens. Read the provider's current desktop or native docs
-  first: Clerk has an Electron SDK (the exception above), and WorkOS AuthKit
-  supports PKCE for native apps. Refresh tokens rotate on each refresh. In the
-  interview, check that the product's provider supports a flow for the chosen
-  shell that keeps the token in the core; if not, ask: accept the provider's
-  flow as a decision line, or choose the other shape.
-- After sign-in, and after a `409 session_required`, the core calls the
-  session route and follows its answer (sf-saas `native-clients.md`). A `401`
-  refreshes the session once and retries; if that fails, the app signs out. A
-  `403 organization_unavailable` signs out with a message. A
-  `403 terms_required` opens the terms on the web. A `426` shows "update the
-  app" and starts the updater where the build has one, or points to the store
-  or the download page.
-- Offline data is SQLite, migrated at start and kept per user and tenant, in
-  the core: Electron's main process (with Drizzle), or Tauri's Rust core. The
-  UI never runs SQL: the core exposes named, validated operations for the
-  current account (for Tauri, Rust commands, not the SQL plugin, which would
-  accept any query from the UI). Writes made offline replay with their
-  `Idempotency-Key`, only for the user and tenant that made them.
-- **Signing out clears the account's data:** tokens, cached data, local data
-  and the queue.
+**Hosted** (`hosted.md`): the window loads the product's web app. **Bundled**
+(`bundled.md`): the UI ships in the app. Read the one the interview chose.
 
 Both shapes register the URL scheme (`<slug>://`) and allow a single instance.
 Electron: macOS delivers links in `open-url`, and Windows and Linux in
@@ -183,42 +137,6 @@ upgrade button the user approved opens the web dashboard's `/billing` in the
 browser, and the app reads entitlements from the backend. A Mac App Store build
 follows the `sf-mobile` billing rules instead.
 
-## Packaging, signing and updates
-
-Each distribution channel gets its own build:
-
-- **Direct download:** macOS `dmg` (plus the update archive), Windows
-  installer, Linux `AppImage` and `deb`. Hardened runtime and notarization on
-  macOS; Windows signing through Azure Artifact Signing (Tauri:
-  `bundle.windows.signCommand`; Electron: `electron-builder.yml`).
-- **Mac App Store or Microsoft Store**, when chosen: the store's own packaging
-  and updates, with no updater in the build.
-
-Updates, for direct downloads:
-
-- From an `https` feed only, and installed only after the update is verified,
-  never an older version than the one running. Tauri: the updater plugin
-  checks every update against the public key in `tauri.conf.json` (the private
-  key comes from `tauri signer generate`). Electron, per platform: macOS
-  checks the code signature of a signed build; Windows checks the publisher
-  name set in `electron-builder.yml`; on Linux, unless the issue confirms that
-  the current electron-updater verifies a signature there (not only the feed's
-  checksum), the app ships no auto-update on Linux.
-- Checked at start and every few hours in packaged builds only, downloaded in
-  the background, installed on quit.
-- Linux: Tauri's updater covers the AppImage. A `deb` install updates through
-  a package repository or a new download.
-
-A release workflow builds on a version tag across macOS, Windows and Linux
-runners (Tauri: `tauri-apps/tauri-action`), after checking that the tagged
-commit is on the default branch. The signing and update-host
-secrets live in a GitHub environment that only `v*` tags can use, with the user
-as its required reviewer, an approval agents never give. Where the GitHub plan
-offers no required reviewers for a private repository, use the gate the
-interview agreed instead (for example, the user runs the signing step); never
-fall back to repository secrets. The workflow publishes only from a tag the
-`sf-release` skill created with the user's go-ahead.
-
 ## Tests and proof
 
 - `vp test` covers the app's logic. Electron: every IPC handler, with a fake
@@ -234,15 +152,3 @@ fall back to repository secrets. The workflow publishes only from a tag the
   provider on macOS (a test-only plugin, never in a release build).
 - **Proof:** a script launches the app and saves a screenshot of each changed
   window in light and dark, attached to the pull request.
-
-## Setup checklist phases
-
-The `docs/setup.md` phases for the app, after the backend's own (sf-saas
-`docs-system.md`): local tools (Xcode command-line tools on macOS, the Windows
-build tools, and Rust for Tauri) · Apple Developer Program, a Developer ID
-certificate and a notarization API key · Windows signing (an Azure Artifact
-Signing account and profile) · the update host (bucket or public releases), and
-the updater key pair for Tauri · the release environment in GitHub with its
-secrets and the agreed signing gate · the first signed build on each OS,
-installed and updated once where the build has an updater · the download page on
-the product's site.

@@ -5,6 +5,8 @@ package, every component in it has stories, and every kind of page is a screen
 here that can be tested in Storybook. We own the components; there's no styled
 wrapper library.
 
+The design phase that picks the brand is in `design-phase.md`.
+
 ## Rules
 
 - **Apps build UI from `@<slug>/ui`.** They never import the primitives'
@@ -97,33 +99,6 @@ Every product ships light and dark.
   end-to-end axe pass checks every visited page in both themes automatically
   (`testing.md`, "End to end").
 
-## Design phase
-
-The skeleton step of the `sf-saas`, `sf-mobile` and `sf-desktop` skills runs
-this first (`sf-mobile` in its own design system's Storybook). It starts from
-`PRODUCT.md`: the brand personality, the references (products whose look the
-user likes), the anti-references, the design principles and the accessibility
-commitment.
-
-1. **Directions.** Two or three brand directions, each a
-   `Design/Directions/<Name>` story in `src/design/directions/` with its own
-   token values scoped to a wrapper class. Each shows the colour tokens, the
-   type scale, the logo and a few primitives (buttons, a card, an input), in
-   light and dark. Each direction imports its own fonts in its scoped CSS.
-   The user picks one. Its values and font imports move into `globals.css`;
-   the direction stories, their CSS and the font packages only the unpicked
-   directions used are deleted.
-2. **Brand.** A `Design/Brand` story showing the live tokens of both themes,
-   the type scale and the `Logo`. It stays as the reference for the tokens.
-3. **Key screens.** Two or three screens the plan needs, built as below: the
-   signed-in shell around the product's home, one more kind of page from the
-   plan (a list, a detail view or a settings form), and the marketing home when
-   the product has a site. Sign-in isn't a key screen: its UI is the auth
-   provider's (`auth.md`). Add only the starter patterns those screens use.
-
-**The logo** is the product name set in the brand font plus a simple geometric
-SVG mark, which is also the favicon. No illustrative logo.
-
 ## Screens
 
 A screen is one unique kind of page, not one page: a list, a detail view, a
@@ -157,8 +132,8 @@ settings form, a home. Storybook covers each kind once.
 | `CopyButton`, `SecretField` | Copy; a secret shown once |
 | `CodeBlock` | Commands and snippets |
 | `TypedConfirmDialog` | Destructive actions confirmed by typing a name |
-| `ConsentBanner` | Analytics consent (`consent.md`): a non-modal region at the bottom of the page with an accessible name; one sentence on what is measured and recorded, linking to `/privacy`; **Accept** and **Decline** of equal weight, nothing pre-selected; first in the tab order, no focus trap, focus moved to it when reopened and returned to the link when answered; takes the value and an `onChange` like `ThemeToggle`; built from the design system's components and the brand's tokens (`consent.md`, "The banner"); a story per state, checked next to `Design/Brand` in both themes and, like a screen, at phone width |
-| `Logo` | The SVG mark plus the product name from config in the brand font (see the design phase) |
+| `ConsentBanner` | Analytics consent, as `consent.md` says ("The banner", "Withdrawal"): a non-modal region at the bottom of the page with an accessible name; **Accept** and **Decline** of equal weight, nothing pre-selected; no focus trap; takes the value and an `onChange` like `ThemeToggle`; a story per state, checked next to `Design/Brand` in both themes and, like a screen, at phone width |
+| `Logo` | The SVG mark plus the product name from config in the brand font (`design-phase.md`) |
 
 Add only those the product's screens use.
 

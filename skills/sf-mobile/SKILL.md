@@ -11,8 +11,9 @@ foundation.
 
 A mobile app is built like any other product here. It follows the `sf-saas`
 skill's steps and shares the references every product repo uses: the monorepo
-and tooling (`repo.md`), the internal docs (`docs-system.md`), the design phase
-(`ui.md`) and the issue format (`issues.md`). Read them in
+and tooling (`repo.md`), the internal docs (`docs-system.md`), the design
+system rules (`ui.md`), the design phase (`design-phase.md`) and the issue
+format (`issues.md`). Read them in
 `../sf-saas/references/`, next to this skill. This skill adds only what a
 mobile app needs.
 

@@ -1,37 +1,16 @@
 # Foundation issues
 
-File them as the sf-saas `issues.md` says: a title that says what the user gets,
-a short body with `Depends on #<n>` lines, a spec comment in the `sf-spec`
-skill's format, and the `factory` label. Each Definition of done is confirmed
-and locked as `sf-spec` says. Context names this skill's references and the
-sf-saas ones the builder must read, by absolute path. A `ui` issue's acceptance
-criteria include its screens' stories and a simulator screenshot in light and
-dark.
+File them as the sf-saas `issues.md` says ("Filing" and "Native apps"). Context
+names this skill's references and the sf-saas ones the builder must read, by
+absolute path. A `ui` issue's acceptance criteria include its screens' stories
+and a simulator screenshot in light and dark.
 
-## One order
-
-Build a single list from the modules in the plan, then file it in dependency
-order, so each `Depends on` points at an issue that exists:
-
-1. **Backend rows the product doesn't have yet**, from the sf-saas catalogue.
-   A paid app's minimal web dashboard is rows 1 (data), 2 (sign-in and the
-   tenant boundary, dashboard `/account` only), 4 (observability, for the
-   shared scrubber), 5 (email), 6 (legal), 7 (billing with `/billing`), 8 (the
-   `apps/api` service), the account-ending rows (16, or 17 with 18) and 20
-   (the end-to-end suite). Leave out the rest unless the interview asked for
-   them.
-2. **sf-saas row 22, the native client routes**, for an app with a backend,
-   once per product. Mobile and desktop share it: whichever skill runs first
-   files it, and the other depends on it and files only the routes its own app
-   adds.
-3. **The M-rows** in the plan.
-4. **sf-saas row 21 (deploy) last**, so it covers `apps/api` and every service
-   above. With no backend, there's no deploy row.
-
-In "add to a product" mode, the product already has its backend rows: file
-only what's missing, with dependencies rewritten against the real issue
-numbers. When a filed row adds a service (row 8's `apps/api`) to a product
-already deployed, file row 21 again for that service, last.
+Backend rows: a paid app's minimal web dashboard is sf-saas rows 1 (data), 2
+(sign-in and the tenant boundary, dashboard `/account` only), 4 (observability,
+for the shared scrubber), 5 (email), 6 (legal), 7 (billing with `/billing`), 8
+(the `apps/api` service), the account-ending rows (16, or 17 with 18) and 20
+(the end-to-end suite). Leave out the rest unless the interview asked for them.
+Row 22 is for an app with a backend.
 
 ## The catalogue
 

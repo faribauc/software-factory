@@ -12,7 +12,8 @@ foundation.
 A desktop app is built like any other product here. It follows the `sf-saas`
 skill's steps and shares the references every product repo uses: the monorepo
 and tooling (`repo.md`), the internal docs (`docs-system.md`), the design
-system and design phase (`ui.md`) and the issue format (`issues.md`). Read them
+system (`ui.md`), the design phase (`design-phase.md`) and the issue format
+(`issues.md`). Read them
 in `../sf-saas/references/`, next to this skill. The renderer is React, Vite
 and Tailwind v4, so the app uses `packages/ui` as it is. This skill adds only
 what a desktop app needs.
@@ -42,7 +43,9 @@ no window is open), recommend the web app. Stop only if the user agrees.
 | Reference | Holds |
 | --- | --- |
 | [interview.md](references/interview.md) | The question rounds and the stack table for a desktop app |
-| [app.md](references/app.md) | The app in the monorepo, the two shapes, security, sign-in, billing, updates, signing, tests and proof |
+| [app.md](references/app.md) | The app in the monorepo, security defaults, themes, billing, tests and proof |
+| [hosted.md](references/hosted.md), [bundled.md](references/bundled.md) | The shape the interview chose, with its sign-in |
+| [packaging.md](references/packaging.md) | Packaging, signing, updates, the setup checklist phases |
 | [issues.md](references/issues.md) | The desktop foundation issues and how they join the SaaS catalogue |
 
 ## Steps
@@ -63,13 +66,14 @@ changes:
   1. New app only: create the private repository as sf-saas does.
   2. Scaffold with the shell's official CLI (`app.md`), never hand-written
      boilerplate.
-  3. Run the design phase first, in `packages/ui`'s Storybook (`ui.md`). In
-     "add to a product" mode the brand and the design system exist: show only
-     the desktop screens the plan adds, if any.
+  3. Run the design phase first, in `packages/ui`'s Storybook
+     (`design-phase.md`). In "add to a product" mode the brand and the design
+     system exist: show only the desktop screens the plan adds, if any.
   4. Start the app in development mode in the background as soon as it exists,
      with the renderer's dev server on its fixed port, and keep it running.
      Show the user a screenshot of the window (`app.md`).
-  5. Build the rest of the skeleton from `repo.md` and `app.md`. New app: the
+  5. Build the rest of the skeleton from `repo.md`, `app.md` and
+     `packaging.md`. New app: the
      workspace root, `packages/config`, `packages/ui`, `verify`, hooks, CI and
      docs, as sf-saas does, and with a backend, the rest of sf-saas step 3.5
      that the backend's issues build on. Either mode: `apps/desktop` with its
@@ -81,7 +85,7 @@ changes:
 
   Never create Apple, Microsoft or other signing accounts, never sign or
   publish a build, and never upload to an update host or a store. Those steps
-  go in the setup checklist (`app.md`).
+  go in the setup checklist (`packaging.md`).
 - **4. Issues:** file this skill's catalogue (`issues.md`) in the format of the
   sf-saas `issues.md`. Specs name this skill's references, and the sf-saas
   ones they need, by absolute path.

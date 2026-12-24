@@ -1,9 +1,7 @@
 # The interview
 
-Ask as the sf-saas skill does: rounds of three or four questions, each naming
-what's decided, the default, the strongest alternative and when it wins, with
-your recommendation first. In "add to a product" mode, skip what the product
-already decided (name, brand, auth provider, plans).
+Ask as step 1 of the sf-saas skill says. In "add to a product" mode, skip what
+the product already decided (name, brand, auth provider, plans).
 
 ## Product rounds
 

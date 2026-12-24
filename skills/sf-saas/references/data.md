@@ -6,9 +6,9 @@ writes queries.
 
 ## Stack
 
-- **Turso** (hosted libSQL) in production, one database per environment: a
-  local file or a dev Turso database in development, the production database in
-  production. Never point development at production.
+- **Turso** (hosted libSQL), one database per environment: a local file or a
+  dev Turso database in development, the production database in production.
+  Never point development at production.
 - **Drizzle** for the schema (`packages/db/src/schema.ts`), typed queries and
   migrations, with the `@libsql/client` driver.
 - **Tests run on the real engine** in memory (`url: ":memory:"`), migrated
@@ -22,11 +22,9 @@ writes queries.
 - `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` online; `file:data/<slug>.db`
   when the URL is empty (with `PRAGMA journal_mode = WAL`); `:memory:` in
   tests.
-- Use a **database** token (`turso db tokens create <db>`), never a Platform API
-  token; `--read-only` for anything that only reads.
-- The Turso database sits next to the Railway services (`deploy-railway.md`,
-  "Region"). Every query still crosses the network, so keep round trips per
-  request low (one batch rather than several queries).
+- Tokens and the database's location: `deploy-railway.md`, "Turso" and
+  "Region". Every query crosses the network, so keep round trips per request
+  low (one batch rather than several queries).
 
 ## Migrations
 
@@ -34,9 +32,9 @@ writes queries.
   change. Read it before committing: drizzle-kit can't know a rename from a
   drop and add.
 - `bun run db:migrate` applies pending migrations. Railway runs it as the
-  owning service's **pre-deploy command**: a failure stops the deploy and the old
-  version keeps serving. Tests and `dev:api -- --memory` run it on their fresh
-  database.
+  owning service's **pre-deploy command**: a failure stops the deploy and the
+  old version keeps serving. Tests and `dev:api -- --memory` run it on their
+  fresh database.
 - **Migrations are additive.** The old code keeps running while the new one
   deploys, and a rollback redeploys old code over the new schema. Add tables
   and columns first; drop them in a later release once nothing reads them.
@@ -54,8 +52,8 @@ writes queries.
   where a retried write must hit the same row.
 - **Constraints do what the database can:** `CHECK` for enums, lengths and
   non-negative amounts, `NOT NULL`, foreign keys with `ON DELETE CASCADE` for
-  owned rows, partial unique indexes ("one default address per account"). libSQL turns
-  foreign keys on for every connection.
+  owned rows, partial unique indexes ("one default address per account").
+  libSQL turns foreign keys on for every connection.
 - **Multi-row writes run as one `db.batch([...])`**, which is atomic. Never an
   interactive transaction: an open one makes other requests' writes fail with
   `SQLITE_BUSY` on a local file, and holds a remote connection on Turso.
@@ -103,7 +101,7 @@ Retention adds an index on `(retentionQueue, retentionDueAt)` for the due query.
   `turso db create <new> --from-db <db> --timestamp <RFC3339>`. It never
   restores in place; switching `TURSO_DATABASE_URL` to the copy is the restore.
   The window depends on the Turso plan (24 hours on Free); the privacy policy
-  links Turso's retention page rather than stating it (`lifecycle.md`).
+  links Turso's retention page rather than stating it (`legal.md`).
 
 ## Purge
 

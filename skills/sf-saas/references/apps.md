@@ -1,7 +1,8 @@
 # Apps
 
 Every app is TanStack Start on Bun. Read the `tanstack-router` and `vite`
-skills before wiring routes or config.
+skills before wiring routes or config. The marketing site and customer docs
+are in `site.md`, translations in `translations.md`.
 
 ## The shape every app follows
 
@@ -35,9 +36,9 @@ skills before wiring routes or config.
 
 ## Dashboard (`apps/dashboard`, port 3001)
 
-- **SPA mode** (`defaultSsr: false`): pages render in the browser and every
-  byte of data comes from server functions. Keep SSR only if a page must render
-  on the server (for example in the account's language before hydration).
+- **SPA mode** (`defaultSsr: false`): pages render in the browser and all data
+  comes from server functions. Keep SSR only if a page must render on the
+  server (for example in the account's language before hydration).
 - TanStack Query for data (loaders prefetch, mutations invalidate on settle),
   TanStack Table for tables (module-scope features, memoized columns), TanStack
   Form for forms. Inputs are validated twice: the server's validator for
@@ -76,78 +77,8 @@ Same stack and plumbing, its own session cookie, every server function through
 - Left out on purpose: impersonation, refunds, catalogue edits. Operators use
   the providers' dashboards for those.
 
-## Marketing site (`apps/web`, port 3000)
-
-**Prerendered entirely** at build; its own Railway service serves the files,
-compressed (`deploy-railway.md`, "Compression").
-
-- Prerender from `/` following links; list unlinked pages (`/404`,
-  `robots.txt`, `llms-full.txt`) in the config. Bundle server dependencies so
-  the prerender uses one React.
-- Every page sets its title, description and canonical URL through one
-  `pageHead()` helper. The sitemap comes from the prerender, text files left
-  out.
-- `/404` prerenders to `404.html` with `noindex`; the server answers it with
-  status 404.
-- Home page, pricing (from the billing catalogue at build) and legal pages are
-  the product's copy.
-- Analytics stay light: Sentry errors, and PostHog only after Accept on the
-  consent banner, never session replay or `identify()` (`observability.md`).
-  The footer has a "Privacy choices" link (`consent.md`). Besides the files,
-  the site's server has the route that writes the `consent` cookie and the
-  `/ingest` proxy (`observability.md`).
-- Links to the dashboard point at localhost in dev and the production URL in
-  builds.
-
-## Customer docs (`packages/docs`)
-
-Markdown in `content/` with frontmatter (`title`, `description`, `section`,
-`order`), compiled by a generator into a TypeScript module that's committed (a
-test fails when it's stale), so the site and MCP bundle it without reading
-files.
-
-- Names, URLs and limits come from config through `{{token}}` placeholders
-  filled at import; an unknown token throws.
-- `<!-- … -->` comments are notes for authors, stripped before serving.
-- Never link to internal docs or repo paths; every `/docs/…` link and anchor
-  resolves (tested).
-- The API reference matches the API: the same routes, error codes and limits.
-  Never document an endpoint or option that doesn't exist.
-- Exports: the page list and lookup, `toMarkdown(page)`, and keyword
-  `searchDocs()` (title ×5, description ×3, body) for MCP; with the `llms.txt`
-  extra, `llmsTxt()` and `llmsFullTxt()` in llmstxt.org format.
-- The site renders pages with `marked` at build (heading ids matching docs
-  anchors, highlight.js, scrolling tables), with "Copy as Markdown" and, with
-  the extra, a `.md` twin at every page's URL plus `/llms.txt` and
-  `/llms-full.txt`.
-- Starter pages: overview, quickstart, API reference, plus SDK and AI pages
-  when those extras are in.
-
-## Translations (when users read more than one language)
-
-General Translation (`gt-tanstack-start` and the `gt` CLI), pinned:
-
-- `gtMiddleware` in `start.ts`, `initializeGT` in the router, the root loader
-  and `<GTProvider>` in the root route; locales in `gt.config.json`.
-- The locale comes from a cookie set by the language selector (a shadcn Select
-  on `useLocaleSelector()`), then `Accept-Language`; no `/fr` URLs. Signed in,
-  the language belongs to the account: saved on each switch and applied on load.
-- Every visible string goes through it: `<T>` around JSX text, `gt("…")` for
-  attributes and props, `{name}` variables and ICU plurals instead of
-  concatenation. Server messages are tagged with `msg()` where raised and
-  translated in the browser. Never translate what users typed or the product
-  name.
-- Translations are generated at build (`gt translate` before `vite build`) and
-  never committed, so the build needs `GT_PROJECT_ID` and `GT_API_KEY` locally,
-  in CI secrets and on Railway. Nothing calls GT at runtime.
-- Tests and selectors never depend on translated text: use `data-` attributes.
-- The auth provider's screens follow the same locale.
-- Emails go out in the account's language through `gt-node` (`lifecycle.md`).
-
 ## Tests
 
 Handlers with test deps; the security registry (`auth.md`); `Result` mapping
 with no leaked internals; bootstrap locally and in production; safe redirects.
-End to end per page with axe. Site: heading ids and anchors, SEO tags, robots,
-the 404, brotli on a page and a JS file, `llms.txt` and the twins when present.
-Docs: freshness, tokens, no internal links, search ranking.
+End to end per page with axe.
