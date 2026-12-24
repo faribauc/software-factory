@@ -92,12 +92,12 @@ description):
 
 - **In T3 Code:** match `Model ID` against the model ids
   `orchestrator_capabilities` returns for providers that can run a child task.
-  Its list is short: use its `search` for an ID it doesn't show before calling
-  the row unavailable, and for a provider's name to see the models it omits. An
-  effort is offered when it is among the `values` of that model's effort option
-  (`effort`, `reasoningEffort`, `thought_level` and the like). In
-  `delegate_task`, pass the model in `target` and that option in
-  `target.options`.
+  Its list is short: `search` for an ID it doesn't show before calling the row
+  unavailable. Where a provider reports `omittedModels`, `search` for a word
+  its model ids share to see the rest. An effort is offered when it is among
+  the `values` of that model's effort option (`effort`, `reasoningEffort`,
+  `thought_level` and the like). In `delegate_task`, pass the model in `target`
+  and that option in `target.options`.
 - **Elsewhere:** match against the models the harness's subagents can start,
   and its effort setting. If it has no effort setting, any effort but `-` makes
   the row eligible, and the model runs at the harness's own effort: say so in
