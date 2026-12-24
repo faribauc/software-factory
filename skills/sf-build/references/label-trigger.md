@@ -204,8 +204,9 @@ Leave T3 Connect linked if anything else uses it.
 
 1. Read the thread's final message and settle what stopped it: accept a spec
    with `sf-spec`, or finish or close the open PR. If accepting the spec added
-   the `factory` label and the issue had no `factory:building` label, that event
-   is the retry: stop here, and don't re-add the label or run the build by hand.
+   the `factory` label to an issue that didn't have it, while the trigger was
+   enabled and the issue had no `factory:building` label, that event is the
+   retry: stop here, and don't re-add the label or run the build by hand.
 2. Check that no thread is still building the issue, then remove
    `factory:building` if the stopped build left it.
 3. Run `/sf-build <issue>` by hand (`$sf-build` in Codex), or remove the
