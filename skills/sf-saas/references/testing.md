@@ -12,13 +12,16 @@ structural, not a convention. The kit is built before the first feature.
   `fetch` at import once reached the real Polar sandbox past MSW. Provider
   clients use `fetch`, so the same code runs in tests and on the Bun server.
 - **No real database.** `freshDb()` gives a migrated libSQL `:memory:`
-  database. The setup file pins `TURSO_DATABASE_URL=:memory:`, blanks the token
+  database. The Node setup pins `TURSO_DATABASE_URL=:memory:`, blanks the token
   and every provider key, and stops env-file loading, so a developer's
   `.env.local` can't leak in.
 - **Temp files stay in the run's sandbox:** a global setup points `TMPDIR` at
   one directory per run and removes it at the end.
-- **The guards live in one setup file** (`packages/testing/setup.ts`), listed in
-  every package's `test.setupFiles`, so no package can run without them.
+- **Every test gets the guards:** list `packages/testing/setup.ts`
+  (the Node- and browser-safe fetch guard, with no global `location`
+  assumption) in every package's `test.setupFiles`. Append a Node setup
+  with the database and environment guards and Node-only imports for every
+  Node and happy-dom project, including regular packages.
 - **Time is controlled** with `installFakeClock()`, never by sleeping.
 - **Coverage gates are part of `vp test`:** Vitest's coverage thresholds in
   each package's `test.coverage` (95% for packages with logic, 90% for apps'
@@ -46,9 +49,10 @@ structural, not a convention. The kit is built before the first feature.
 ## Story tests
 
 In each design system's `vite.config.ts`, use `test.projects` with
-`extends: true` so the projects inherit the shared setup. Keep ordinary
-tests in their own project. In the browser, run the fetch guard and keep
-Node-only imports and database setup out of the browser bundle.
+`extends: true` to inherit the shared setup. Keep ordinary tests in their
+own project. Run `vp test` from the design system package, or `vp run -r test`
+from the workspace root. Chromium stories contribute to coverage for files
+included in the package's coverage gate.
 
 - Register `@storybook/addon-vitest`, `@storybook/addon-a11y` and
   `@storybook/addon-themes` in Storybook. Set `parameters.a11y.test` to
@@ -58,8 +62,8 @@ Node-only imports and database setup out of the browser bundle.
   from `@storybook/addon-vitest/vitest-plugin`. The preview's
   `withThemeByClassName` applies the same theme as the toolbar. The addon
   discovers the stories and runs their `play` functions.
-- Enable headless browser mode for those two projects with `playwright()`
-  from `vite-plus/test/browser-playwright` and
+- Set `browser.enabled: true` and `browser.headless: true` for both, with
+  `provider: playwright()` from `vite-plus/test/browser-playwright` and
   `instances: [{ browser: "chromium" }]`. Install `playwright` and match
   `@vitest/browser-playwright` to Vite+'s Vitest (`repo.md`).
 

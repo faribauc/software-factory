@@ -178,5 +178,5 @@ no list of its own. The rest still holds.
 - Only `VITE_*` values reach browsers, and only public identifiers go there
   (Sentry DSN, PostHog key, Clerk publishable key).
 - Builds fail closed when a value they bake into production is blank.
-- The shared test setup file pins the database and blanks every provider key,
-  so a developer's `.env.local` can never reach a real service.
+- The Node test setup pins the database and blanks every provider key
+  (`testing.md`), so a developer's `.env.local` can never reach a real service.
