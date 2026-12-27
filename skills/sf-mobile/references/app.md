@@ -45,10 +45,12 @@ The `ui.md` rules apply, with these differences:
   the tokens are written twice under the same names, and a test parses both
   files and fails when a name or a value differs. When NativeWind 5 is stable
   and Reusables supports it, both use one file.
-- **Storybook in the browser:** `@storybook/react-native-web-vite` on 6007,
-  with NativeWind wired the way its docs say, so the design phase, the story
-  render test and the accessibility addon work as they do on the web. The phone
-  viewports are the default.
+- **Storybook in the browser** uses `@storybook/react-native-web-vite` on 6007
+  with phone viewports by default. Set the framework's
+  `options.pluginReactOptions.jsxImportSource` to `"nativewind"`, process
+  Tailwind CSS with PostCSS's `tailwindcss` plugin, and load it in the preview.
+  Set Tailwind's `presets` to include `nativewind/preset` and `darkMode` to
+  `'class'` for the theme toolbar.
 - **On-device Storybook** is added only for components that render differently
   on web (gestures, sheets, native pickers). Wire it so it never ships: Metro's
   `withStorybook` wrapper is enabled only when `EXPO_PUBLIC_STORYBOOK_ENABLED`
@@ -148,7 +150,16 @@ also hold at the time of writing:
 
 - `vp test` covers logic, with the sf-saas test guards (`testing.md`) whenever
   a backend exists: no network, no real provider.
-- The story render test composes every story through React Native Web.
+- Run stories through React Native Web in `packages/ui-native` (sf-saas
+  `testing.md`, "Story tests"). Set `storybookUrl` to `http://localhost:6007`
+  for failure links. Use a NativeWind class for the dark contrast check. See
+  sf-saas `repo.md` for local and CI Chromium setup.
+- **NativeWind 4 skips component registration in test mode.** Both themes
+  can pass with no styles. Add a local file to both browser projects'
+  `test.setupFiles` that imports `"react-native-css-interop/dist/runtime/components"`
+  for its side effects. Add the same internal path to each project's
+  `optimizeDeps.include` to avoid a first-run reload. Keep a `play` assertion
+  on a themed control's computed colour to catch missing styles after upgrades.
 - Maestro flows live in `apps/mobile/e2e/` and run against a development build
   on a simulator. Selectors use test ids, never translated text. Running them
   in CI is a roadmap item until the app ships.
