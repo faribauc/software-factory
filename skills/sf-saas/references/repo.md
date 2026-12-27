@@ -58,7 +58,7 @@ AGENTS.md  CLAUDE.md (links to AGENTS.md)  PRODUCT.md  CONTEXT.md  README.md  .e
 | TypeScript | `strict`, `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, bundler resolution; shared configs in `typescript-config`. Type checks run through Vite+'s TypeScript Go toolchain |
 | Drizzle | Schema, queries and migrations (`data.md`) |
 | Playwright + axe | End to end and accessibility (`testing.md`) |
-| Storybook | The design system's catalogue (`ui.md`) |
+| Storybook + Vitest addon | The design system's catalogue and browser tests (`ui.md`, `testing.md`) |
 
 Hold back a major version when the tooling isn't ready, with a Dependabot
 ignore and a line in `docs/testing.md` saying why.
@@ -79,8 +79,9 @@ ignore and a line in `docs/testing.md` saying why.
   }
   ```
 
-  Dependabot can bump one without the other: group `vite-plus`, `vite` and
-  `vitest` updates together, and check `bun pm ls vite` shows one copy.
+  Group `vite-plus`, `vite`, `vitest` and `@vitest/browser-playwright`
+  in Dependabot so their versions stay in sync. Check
+  `bun pm ls vite` shows one copy.
 - **One root `vite.config.ts`** holds the shared `lint`, `fmt`, `staged` and
   `run` blocks; apps never repeat them. Directory-specific rules go in
   `lint.overrides` with globs relative to the root (the design-system rule in
@@ -100,7 +101,7 @@ ignore and a line in `docs/testing.md` saying why.
 
 | Script | Does |
 | --- | --- |
-| `verify` | `vp check`, `vp run -r test` (coverage gates included), `docs:check`, and the SDK's verify if present. CI, the pre-push hook and agents run it |
+| `verify` | `vp check`, `vp run -r test` (story tests and coverage gates included), `docs:check`, and the SDK's verify if present. CI, the pre-push hook and agents run it |
 | `verify:full` | `verify` plus the Storybook build, end to end and workflow lint (`actionlint` in Docker) |
 | `dev` per app | Fixed ports: web 3000, dashboard 3001, admin 3003, api 3004, desktop renderer 3005, Storybook 6006, mobile Storybook 6007, Metro 8081 |
 | `dev:api -- --memory` | The API on an in-memory database with a seeded account (and a printed key, with API keys) |
@@ -108,6 +109,9 @@ ignore and a line in `docs/testing.md` saying why.
 | `db:generate`, `db:migrate` | drizzle-kit: generate a migration from the schema; apply pending ones |
 | `docs:check` | The docs guard (`docs-system.md`) |
 | `storybook` | Storybook on 6006 |
+
+`verify` needs Chromium. Include `bunx playwright install chromium` in local
+setup after `bun install` and repeat it when Playwright changes.
 
 `prepare` runs `vp hooks enable`: the pre-commit hook runs `vp staged`, the
 pre-push hook runs `verify`. The end-to-end suite uses ports from 4300, clear
@@ -119,7 +123,8 @@ of the dev servers.
 
 - `permissions: contents: read`; actions on current majors; Bun pinned to the
   `packageManager` version and Node for Vite+; checkout with `submodules: true`
-  once the SDK is a submodule; `bun install --frozen-lockfile`; `verify`.
+  once the SDK is a submodule. After `bun install --frozen-lockfile`, run
+  `bunx playwright install --with-deps chromium` before `verify`.
 - Separate jobs for the Storybook build, end to end (upload the Playwright
   report on failure) and actionlint.
 - Concurrency: a newer push to a PR cancels its older run, but **every push to

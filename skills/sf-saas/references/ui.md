@@ -33,9 +33,8 @@ The design phase that picks the brand is in `design-phase.md`.
   `@radix-ui/*` matches.
 - **Every component has stories:** a `<name>.stories.tsx` next to it (CSF 3,
   `satisfies Meta<typeof Component>`, realistic product copy), one story per
-  variant or state the apps use. A test composes every story file
-  (`composeStories`) and renders each story under happy-dom with `vp test`; CI builds
-  Storybook to catch stories that compile but don't load.
+  variant or state the apps use. Use a story's `play` function to exercise
+  behaviour such as opening a dialog and returning focus when it closes.
 - **Add primitives with the CLI** from `packages/ui`:
   `bunx --bun shadcn@latest add <name>`, then its stories (`Primitives/<Name>`)
   and its export, in the same change.
@@ -55,10 +54,10 @@ The design phase that picks the brand is in `design-phase.md`.
 ## Setup
 
 - `components.json`: new-york style, zinc base, CSS variables, lucide icons.
-- Storybook with the React + Vite framework, the Docs, Accessibility and
-  themes addons; the preview loads the global CSS the apps use. Port 6006. The
-  toolbar switches light and dark (`withThemeByClassName`, the `dark` class)
-  and has a 360px phone viewport next to the built-in ones.
+- Storybook on port 6006 with the React + Vite framework and the Docs,
+  Accessibility, Themes and Vitest addons. The preview loads the global CSS
+  the apps use. The toolbar switches light and dark (`withThemeByClassName`,
+  the `dark` class) and has a 360px phone viewport next to the built-in ones.
 - Tokens in OKLCH in `src/styles/globals.css`, imported once by each app's root
   route, with a value for each theme. The product rebrands with `--primary`,
   `--primary-foreground` and `--ring`.
@@ -95,9 +94,6 @@ Every product ships light and dark.
 - The cookie helpers and the inline script live in `packages/start-kit`.
   `ThemeToggle` only takes the current value and an `onChange`; `AppShell`
   takes `theme` and `onThemeChange` and passes them through.
-- Every story is checked with the Accessibility addon in each theme, and the
-  end-to-end axe pass checks every visited page in both themes automatically
-  (`testing.md`, "End to end").
 
 ## Screens
 
@@ -146,6 +142,8 @@ brand personality and design principles the UI follows.
 
 ## Tests
 
-The story render test (it covers screens and their states too), component
-tests for the patterns' accessibility wiring (labels, ARIA, roles, focus), the
-Storybook build in CI, and axe on every page in the end-to-end suite.
+`verify` runs every story in Chromium, including screens and their states.
+Keep focused component tests for labels, ARIA, roles and focus. Check
+accessibility in both themes for each story and each page the end-to-end
+flows visit (`testing.md`, "Story tests" and "End to end"). CI also builds
+Storybook.

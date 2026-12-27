@@ -109,7 +109,7 @@ default in the decisions doc and move on.
 | Design system | `packages/ui`, Storybook-first, a story per component and per unique screen, light and dark | `packages/ui` without Storybook; shadcn per app | Never by default |
 | Translations | General Translation, generated at build | Paraglide; Lingui | The build can't call a paid service, or translations must be reviewed and committed |
 | Env and secrets | Local `.env` files (`repo.md`) | Varlock: a committed, typed `.env.schema`, values from encrypted local files, a secrets manager or the host (`env-varlock.md`) | Asked, recommending local files. Varlock when the user doesn't want secrets in plaintext on disk, or already keeps them in a secrets manager. It adds a dependency and the follow-up questions in `env-varlock.md` |
-| Testing | The full kit, coverage gates included (`testing.md`) | No gates; lighter kit | Never by default |
+| Testing | The full kit with coverage gates and Storybook's Vitest addon in Chromium (`testing.md`) | No gates; lighter kit | Never by default |
 | Account ending | Asked: delete now or retention | Always one of them | Asked |
 | Terms gate | Business products | Always; never | Asked to confirm |
 | Docs | Area docs, glossary, product brief, `docs:check`, a setup checklist | Add the `setup:check` validator; minimal docs | Add the validator once setup passes a dozen steps |

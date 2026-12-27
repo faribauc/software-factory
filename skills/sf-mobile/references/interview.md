@@ -69,5 +69,5 @@ the product already decided (name, brand, auth provider, plans).
 | Push | `expo-notifications` through Expo's push service | APNs and FCM directly | Volume or a feature Expo's service lacks |
 | Builds and updates | EAS Build, Submit and Update; `runtimeVersion` policy `fingerprint` | Local Xcode and Gradle builds; fastlane | EAS cost outweighs the setup it saves |
 | Errors and analytics | Sentry (`@sentry/react-native`) and PostHog, through the same scrubber as the backend | One of them | Never by default |
-| Unit tests | `vp test` for logic and for stories rendered through React Native Web | `jest-expo` | Component tests can't run under Vitest |
+| Unit and story tests | `vp test` for logic and Storybook's Vitest addon for React Native Web in Chromium | `jest-expo` | Component tests can't run under Vitest |
 | End to end | Maestro flows against a development build on a simulator | Detox | Never by default |

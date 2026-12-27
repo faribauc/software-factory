@@ -37,10 +37,35 @@ structural, not a convention. The kit is built before the first feature.
 | Property | `fast-check` | Quotas under concurrency, escaping, redaction, metadata parsing |
 | Data | `freshDb()` | Repositories, tenant scoping, migrations, purge |
 | External HTTP | MSW | Provider clients against stateful fakes |
-| Components and stories | happy-dom, Testing Library, `composeStories` | The design system |
+| Components | happy-dom and Testing Library | Focused checks of component behaviour |
+| Stories | Storybook's Vitest and Accessibility addons in Chromium | Rendering, interactions and axe in light and dark |
 | Security registry | source scan plus generated cases | Every server function guarded and validated; other tenants' ids get 404 |
 | End to end | Playwright against **built** apps | Real flows through fake providers |
 | Accessibility | `@axe-core/playwright` | No serious or critical WCAG 2.2 AA violation on any page the flows visit, in light and dark |
+
+## Story tests
+
+In each design system's `vite.config.ts`, use `test.projects` with
+`extends: true` so the projects inherit the shared setup. Keep ordinary
+tests in their own project. In the browser, run the fetch guard and keep
+Node-only imports and database setup out of the browser bundle.
+
+- Register `@storybook/addon-vitest`, `@storybook/addon-a11y` and
+  `@storybook/addon-themes` in Storybook. Set `parameters.a11y.test` to
+  `"error"` in the preview so axe violations fail `vp test`.
+- Create one project per theme, `storybook-light` and `storybook-dark`.
+  Give each its own `storybookTest({ initialGlobals: { theme } })` plugin
+  from `@storybook/addon-vitest/vitest-plugin`. The preview's
+  `withThemeByClassName` applies the same theme as the toolbar. The addon
+  discovers the stories and runs their `play` functions.
+- Enable headless browser mode for those two projects with `playwright()`
+  from `vite-plus/test/browser-playwright` and
+  `instances: [{ browser: "chromium" }]`. Install `playwright` and match
+  `@vitest/browser-playwright` to Vite+'s Vitest (`repo.md`).
+
+Prove the setup once per design system. Lower one story's text contrast
+below AA in dark mode only. Run `vp test`, check that axe reports `color-contrast`
+only in the dark project, then fix the colour and rerun both.
 
 ## The kit (`packages/testing`)
 
