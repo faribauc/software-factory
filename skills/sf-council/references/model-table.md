@@ -3,7 +3,7 @@
 The user can record, once per machine, which models may build and review and
 at what effort. `sf-ship` (its build subagent) and `sf-council` (its seats)
 then make every automatic pick from that table: first picks, stronger models
-after a round, added seats and replacements.
+after a round, added seats and a stuck builder's or member's new model.
 
 ## The file
 
@@ -52,16 +52,17 @@ model the table lacks, even when that leaves a role or a seat empty.
 Follow the skill's own rules, with these changes. On a tie, the earlier row
 wins.
 
-- **Builder:** the best suited eligible row, judged as `sf-ship` says.
+- **Builder:** the best suited eligible row, judged as `sf-ship` says (same
+  when moving a stuck builder, skipping providers at their limit).
 - **Council seat:** the lightest eligible row of the family that can review
   this change well, judged from the change as `sf-council` says.
 - **Stronger model after a round:** the family's eligible row at the next tier
   up that has one. If none does, the seat keeps its model.
-- **Added seats and replacements:** the order under **Missing families** and the
-  limits on replacing a failed member stay the same, among eligible rows only.
-- **Builder's family:** the `Family` of the builder's row, left out as
-  `sf-council` says. Judge it yourself only when the table lacks the builder's
-  model.
+- **Added seats and stuck members:** the order under **Missing families** and
+  the order for a stuck member's new model stay the same, among eligible rows
+  only.
+- **Builder's family:** the `Family` of each builder model's row, left out as
+  `sf-council` says. Judge it yourself only when the table lacks that model.
 - **Effort:** each pick runs at its row's effort for the role, in place of the
   skill's default.
 
@@ -86,8 +87,8 @@ description):
 - each unavailable or unusable row, with the reason and, when it is only one,
   the role;
 - each seat left out, or kept on its model for lack of a stronger one, and why;
-- any shortfall: fewer than three seats, a failed member nothing could replace,
-  or no eligible builder.
+- any shortfall: fewer than three seats, a stuck member no model could take
+  over, or no eligible builder.
 
 ## Matching the harness
 
