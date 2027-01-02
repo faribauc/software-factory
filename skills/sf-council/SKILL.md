@@ -34,15 +34,15 @@ open-weight models as one family (DeepSeek, Qwen, Kimi and the like). Every
 seat runs at high reasoning effort, and the council has at least three.
 
 - **Leave out the builder's family.** A model family reviewing its own work
-  is not independent, so the family whose model built the change gets no
-  seat, whichever of its models built it, except as the last resort below.
+  is not independent, so each family whose model built part of the change
+  gets no seat, whichever of its models built it, except as the last resort
+  below.
 - **No frontier models.** A frontier model is one of a family's flagship
   class: the models its maker presents as its most capable. They cost the
   most and dig deepest, which a review rarely needs. No seat takes one, at
   any point: not the first pick, not a stronger model after a round, not a
-  seat added under **Missing families**, not a replacement after a rate or
-  quota failure. When you can't tell whether a model is frontier, treat it as
-  frontier.
+  seat added under **Missing families**, not the model a stuck member moves
+  to. When you can't tell whether a model is frontier, treat it as frontier.
 - **Size the model to the review.** Before round 1, list what each provider
   offers (`orchestrator_capabilities` in T3 Code) and pick, in each family,
   the smallest model that can review this change well. Reviewing is easier
@@ -63,13 +63,14 @@ seat runs at high reasoning effort, and the council has at least three.
   models, leave its seat out and say so in the report. Only when that leaves
   fewer than three seats, add seats one at a time until there are three: first
   a second model from each seated family, in seating order and at most one per
-  family, then other models from the builder's family. Never seat the same
-  model twice, or the builder's own model. If three still can't be seated, run
+  family, then other models from a builder's family. Never seat the same
+  model twice, or a model that built the change. If three still can't be seated, run
   with the members you have; if none can be seated, stop and tell the user.
   Name each added seat and any shortfall in the report.
 - **The user's model table.** When `~/.config/software-factory/models.md`
   exists, follow [the model table rules](references/model-table.md) for every
-  pick and effort in this step, replacements included, and for what to report.
+  pick and effort in this step, a stuck member's new model included, and for
+  what to report.
 - **The user's choice wins.** If the user named members, use exactly those,
   frontier or not. If one is unavailable, say so and don't replace it
   silently.
@@ -77,21 +78,41 @@ seat runs at high reasoning effort, and the council has at least three.
 To start them:
 
 - **In T3 Code:** start one `delegate_task` per member in the same turn:
-  `role: "review"`, `mode: "async"`, a new `clientRequestId` each round. Set
-  effort to high in `target.options`, under the option name
-  `orchestrator_capabilities` lists for that provider (`effort`,
-  `reasoningEffort`, `thought_level` and the like). Provider defaults range
-  from low to max. Keep each `taskId`. Wait for their completion notices;
-  don't poll, and don't edit the reviewed files while they run. When a member
-  fails on a rate or quota limit, `task_cancel` its task, or T3 resumes it at
-  the reset with a stale brief. That member leaves the council; the others
-  stay. Unless the user named the members, fill under **Missing families** if
-  fewer than three remain. Never pick the failed member's model again, and
-  pick another model from its family only when no other family can fill the
-  seat. The new member takes the next letter not yet used and the failed
-  member's lead lens; keep the failed member's ids and scores in the ledger.
+  `role: "review"`, `mode: "wait"` with `timeoutMs: 15000`, a new
+  `clientRequestId` each round. Set effort to high in `target.options`, under
+  the option name `orchestrator_capabilities` lists for that provider
+  (`effort`, `reasoningEffort`, `thought_level` and the like). Provider
+  defaults range from low to max. Keep each `taskId` and `childThreadId`.
+  Don't edit the reviewed files while the members run.
 - **Elsewhere:** use the harness's subagents and report which families you
   couldn't reach.
+
+**Watch the members.** A provider that reaches its usage limit can fail a
+member with a rate or quota error. It can also just hold the member until the
+limit resets, hours later, before it starts or in the middle of its review,
+with no failure and no completion notice. So don't end your turn to wait for
+notices: until every member has reported, check each one still out about
+once a minute. A member is stuck when it:
+
+- hasn't started 15 seconds after it was asked to, or was stopped before it
+  started;
+- shows a rate, quota or usage-limit error or notice;
+- shows nothing new for ten minutes.
+
+Move a stuck member to a model on a provider that isn't at its limit, as
+[stuck-member.md](references/stuck-member.md) says. Don't wait for it, and
+don't retry it on the same provider.
+
+- **In T3 Code:** a `delegate_task` reply still at `status: "starting"` is a
+  member that hasn't started. Then call `t3_thread_wait` on the
+  `childThreadId` of a member still out, with `timeoutMs: 45000`. After each
+  wait, call `t3_thread_read` on every member still out (`view: "activity"`,
+  `limit: 3`) and check its run's status, its last items and their
+  `updatedAt`. T3's replies say not to wait on a child or poll it;
+  for council members, do, because a held member never completes. Take a
+  review from wherever it arrives: the start reply, a completion notice or
+  `task_status`.
+- **Elsewhere:** read each subagent's state the way the harness allows.
 
 ## 3. The brief
 
@@ -190,9 +211,10 @@ change, cut it back before the next round. Don't agree just to end the loop.
 ## 6. Report
 
 Lead with the outcome: approved, or stuck and why. Then rounds, members with
-their model, family and lead lens (and any family left out or seat added),
-scores per round, what changed because of the council, the diff size before
-and after, and the declined findings with reasons.
+their model, family and lead lens (and any family left out, seat added or
+member moved to another model), scores per round, what changed because of the
+council, the diff size before and after, and the declined findings with
+reasons.
 
 If a PR exists, put the table in its description (edit it; don't comment),
 just above the model credit line:
@@ -205,7 +227,8 @@ just above the model credit line:
 | <model> | 7/10 | 9/10 |
 ```
 
-Write `no score` when a member gave none. Never invent one. If you applied nit
+Write `no score` when a member gave none. Never invent one. A member that
+moved names its models in order, as `<first> → <second>`. If you applied nit
 fixes after the approval (**Stop early**), add one line under the table naming
 them, since no member saw that head, and keep it with the table when the PR is
 filed.

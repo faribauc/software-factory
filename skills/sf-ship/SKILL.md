@@ -97,26 +97,54 @@ meant, use **build**: merging needs an explicit ship command.
      fix you agreed to; once the PR exists, ask it to push. For step 7, send
      the council table and the models to credit, and have it carry out that
      step. Read the diff it produced before you trust its report.
-   - For the council, the builder is the build subagent's model: its family
-     gets no seat.
+   - **Watch the build subagent** the way `sf-council` watches its members
+     (`../sf-council/SKILL.md`, step 2): confirm it started within 15 seconds
+     (on its first turn and on every later task you send it), then check it
+     about once a minute until it reports. It is stuck under the same three
+     signs: not started after 15 seconds or stopped before starting, a rate,
+     quota or usage-limit error or notice, or nothing new for ten minutes.
+     Don't wait for a stuck builder and don't retry it on the same provider:
+     mark that provider at its limit for the rest of this run's builder
+     turns, pick the next best-suited eligible builder model on another
+     provider (never frontier, from `models.md` when present; once the
+     council is seated, prefer a family that holds no seat and never pick a
+     seated model), and move its thread using the steps in
+     `../sf-council/references/stuck-member.md`. Resend the current task
+     (brief, fixes or filing) and tell the new model to check `git status`,
+     `git diff` and `git log`, finish or clean up any partial work on the
+     branch, and complete that task. If no eligible builder model remains on
+     another provider, stop its task and do the remaining build work
+     yourself (your model then counts as a builder), noting why in the
+     report.
+   - For the council, every builder model whose turn started counts as the
+     builder: each such model's family gets no seat (a model stuck before
+     starting doesn't count).
    - When no such subagent can be started, do that work yourself, and say so
      in the report, with the reason. Otherwise the report names the build
-     subagent's model, with a one-line reason.
+     subagent's model (or each model it ran on, in order, with why it moved)
+     and a one-line reason; credit every builder model whose turn started in
+     step 7.
 
    In T3 Code: the subagent is a `delegate_task` child, not a new thread:
-   `role: "implementation"`, the default shared checkout, the model in
-   `target` and its effort option in `target.options`.
+   `role: "implementation"`, `mode: "wait"` with `timeoutMs: 15000`, the
+   default shared checkout, the model in `target` and its effort option in
+   `target.options`; keep its `taskId` and `childThreadId`.
    `orchestrator_capabilities` lists the models each provider can start; its
-   short list can omit some, so search a provider's name to see all of them.
-   Wait for its completion notice; don't poll. Send later work to its thread
-   with `t3_thread_send`. A child has the PR and CI tools, but can't watch a
-   PR. So the child alone pushes the branch and opens or edits the PR (title
-   and description), and ends its filing reply with the PR URL and head SHA.
-   You alone watch that PR, which links it to your thread, and merge it in
-   ship mode. Read the PR, its checks and logs, rerun a flaky check and answer
-   review threads yourself; send every code fix to the child. Without a child,
-   its part is yours too. Elsewhere: use the harness's subagents and their
-   model setting.
+   short list can omit some, so search a provider's name (or a word its model
+   ids share when `omittedModels` is set) to see all of them. Watch it as
+   `sf-council` step 2 says (`t3_thread_wait` with `timeoutMs: 45000` and
+   `t3_thread_read`). Send later work to its thread with `t3_thread_send`,
+   keep the new `taskId`, and confirm the turn started with `t3_thread_wait`
+   (`timeoutMs: 15000`). When it is stuck, move its thread with `task_cancel`,
+   `t3_thread_configure` and `t3_thread_send` as
+   `../sf-council/references/stuck-member.md` says. A child has the PR and CI
+   tools, but can't watch a PR. So the child alone pushes the branch and opens
+   or edits the PR (title and description), and ends its filing reply with the
+   PR URL and head SHA. You alone watch that PR, which links it to your
+   thread, and merge it in ship mode. Read the PR, its checks and logs, rerun
+   a flaky check and answer review threads yourself; send every code fix to
+   the child. Without a child, its part is yours too. Elsewhere: use the
+   harness's subagents and their model setting.
 3. **Get off the default branch.** Work on a new branch. For an issue, add the
    `factory:building` label (create it with `gh label create <name> --force` if
    it's missing). In T3 Code, if this
