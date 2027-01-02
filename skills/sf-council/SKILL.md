@@ -122,14 +122,14 @@ Members start with no history, so the brief carries everything:
 Review only. Do not edit files, commit, push, comment on GitHub, or start other agents.
 Repo: <absolute path>. Base: <sha>. Diff: git diff <base> [-- <paths>]; read untracked files from git status --short.
 Intent: <two sentences>. Out of scope: <list>. Checks run: <commands and results>.
-Spec: <issue URL; with no issue, the goal, acceptance criteria and Definition of done; or "none">. DoD changes the user approved through the question tool: <list, or "none">. Visual check: <notes or screenshot paths, or "no UI change">.
+Spec: <issue URL; with no issue, the goal, acceptance criteria and Definition of done; or "none">. Repaired checks: <each Definition of done check replaced because it couldn't run as written, with its replacement; or "none">. Visual check: <notes or screenshot paths, or "no UI change">.
 
 Read the surrounding code, not just the diff. Look for bugs, broken callers, and
 mismatches with the intent, the spec's acceptance criteria and its Definition
-of done, including each item's tests and test data. Flag any omission, weakening
-or change of the Definition of done that the user didn't approve through the
-question tool. Hold the change to its intent: flag code, tests, options or guards
-the intent doesn't need.
+of done, including each item's check and test data. Flag any Definition of done
+item the change skips, weakens or leaves unproved, and any repaired check that
+proves less than the one it replaced. Hold the change to its intent: flag code,
+tests, options or guards the intent doesn't need.
 <lens checklists for this change's surfaces, from below>
 You lead on <this seat's lens>: go deepest there, and still report anything else you find.
 
@@ -176,10 +176,8 @@ another path, a rare case or a small cost is a nit, whatever it was labelled.
 - **Disagree:** say why, with evidence: file and line, a test, command output.
 - **Nit or out of scope:** decline in one line and list it as a follow-up.
 
-Never agree to a fix that alters, weakens or drops a Definition of done item
-unless the user explicitly approves that change through the question tool
-(`sf-spec`, step 5). When a finding conflicts with the Definition of done, stop
-and ask the user with the question tool.
+Never agree to a fix that alters, weakens or drops an acceptance criterion or
+a Definition of done item. Dispute a finding that asks for one.
 
 Keep a ledger: id, member, severity, and outcome (`fixed`, `disputed`,
 `declined`). Rerun the checks after fixing, and compare

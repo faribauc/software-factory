@@ -15,7 +15,7 @@ question in the argument narrows the run.
 
 ## Read-only
 
-Until the user answers the final question, change nothing: no edits or new files
+The run changes nothing: no edits or new files
 in the repo, no commits or branches, no installs, no GitHub writes. Read-only
 commands are fine. To measure something, such as bundle size, you may run the
 repo's existing build, test or check scripts once you have read what they, their
@@ -115,31 +115,31 @@ plainly"):
 Every finding has file:line, its impact, a one-line fix and its tag. End with
 what was measured, what was only judged, and anything left out of the run.
 
-## 5. Ask what next
+## 5. Say what next
 
 Search the repo's open issues (`gh issue list --search`) once for each group's
 main file paths and once for a few plain words naming the problem, never code
 (every term in one query must match), and check whether a match really covers
-the group. If the search can't run, say so and leave out File issues. Then ask
-once, as PRINCIPLES.md says ("Ask the question itself"), naming the groups, any
+the group. If the search can't run, say so and leave out File issues.
+
+End the report with the next steps the user can ask for, naming the groups, any
 open issue that covers or relates to one and its author, and the GitHub repo new
-issues would go to. Leave out an option that has nothing to act on; if only Stop
-is left, say so and end:
+issues would go to. Don't ask a question or wait for an answer: the run ends
+there. Leave out a step that has nothing to act on, and say so if none is left:
 
 - **File issues**: one GitHub issue per group no open issue covers, its findings
   (file:line, impact, fix) as the body. No labels and no spec: `sf-spec`,
   `sf-build` or `sf-ship` takes them from there.
 - **`/sf-build` the first group** (`$sf-build` in Codex): run the `sf-build`
   skill with the group's issue if it covers just that group, otherwise its
-  findings, citing any related issue. This answer is its command. Leave it out,
-  and say why, when the group's issue is already being built: a
-  `factory:building` label or an open PR in its
-  `closedByPullRequestsReferences`
+  findings, citing any related issue. Leave it out, and say why, when the
+  group's issue is already being built: a `factory:building` label or an open
+  PR in its `closedByPullRequestsReferences`
   (`gh issue view <n> --json labels,closedByPullRequestsReferences`, then
   `gh pr view <url> --json state` for each).
 - **Publish the report as a page**, offered only where the harness can.
-- **Stop.**
 
-Apart from those GitHub reads, nothing leaves the machine without that answer.
-Before anything does, check it for secrets and private details, and keep a
-security bug out of a public issue: tell the user instead.
+Apart from those GitHub reads, nothing leaves the machine in this run. When the
+user then asks for a step, check what would leave for secrets and private
+details first, and keep a security bug out of a public issue: tell the user
+instead.

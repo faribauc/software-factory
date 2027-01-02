@@ -9,7 +9,7 @@ user, account (status, terms, opt-outs), the product's data, keys as views
 (never hashes or plaintexts), the subscription summary, usage and the audit
 trail. It records a `data.exported` audit event.
 
-## How an account ends (asked)
+## How an account ends
 
 ### Delete now (consumer products)
 

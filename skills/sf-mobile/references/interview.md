@@ -43,12 +43,13 @@ the product already decided (name, brand, auth provider, plans).
 
 **Round 5: accounts and legal**
 
+With a backend, how an account ends isn't asked: it follows sf-saas round 5.
+Deletion starts in the app either way.
+
 1. Always: the privacy policy URL (both stores require one, so with no
    backend, say where the policy is hosted) and what data the app collects,
    for Apple's privacy labels and Google's data safety form.
-2. With a backend: how an account ends, as in sf-saas round 5. Deletion starts
-   in the app either way.
-3. With a backend: social sign-in (Google, Facebook...)? Then Sign in with
+2. With a backend: social sign-in (Google, Facebook...)? Then Sign in with
    Apple too, or another login that meets App Review 4.8.
 
 **Round 6: the stack**, only for rows below the answers put in doubt.

@@ -15,7 +15,8 @@ template.
   created (a README and an icon) is a new product.
 - **Add a piece** (run inside a product repo): read its `AGENTS.md` and docs,
   interview only about the piece, then file its issues. The product's own
-  decisions win over these defaults; where they differ, say so and ask.
+  decisions win over these defaults; where they differ, follow the product's
+  and say so in the report.
 
 `sf-mobile` and `sf-desktop` run these steps too and read `repo.md`,
 `docs-system.md`, `ui.md`, `design-phase.md` and `issues.md`: keep those five
@@ -82,8 +83,9 @@ strongest alternative and when it wins, your recommendation first.
 
 - **The user's stack is the default.** Ask about a default only when the
   answers so far put it in doubt; then challenge it out loud.
-- **Derived decisions aren't questions:** WorkOS or Clerk, and Stripe Managed
-  Payments unless a reason in `interview.md` picks Polar. Say what was derived
+- **Derived decisions aren't questions:** WorkOS or Clerk, Stripe Managed
+  Payments unless a reason in `interview.md` picks Polar, and how an account
+  ends and the terms gate, from business or consumer. Say what was derived
   and why.
 - **Product and business decisions are always asked**, never defaulted:
   pricing and plan limits, who the users are, legal copy, which paid providers

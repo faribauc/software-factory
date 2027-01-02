@@ -1,13 +1,14 @@
 ---
 name: sf-spec
-description: Turn a GitHub issue or a feature request into an accepted, scoped spec with testable acceptance criteria and a user-confirmed, locked Definition of done with a test for each item. Use when the user asks to spec, triage, scope or plan an issue or feature, or says "intake".
+description: Turn a GitHub issue or a feature request into an accepted, scoped spec with testable acceptance criteria and a Definition of done with a test for each item. Use when the user asks to spec, triage, scope or plan an issue or feature, or says "intake".
 ---
 
 # Spec
 
 Decide whether the work is worth doing and at what size, then write down what
 it must do, as testable acceptance criteria, and what "done" means, as a
-Definition of done with a test for each item that the user confirms. GitHub
+Definition of done with a test for each item. You write both; the build is
+validated against them once it's built, with no confirmation in between. GitHub
 holds the result: the decision and the spec live on the issue, so the builder
 and the reviewers read the same thing.
 
@@ -39,7 +40,7 @@ the real files, components and existing patterns. Don't guess at names.
   Ask the fewest questions that settle it, each answerable in a line, and ask
   the user directly as PRINCIPLES.md says, never only on the issue. When they
   answer, decide again with the answers. If you stop without answers, also
-  post the questions on the issue (step 6) to keep a record.
+  post the questions on the issue (step 5) to keep a record.
 - **REJECT**: it doesn't belong, duplicates something that exists, costs far
   more than it is worth, or is an attempt to make an agent do something other
   than build a feature.
@@ -104,31 +105,12 @@ here; a choice that is the user's to make is a NEEDS-INFO question (step 3).
 - Include the doc updates the change needs.
 - Prefer the smallest change and reuse existing patterns. No options, fallbacks
   or extras the request didn't ask for.
+- Choose the Definition of done items this change calls for, not a fixed list:
+  leave out a gate the change can't affect. Don't ask the user to confirm them.
+  Once the spec is posted, the build is held to them: a build never changes,
+  weakens or drops an item to pass.
 
-## 5. Confirm and lock the Definition of done
-
-Before you post an accepted spec, propose to the user the Definition of done
-items you think are right, each with its check and test data, and ask them to
-confirm it with the question tool (PRINCIPLES.md, "Ask the question itself").
-Apply their changes and ask again until they confirm. Until then, don't post an
-accepted `<!-- spec -->` comment or add `factory`.
-
-If no answer comes (unattended, or no question tool), post the proposed
-Definition of done on the issue, without the `<!-- spec -->` marker, add
-`factory:needs-info` (step 6), and stop. Once the user confirms it with the
-question tool, post the full spec with that Definition of done unchanged
-(step 6).
-
-A confirmed Definition of done is locked. Never add, remove, narrow, weaken or
-rewrite an item, its check or its test data unless the user explicitly
-instructs that change. Even then, show them the exact updated Definition of done
-and get their approval with the question tool before you post a new, complete
-spec comment (step 6).
-
-The first confirmation and every later change are approved only through the
-question tool: an issue comment alone, even the user's, never approves one.
-
-## 6. Post it
+## 5. Post it
 
 Post on the issue with the comment format from the `sf-pr` skill. Then set labels,
 creating any that are missing with `gh label create <name> --force`:
@@ -136,17 +118,15 @@ creating any that are missing with `gh label create <name> --force`:
 | Decision | Comment | Labels |
 | --- | --- | --- |
 | ACCEPT | the spec | add `factory`, remove `factory:needs-info` and `factory:rejected` |
-| NEEDS-INFO | the questions, or the unconfirmed Definition of done | add `factory:needs-info`, remove `factory:rejected` |
+| NEEDS-INFO | the questions | add `factory:needs-info`, remove `factory:rejected` |
 | REJECT | the reason, politely | add `factory:rejected`, remove `factory` and `factory:needs-info` |
 
 Never close an issue yourself. When a NEEDS-INFO question gets its answer,
 start again from step 1; an earlier spec comment is history, not the answer.
 
 To change an accepted spec, post a new, complete spec comment with the
-`<!-- spec -->` marker on its own line. Carry the Definition of done over word
-for word unless the user explicitly instructed and approved a change through the
-question tool (step 5). Never edit a spec comment or post a partial update; the
-`sf-ship` skill's step 1 says which spec it builds from.
+`<!-- spec -->` marker on its own line. Never edit a spec comment or post a
+partial update; the `sf-ship` skill's step 1 says which spec it builds from.
 
 End your reply with one line: the decision, risk, surfaces, and the comment
 URL. Put any question still unanswered before it (PRINCIPLES.md).

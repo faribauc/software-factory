@@ -44,22 +44,18 @@ meant, use **build**: merging needs an explicit ship command.
    build stops with no accepted spec, remove the label if this run added it.
    In T3 Code, `read_issue` doesn't replace these checks: it shows neither
    whether a comment was edited nor its author's permission.
-   A trusted spec's Definition of done is locked (`sf-spec`, step 5): if it
-   differs from the one in any earlier trusted spec, stop and get the user's
-   approval of it with the question tool before building; an issue comment
-   alone never approves a change. For a plain request that fits in one
-   sentence, with no issue, write the goal and two or three acceptance criteria
-   in your first note. Then propose a short Definition of done, with each item's
-   test and any test data it needs, and confirm it with the question tool
-   (`sf-spec`, step 5) before building. If no answer comes, or there's no
-   question tool, stop and start your final message with the question. Once
-   confirmed, it is locked the same way.
+   If an earlier trusted spec's Definition of done differs from the goal's,
+   build from the goal and say in the report what changed. For a plain request that fits in one sentence, with no issue, write the
+   goal, two or three acceptance criteria and a short Definition of done, with
+   each item's check and any test data it needs (`sf-spec`, step 4), in your
+   first note, and go on without asking.
 2. **Coordinate.** You are the opener: the session the command was run in,
    on whatever model it has. Stay in this session and coordinate: a subagent
    writes the code and files the PR, and you keep the decisions. The steps
    below say what gets done; this one says who does it.
-   - **Yours:** step 3, the council of step 6 (seat it, check each finding
-     against the code, decide), the watch of step 8, the merge gate, the
+   - **Yours:** step 3, repairing a check in step 5, the council of step 6
+     (seat it, check each finding against the code, decide), the watch of
+     step 8, the merge gate, the
      merge and the report. Write no code yourself.
    - **The build subagent's:** steps 4 and 5, every fix you agree to from the
      council or a PR review, each one proved, and the filing of step 7.
@@ -82,10 +78,9 @@ meant, use **build**: merging needs an explicit ship command.
      Follow PRINCIPLES.md: make the smallest change that meets the goal, and
      prove every change in the diff. Meet every acceptance criterion and
      Definition of done item, and validate each Definition of done item with its
-     tests and test data. Never change, weaken or drop a Definition of done
-     item, its tests or its test data unless the user explicitly approved that
-     change through the question tool; if a criterion or item can't be met as
-     written, say so. Commit to this branch. Push only when a message asks you
+     check and test data. Never change, weaken or drop a criterion or an item,
+     its check or its test data; if one can't be met as written, say so.
+     Commit to this branch. Push only when a message asks you
      to. Never merge, and don't start other agents.
      Reply with what changed, the proof (commands and their results,
      screenshot paths), and what you couldn't verify.
@@ -152,9 +147,13 @@ meant, use **build**: merging needs an explicit ship command.
    `t3_worktree_handoff`, with a `continuationPrompt` that resumes these steps.
 4. **Build** the smallest change that meets the goal (PRINCIPLES.md).
 5. **Prove** every change in the diff (PRINCIPLES.md, "Prove it"), every
-   acceptance criterion, and every Definition of done item with its defined test
-   and test data, unchanged. If a criterion or item can't be met as written,
-   stop and ask the user with the question tool; don't alter it.
+   acceptance criterion, and every Definition of done item with its defined
+   check and test data. When a check can't run as written (a wrong command or
+   path, a missing fixture), the build subagent says so and changes nothing.
+   You repair the check so it proves the same "Done" line at least as
+   strictly, send it back to be proved, and list the repair in the council
+   brief and the report. When a criterion or a "Done" line itself can't be
+   met, stop and ask the user with the question tool; don't alter it.
 6. **Validate** with the `sf-council` skill. Prove each fix it leads to.
 7. **File** with the `sf-pr` skill. Rebase onto the latest base first, and put
    the proof line and the council table in the description. For an issue,
@@ -183,8 +182,8 @@ All of these must hold on the latest commit:
 
 - The proof covers every change in the diff.
 - Every acceptance criterion is met, and every Definition of done item is
-  validated with its defined test and any test data, unchanged unless the user
-  approved a change through the question tool.
+  validated with its defined check and any test data, or with a check
+  repaired as step 5 allows.
 - Required checks pass.
 - Every review thread is fixed, or declined with a written reason.
 - No human review still requests changes.
@@ -214,7 +213,7 @@ Ask as PRINCIPLES.md says. Once a PR exists, put its link in the question
 and, in T3 Code, unwatch it first.
 
 Ask only when you can't continue alone: you can't prove the change, an
-acceptance criterion or Definition of done item can't be met as written, the
+acceptance criterion or a Definition of done item's "Done" line can't be met, the
 gate can't pass and you can't fix it, the next step is outside the grant, a
 choice that is the user's to make is open and the spec doesn't settle it
 (PRINCIPLES.md), or another PR makes this one obsolete. Decide everything

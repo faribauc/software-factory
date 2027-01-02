@@ -27,7 +27,8 @@ mobile app needs.
 - **Add to a product** (run inside a product repo, usually an sf-saas one):
   read its `AGENTS.md` and docs, interview only about the app, add
   `apps/mobile`, and file its issues. The product's decisions (auth provider,
-  brand, plans) win; where they differ from these defaults, say so and ask.
+  brand, plans) win; where they differ from these defaults, follow the
+  product's and say so in the report.
 
 ## References
 
