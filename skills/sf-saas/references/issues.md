@@ -65,8 +65,9 @@ An issue that lists `auth.md` also lists the product's provider file,
 `auth-workos.md` or `auth-clerk.md`. Later issues extend issue 20's suite with
 their own flows. Any later issue
 that adds a tracking tool, an embed or a browser storage key lists
-`consent.md`. Any that adds a processor or other recipient lists
-`legal.md`, updates the policy's processor table and re-runs the privacy law
+`consent.md`. Any issue that writes a customer docs page lists `site.md`, with
+its lean rule copied into the spec. Any that adds a processor or other
+recipient lists `legal.md`, updates the policy's processor table and re-runs the privacy law
 check (`privacy-law-check.md`). The product's own first feature is filed by the
 user through `/sf-spec` once the foundation it needs is in.
 

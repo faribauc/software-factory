@@ -39,6 +39,13 @@ files.
   resolves (tested).
 - The API reference matches the API: the same routes, error codes and limits.
   Never document an endpoint or option that doesn't exist.
+- **Lean:** a page says what a customer needs to use the product (what to
+  call, what it returns, its limits, what it costs, how to fix common errors)
+  and nothing about how it's built (services, caches, storage, table names):
+  that's for the internal docs (`docs-system.md`), so no architecture page and
+  no diagrams of internals. A fact lives on one page, linked from the others.
+  SDK recipes live in the SDK's repository (`sdk.md`), linked from the SDK
+  page. The site's area doc carries this as a rule, so later pages keep to it.
 - Exports: the page list and lookup, `toMarkdown(page)`, and keyword
   `searchDocs()` (title ×5, description ×3, body) for MCP; with the `llms.txt`
   extra, `llmsTxt()` and `llmsFullTxt()` in llmstxt.org format.
