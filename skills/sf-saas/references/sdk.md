@@ -6,6 +6,8 @@ For API products (`api.md`), when the interview adds it.
   `<owner>/<slug>-sdk-typescript`, mounted at `packages/sdk-typescript` as a
   submodule from the start. Standalone: no workspace imports, its own lockfile,
   Vite+ config, CI and Dependabot; its README never mentions the monorepo.
+  Usage recipes live here, not in the customer docs, which link to them
+  (`site.md`, "Customer docs").
 - `Client({ apiKey?, baseUrl?, timeoutMs?, fetch? })`, the key defaulting to an
   env var; one method per public endpoint. It throws in a browser unless
   `dangerouslyAllowBrowser` is set. Errors: `ApiError` (`status`, `code`,
