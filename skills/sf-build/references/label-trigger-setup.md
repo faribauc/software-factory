@@ -74,7 +74,8 @@ needs a new question.
    }' | gh api repos/<owner>/<repo>/hooks --method POST --input - --jq .id
    ```
 
-6. **Turn the task on**: `schedule_task` with its `scheduledTaskId`
+6. **Turn the task on**, once the user says step 4 is done: `schedule_task`
+   with its `scheduledTaskId`
    and `enabled: true`.
 
 ### Trigger settings

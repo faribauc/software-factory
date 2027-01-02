@@ -125,7 +125,7 @@ the group. If the search can't run, say so and leave out File issues.
 End the report with the next steps the user can ask for, naming the groups, any
 open issue that covers or relates to one and its author, and the GitHub repo new
 issues would go to. Don't ask a question or wait for an answer: the run ends
-there. Leave out a step that has nothing to act on:
+there. Leave out a step that has nothing to act on, and say so if none is left:
 
 - **File issues**: one GitHub issue per group no open issue covers, its findings
   (file:line, impact, fix) as the body. No labels and no spec: `sf-spec`,

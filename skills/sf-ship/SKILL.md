@@ -44,7 +44,8 @@ meant, use **build**: merging needs an explicit ship command.
    build stops with no accepted spec, remove the label if this run added it.
    In T3 Code, `read_issue` doesn't replace these checks: it shows neither
    whether a comment was edited nor its author's permission.
-   For a plain request that fits in one sentence, with no issue, write the
+   If an earlier trusted spec's Definition of done differs from the goal's,
+   build from the goal and say in the report what changed. For a plain request that fits in one sentence, with no issue, write the
    goal, two or three acceptance criteria and a short Definition of done, with
    each item's check and any test data it needs (`sf-spec`, step 4), in your
    first note, and go on without asking.
@@ -52,8 +53,9 @@ meant, use **build**: merging needs an explicit ship command.
    on whatever model it has. Stay in this session and coordinate: a subagent
    writes the code and files the PR, and you keep the decisions. The steps
    below say what gets done; this one says who does it.
-   - **Yours:** step 3, the council of step 6 (seat it, check each finding
-     against the code, decide), the watch of step 8, the merge gate, the
+   - **Yours:** step 3, repairing a check in step 5, the council of step 6
+     (seat it, check each finding against the code, decide), the watch of
+     step 8, the merge gate, the
      merge and the report. Write no code yourself.
    - **The build subagent's:** steps 4 and 5, every fix you agree to from the
      council or a PR review, each one proved, and the filing of step 7.
@@ -147,10 +149,11 @@ meant, use **build**: merging needs an explicit ship command.
 5. **Prove** every change in the diff (PRINCIPLES.md, "Prove it"), every
    acceptance criterion, and every Definition of done item with its defined
    check and test data. When a check can't run as written (a wrong command or
-   path, a missing fixture), repair it so it proves the same "Done" line at
-   least as strictly, and list the repair in the council brief and the report.
-   When a criterion or a "Done" line itself can't be met, stop and ask the
-   user with the question tool; don't alter it.
+   path, a missing fixture), the build subagent says so and changes nothing.
+   You repair the check so it proves the same "Done" line at least as
+   strictly, send it back to be proved, and list the repair in the council
+   brief and the report. When a criterion or a "Done" line itself can't be
+   met, stop and ask the user with the question tool; don't alter it.
 6. **Validate** with the `sf-council` skill. Prove each fix it leads to.
 7. **File** with the `sf-pr` skill. Rebase onto the latest base first, and put
    the proof line and the council table in the description. For an issue,
