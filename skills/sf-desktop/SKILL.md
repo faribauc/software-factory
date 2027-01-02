@@ -36,7 +36,7 @@ no window is open), recommend the web app. Stop only if the user agrees.
 - **Add to a product** (run inside a product repo, usually an sf-saas one):
   read its `AGENTS.md` and docs, interview only about the app, add
   `apps/desktop`, and file its issues. The product's decisions win; where they
-  differ from these defaults, say so and ask.
+  differ from these defaults, follow the product's and say so in the report.
 
 ## References
 

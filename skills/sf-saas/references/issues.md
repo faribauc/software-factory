@@ -6,9 +6,7 @@ piece, each small enough for one pull request, in dependency order, so each
 
 ## Filing
 
-First propose each issue's Definition of done, with its checks and test data,
-as part of the issue plan, and get the user's confirmation. The `sf-spec`
-skill's confirmation and lock rules apply to every issue. Then, for each:
+For each:
 
 1. `gh issue create` with a title that says what the user gets ("Sign in with
    Clerk and keep each account's data to itself") and a body of two or three

@@ -28,12 +28,15 @@ One repository has one task and one webhook. Replace `<owner>/<repo>` everywhere
 with the name GitHub reports, in the same case
 (`gh repo view --json nameWithOwner`).
 
-The steps marked **ask first** change something hosted, or open a public URL
-that starts agents. Ask with the question tool as PRINCIPLES.md says, showing
-the exact command or tool call below with its real values and with the secret
-and the webhook URL's token masked.
+Steps 1, 3, 5 and 6 change something hosted, or open a public URL that starts
+agents. Ask once, before step 1, with the question tool as PRINCIPLES.md says:
+those steps as one numbered list, each with the exact command or tool call
+below and its real values, the secret and the webhook URL's token masked. Name
+a value an earlier step produces (the task's id, the URL file) as that. The
+yes covers the list as shown: a retry, a step that failed or one that differs
+needs a new question.
 
-1. **Link T3 Connect (ask first)**, if it isn't linked. It covers the whole
+1. **Link T3 Connect**, if it isn't linked. It covers the whole
    machine, not one repository: devices signed in to the account can reach it,
    and the URL of every webhook task on it becomes public. The user signs in.
    `t3 connect unlink` undoes it.
@@ -47,7 +50,7 @@ and the webhook URL's token masked.
    `request_secret` cards: a default one, whose `secretRef` goes in step 3, and
    one with `delivery: "file"`, whose file goes in step 5. Never ask for it in
    chat or print it.
-3. **Create the task (ask first)**, paused, with `schedule_task`: the
+3. **Create the task**, paused, with `schedule_task`: the
    repository's T3 project in `projectId`, `bindToCurrentThread: false` for a new
    thread per run, `enabled: false`, and the schedule and prompt below. The
    webhook URL holds a token, so treat it as a secret: put it in a private file
@@ -60,7 +63,7 @@ and the webhook URL's token masked.
      step 2 says.
    - **Workspace:** a new worktree for each run.
    - **Access:** what a manual `/sf-build` has in this project.
-5. **Add the webhook on GitHub (ask first).** It sends issue events only, as
+5. **Add the webhook on GitHub.** It sends issue events only, as
    JSON, signed with the same secret. Note the id it prints.
 
    ```bash
@@ -71,7 +74,7 @@ and the webhook URL's token masked.
    }' | gh api repos/<owner>/<repo>/hooks --method POST --input - --jq .id
    ```
 
-6. **Turn the task on (ask first)**: `schedule_task` with its `scheduledTaskId`
+6. **Turn the task on**: `schedule_task` with its `scheduledTaskId`
    and `enabled: true`.
 
 ### Trigger settings
@@ -136,15 +139,15 @@ When the task's provider is Codex, start it with `$sf-build` instead of
 ## Pause it
 
 `schedule_task` with the task's `scheduledTaskId` and `enabled: false`;
-`enabled: true` resumes it (ask first, as in step 6). Don't count on a label
+`enabled: true` resumes it (ask first). Don't count on a label
 added while it was paused: start those issues by hand.
 
 ## Remove it
 
-Ask first for both. Find the task's id with `list_scheduled_tasks`. The webhook
-to delete is the one whose id was noted in step 5 above; use this lookup only to
-confirm it. If that id is lost and more than one webhook matches, stop and ask
-the user which one.
+Ask first, in one question for both. Find the task's id with
+`list_scheduled_tasks`. The webhook to delete is the one whose id was noted in
+step 5 above; use this lookup only to confirm it. If that id is lost and more
+than one webhook matches, stop and ask the user which one.
 
 ```bash
 gh api repos/<owner>/<repo>/hooks --jq '.[] | {id, events, host: (.config.url | split("/")[2])}'

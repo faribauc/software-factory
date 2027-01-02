@@ -10,8 +10,8 @@ change to an input. Say plainly that it is not legal advice.
 
 - where the operator is;
 - the markets the product targets through its languages, currencies or
-  marketing, confirmed with the user whatever interview round 1's answer was,
-  starting from round 4's countries when it asked for them;
+  marketing, from interview round 1's answer and round 4's countries when it
+  asked for them;
 - business or consumer product, and whether it sends marketing email and uses
   tracking;
 - where data is stored: the interview's Region row, the EU for tracking

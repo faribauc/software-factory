@@ -10,8 +10,8 @@ Once set up, adding the exact label `factory` to an open issue starts one
 `sf-build` thread for that issue, a couple of minutes later.
 
 **The label approves nothing by itself.** A label-started run is an ordinary
-`sf-build` run. The Definition of done stays locked, "Asking the user" and the
-grant in `sf-ship` apply unchanged, and it never merges. Without a trusted spec
+`sf-build` run. "Asking the user" and the grant in `sf-ship` apply unchanged,
+and it never merges. Without a trusted spec
 it stops.
 
 ## What a label-started run checks first
@@ -36,9 +36,7 @@ you read now.
    `sf-analyze` uses before it offers a build: no `factory:building` label and
    no open PR in `closedByPullRequestsReferences`.
 3. **It has a trusted spec with a Definition of done**, by the rules of
-   `sf-ship` step 1. Where that step would run `sf-spec`, this check fails. A
-   Definition of done that differs from an earlier trusted spec's doesn't fail
-   it: the run goes on, and `sf-ship` step 1 asks the user as usual.
+   `sf-ship` step 1. Where that step would run `sf-spec`, this check fails.
 
 If one fails, or a read it needs fails, stop there: make no later check and no
 further read. Your final message says which check failed and why. Write nothing

@@ -19,7 +19,8 @@ recommendation wherever the answer isn't free text.
 4. Languages the users read. More than one means translations
    (`translations.md`).
 5. Where most users are: the EU, the US (east or west), or elsewhere
-   (worldwide included). It feeds round 4's tax note, the privacy law check's
+   (worldwide included), and any other market the product targets through its
+   languages, currencies or marketing. It feeds round 4's tax note, the privacy law check's
    markets and the Region challenge, but doesn't pick the region: that
    defaults to US East.
 6. Does it sell to businesses in the EU? Yes raises the Region challenge: ask
@@ -61,23 +62,22 @@ recommendation wherever the answer isn't free text.
 
 **Round 5: accounts and legal**
 
-1. How an account ends: *delete now* for consumer products; *close, then purge
-   after a retention period with win-back emails* for business products
-   (`lifecycle.md`). Recommend by round 1.
-2. Terms gate: on for business products (accept the current Terms and Privacy
-   before use, re-prompted on a new version); consumer products only link the
-   pages. Confirm.
-3. Who writes the legal copy. The skill writes placeholders marked as such.
-4. Who operates the product: the business's legal name and address, with the
+Two decisions follow from round 1 and aren't asked; the decisions doc states
+them. How an account ends: *delete now* for consumer products; *close, then
+purge after a retention period with win-back emails* for business products
+(`lifecycle.md`). The terms gate: on for business products (accept the current
+Terms and Privacy before use, re-prompted on a new version); consumer products
+only link the pages.
+
+1. Who writes the legal copy. The skill writes placeholders marked as such.
+2. Who operates the product: the business's legal name and address, with the
    province or state and the country; the title and contact of the person
    responsible for protecting personal information; the privacy contact
    email. Nothing is pre-filled. It fills the policy's "operated by" section
    (`legal.md`, "The privacy policy").
-5. The privacy law check (`privacy-law-check.md`), after the stack round.
+3. The privacy law check (`privacy-law-check.md`), after the stack round.
 
-**Round 6: the stack**: only the rows below that the answers put in doubt, plus
-"Env and secrets", always asked for a new product or when the piece being
-added is its env setup.
+**Round 6: the stack**: only the rows below that the answers put in doubt.
 
 ## The stack table
 
@@ -108,10 +108,10 @@ default in the decisions doc and move on.
 | Observability | Sentry for errors, traces and cron monitors; PostHog for analytics and replay; one scrubber | PostHog only; Sentry only | Never by default |
 | Design system | `packages/ui`, Storybook-first, a story per component and per unique screen, light and dark | `packages/ui` without Storybook; shadcn per app | Never by default |
 | Translations | General Translation, generated at build | Paraglide; Lingui | The build can't call a paid service, or translations must be reviewed and committed |
-| Env and secrets | Local `.env` files (`repo.md`) | Varlock: a committed, typed `.env.schema`, values from encrypted local files, a secrets manager or the host (`env-varlock.md`) | Asked, recommending local files. Varlock when the user doesn't want secrets in plaintext on disk, or already keeps them in a secrets manager. It adds a dependency and the follow-up questions in `env-varlock.md` |
+| Env and secrets | Local `.env` files (`repo.md`) | Varlock: a committed, typed `.env.schema`, values from encrypted local files, a secrets manager or the host (`env-varlock.md`) | The user said they don't want secrets in plaintext on disk, or already keeps them in a secrets manager, or the piece being added is the env setup. Varlock adds a dependency and the follow-up questions in `env-varlock.md` |
 | Testing | The full kit with coverage gates and Storybook's Vitest addon in Chromium (`testing.md`) | No gates; lighter kit | Never by default |
-| Account ending | Asked: delete now or retention | Always one of them | Asked |
-| Terms gate | Business products | Always; never | Asked to confirm |
+| Account ending | Delete now for consumer products; close, then purge after retention for business products | The other one | Derived from round 1, not asked |
+| Terms gate | On for business products, off for consumer products | Always; never | Derived from round 1, not asked |
 | Docs | Area docs, glossary, product brief, `docs:check`, a setup checklist | Add the `setup:check` validator; minimal docs | Add the validator once setup passes a dozen steps |
 
 When an answer contradicts the user's own default, record it in the decisions
